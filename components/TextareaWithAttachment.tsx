@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, forwardRef, useState } from 'react'
+import { useRef, forwardRef, useState, useEffect } from 'react'
 
 interface TextareaWithAttachmentProps {
   onChange?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void
@@ -9,6 +9,9 @@ interface TextareaWithAttachmentProps {
 const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttachmentProps>(({ onChange }, ref) => {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [attachedFiles, setAttachedFiles] = useState<File[]>([])
+  const [isDragging, setIsDragging] = useState(false)
+  const [draggedFiles, setDraggedFiles] = useState<File[]>([])
+  const dragCounter = useRef(0)
 
   const handlePlusClick = () => {
     fileInputRef.current?.click()
@@ -30,8 +33,153 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
     setAttachedFiles(prev => prev.filter((_, index) => index !== indexToRemove))
   }
 
+  const handleDragEnter = (e: React.DragEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    dragCounter.current++
+    if (e.dataTransfer.types.includes('Files')) {
+      setIsDragging(true)
+      const files = e.dataTransfer.files
+      if (files.length > 0) {
+        setDraggedFiles(Array.from(files))
+      }
+    }
+  }
+
+  const handleDragOver = (e: React.DragEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+  }
+
+  const handleDragLeave = (e: React.DragEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    dragCounter.current--
+    if (dragCounter.current === 0) {
+      setIsDragging(false)
+      setDraggedFiles([])
+    }
+  }
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    dragCounter.current = 0
+    setIsDragging(false)
+
+    const files = e.dataTransfer.files
+    if (files && files.length > 0) {
+      const newFiles = Array.from(files)
+      setAttachedFiles(prev => [...prev, ...newFiles])
+      setDraggedFiles([])
+    }
+  }
+
+  // Global drag event handlers for dropping anywhere on the screen
+  useEffect(() => {
+    const handleGlobalDragEnter = (e: DragEvent) => {
+      e.preventDefault()
+      if (e.dataTransfer?.types.includes('Files')) {
+        dragCounter.current++
+        setIsDragging(true)
+        const files = e.dataTransfer.files
+        if (files.length > 0) {
+          setDraggedFiles(Array.from(files))
+        }
+      }
+    }
+
+    const handleGlobalDragOver = (e: DragEvent) => {
+      e.preventDefault()
+      if (e.dataTransfer) {
+        e.dataTransfer.dropEffect = 'copy'
+      }
+    }
+
+    const handleGlobalDragLeave = (e: DragEvent) => {
+      e.preventDefault()
+      dragCounter.current--
+      if (dragCounter.current === 0) {
+        setIsDragging(false)
+        setDraggedFiles([])
+      }
+    }
+
+    const handleGlobalDrop = (e: DragEvent) => {
+      e.preventDefault()
+      dragCounter.current = 0
+      setIsDragging(false)
+
+      const files = e.dataTransfer?.files
+      if (files && files.length > 0) {
+        const newFiles = Array.from(files)
+        setAttachedFiles(prev => [...prev, ...newFiles])
+        setDraggedFiles([])
+      }
+    }
+
+    document.addEventListener('dragenter', handleGlobalDragEnter)
+    document.addEventListener('dragover', handleGlobalDragOver)
+    document.addEventListener('dragleave', handleGlobalDragLeave)
+    document.addEventListener('drop', handleGlobalDrop)
+
+    return () => {
+      document.removeEventListener('dragenter', handleGlobalDragEnter)
+      document.removeEventListener('dragover', handleGlobalDragOver)
+      document.removeEventListener('dragleave', handleGlobalDragLeave)
+      document.removeEventListener('drop', handleGlobalDrop)
+    }
+  }, [])
+
   return (
-    <div className="rounded-xl border border-gray-200 hover:border-green-500 p-4 transition-colors duration-300">
+    <>
+      {isDragging && (
+        <div
+          className="fixed inset-0 bg-white/40 backdrop-blur-sm z-50 flex items-center justify-center"
+          onDragEnter={handleDragEnter}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+        >
+          <div className="text-center">
+            <svg
+              className="mx-auto h-24 w-24 text-green-500 mb-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+              />
+            </svg>
+            <p className="text-3xl font-semibold text-gray-900 mb-2">
+              Pudota tiedostot tähän
+            </p>
+            {draggedFiles.length > 0 && (
+              <div className="mt-6 space-y-2 max-h-40 overflow-y-auto">
+                {draggedFiles.map((file, index) => (
+                  <div
+                    key={index}
+                    className="text-base text-gray-700"
+                  >
+                    {file.name}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+      <div
+        className="rounded-xl border border-gray-200 hover:border-green-500 p-4 transition-colors duration-300"
+        onDragEnter={handleDragEnter}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDrop}
+      >
       {attachedFiles.length > 0 && (
         <div className="mb-3 flex flex-wrap gap-2">
           {attachedFiles.map((file, index) => (
@@ -115,7 +263,8 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
           </div>
         </div>
       </div>
-    </div>
+      </div>
+    </>
   )
 })
 
