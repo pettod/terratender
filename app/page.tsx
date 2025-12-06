@@ -71,6 +71,7 @@ export default function Home() {
         className="py-20 px-4 sm:px-6 lg:px-8"
       >
         <div className="max-w-4xl mx-auto animate-fade-in">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 text-center">Tarjouspyyntö</h2>
           <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12">
           <div className="mb-6">
             <label className="block text-gray-900 font-medium mb-2">
