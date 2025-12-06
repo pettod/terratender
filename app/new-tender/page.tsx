@@ -66,7 +66,15 @@ export default function NewTender() {
       <Navbar />
 
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto animate-fade-in">
+        <div className="max-w-7xl mx-auto">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 text-center">
+            Tarjouspyyntökilpailutus
+          </h1>
+          <p className="text-lg text-gray-600 mb-12 text-center max-w-3xl mx-auto">
+          Täytä vain alla oleva lomake ja me hoidamme puolestasi paikallisten yritysten etsimisen ja kilpailuttamisen.
+          </p>
+
+          <div className="max-w-4xl mx-auto animate-fade-in">
           {isSubmitted ? (
             <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12 text-center">
               <div className="mb-6">
@@ -94,7 +102,6 @@ export default function NewTender() {
             </div>
           ) : (
             <>
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 text-center">Tarjouspyyntö</h2>
               <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12">
                 <div className="mb-6">
                   <label className="block text-gray-900 font-medium mb-2">
@@ -238,6 +245,7 @@ export default function NewTender() {
               </div>
             </>
           )}
+          </div>
         </div>
       </section>
 

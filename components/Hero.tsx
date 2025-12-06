@@ -19,7 +19,7 @@ export default function Hero() {
           Tarjouspyyntökilpailutus
         </h1>
         <p className="text-lg sm:text-xl md:text-2xl text-gray-800 max-w-3xl mx-auto animate-slide-up mb-4" style={{ animationDelay: '0.2s' }}>
-          Kuvaa tarjouspyyntösi ja kilpailuta se meidän kautta kymmenien paikallisten yritysten kesken.
+        Tee vain yksi tarjouspyyntö – me kartoitamme puolestasi kaikki tarvittavat tavarantoimittajat ja löydämme edullisimmat hinnat. Kilpailutamme tuotteet kymmenien yritysten kesken ja toimitamme sinulle parhaat vaihtoehdot. Yksi pyyntö, yksi maksu.
         </p>
         <Link
           href="/new-tender"
