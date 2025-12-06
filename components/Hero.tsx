@@ -10,7 +10,7 @@ export default function Hero() {
       }}
     >
       {/* Overlay for text readability */}
-      <div className="absolute inset-0 bg-green-300/40 backdrop-blur-[1px]"></div>
+      <div className="absolute inset-0 bg-green-50/40 backdrop-blur-[1px]"></div>
       
       <div className="max-w-7xl mx-auto text-center relative z-10">
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 animate-slide-up">
