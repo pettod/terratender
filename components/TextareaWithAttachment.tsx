@@ -27,7 +27,7 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
         ref={ref}
         onChange={onChange}
         placeholder="Kirjoita viestisi tähän"
-        className="w-full px-4 py-3 rounded-xl border border-gray-200 hover:border-green-500 focus:border-green-500 focus:outline-none transition-all duration-300 resize-none min-h-[150px] text-gray-900 placeholder-gray-400"
+        className="w-full px-4 py-3 rounded-xl border border-gray-200 hover:border-green-500 focus:border-green-500 focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300 resize-none min-h-[150px] text-gray-900 placeholder-gray-400"
         rows={6}
       />
       <div className="absolute bottom-[4px] left-[1px] right-[1px] h-12 bg-white pointer-events-none z-0 rounded-b-xl"></div>

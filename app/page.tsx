@@ -91,11 +91,11 @@ export default function Home() {
               ref={nimiRef}
               type="text"
               onChange={() => clearError('nimi')}
-              className={`w-full px-4 py-3 rounded-xl border transition-all duration-300 text-gray-900 ${
+              className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
                 errors.nimi
                   ? 'border-red-500 focus:border-red-500'
                   : 'border-gray-200 hover:border-green-500 focus:border-green-500'
-              } focus:outline-none`}
+              } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
             />
             {errors.nimi && (
               <p className="mt-1 text-sm text-red-600">{errors.nimi}</p>
@@ -110,11 +110,11 @@ export default function Home() {
               ref={emailRef}
               type="email"
               onChange={() => clearError('email')}
-              className={`w-full px-4 py-3 rounded-xl border transition-all duration-300 text-gray-900 ${
+              className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
                 errors.email
                   ? 'border-red-500 focus:border-red-500'
                   : 'border-gray-200 hover:border-green-500 focus:border-green-500'
-              } focus:outline-none`}
+              } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
             />
             {errors.email && (
               <p className="mt-1 text-sm text-red-600">{errors.email}</p>
@@ -129,11 +129,11 @@ export default function Home() {
               ref={phoneRef}
               type="tel"
               onChange={() => clearError('phone')}
-              className={`w-full px-4 py-3 rounded-xl border transition-all duration-300 text-gray-900 ${
+              className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
                 errors.phone
                   ? 'border-red-500 focus:border-red-500'
                   : 'border-gray-200 hover:border-green-500 focus:border-green-500'
-              } focus:outline-none`}
+              } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
             />
             {errors.phone && (
               <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
@@ -148,11 +148,11 @@ export default function Home() {
               ref={addressRef}
               type="text"
               onChange={() => clearError('address')}
-              className={`w-full px-4 py-3 rounded-xl border transition-all duration-300 text-gray-900 ${
+              className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
                 errors.address
                   ? 'border-red-500 focus:border-red-500'
                   : 'border-gray-200 hover:border-green-500 focus:border-green-500'
-              } focus:outline-none`}
+              } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
             />
             {errors.address && (
               <p className="mt-1 text-sm text-red-600">{errors.address}</p>
@@ -167,11 +167,11 @@ export default function Home() {
               ref={postalCodeRef}
               type="text"
               onChange={() => clearError('postalCode')}
-              className={`w-full px-4 py-3 rounded-xl border transition-all duration-300 text-gray-900 ${
+              className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
                 errors.postalCode
                   ? 'border-red-500 focus:border-red-500'
                   : 'border-gray-200 hover:border-green-500 focus:border-green-500'
-              } focus:outline-none`}
+              } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
             />
             {errors.postalCode && (
               <p className="mt-1 text-sm text-red-600">{errors.postalCode}</p>
@@ -186,11 +186,11 @@ export default function Home() {
               ref={cityRef}
               type="text"
               onChange={() => clearError('city')}
-              className={`w-full px-4 py-3 rounded-xl border transition-all duration-300 text-gray-900 ${
+              className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
                 errors.city
                   ? 'border-red-500 focus:border-red-500'
                   : 'border-gray-200 hover:border-green-500 focus:border-green-500'
-              } focus:outline-none`}
+              } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
             />
             {errors.city && (
               <p className="mt-1 text-sm text-red-600">{errors.city}</p>
