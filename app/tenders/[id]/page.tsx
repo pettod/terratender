@@ -4,8 +4,8 @@ import { useSearchParams, useParams } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { getTenderById, getCheapestQuotes } from '@/data/tenders'
-import { Quote } from '@/data/tenders'
+import { getTenderById, getCheapestQuotes, getQuoteById, getUniqueCompaniesCount } from '@/data/tenders'
+import { CombinedQuote } from '@/data/tenders'
 
 export default function TenderDetail() {
   const params = useParams()
@@ -33,7 +33,7 @@ export default function TenderDetail() {
   }
 
   const cheapestQuotes = getCheapestQuotes(tender, 3)
-  const selectedQuote = quoteId ? tender.quotes.find(q => q.id === quoteId) : null
+  const selectedQuote = quoteId ? getQuoteById(tender, quoteId) : null
 
   return (
     <main className="min-h-screen bg-green-50/30">
@@ -59,7 +59,7 @@ export default function TenderDetail() {
               </div>
               <div>
                 <span className="text-gray-500">Vastaanotettu:</span>
-                <span className="ml-2 font-medium text-green-600">{tender.quotesReceived} tarjousta</span>
+                <span className="ml-2 font-medium text-green-600">{getUniqueCompaniesCount(tender)} yritykseltä</span>
               </div>
               <div>
                 <span className="text-gray-500">Luotu:</span>
@@ -72,7 +72,7 @@ export default function TenderDetail() {
             <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-2xl font-bold text-gray-900">
-                  {selectedQuote.companyName}
+                  Yhdistetty tarjous
                 </h2>
                 <button
                   onClick={() => window.history.back()}
@@ -85,10 +85,86 @@ export default function TenderDetail() {
               <div className="space-y-4 mb-6">
                 <h3 className="text-lg font-semibold text-gray-900">Tuotteet ja palvelut</h3>
                 <div className="border-t border-gray-200 pt-4">
-                  {selectedQuote.items.map((item, index) => (
-                    <div key={index} className="flex justify-between py-3 border-b border-gray-100 last:border-0">
-                      <span className="text-gray-700">{item.name}</span>
-                      <span className="font-medium text-gray-900">{item.price.toLocaleString('fi-FI')} €</span>
+                  <div className="overflow-x-auto">
+                    <table className="min-w-full">
+                      <thead>
+                        <tr className="text-left text-xs font-medium text-gray-500 uppercase border-b border-gray-200">
+                          <th className="py-3 pr-4">Tuote/Palvelu</th>
+                          <th className="py-3 pr-4">Määrä</th>
+                          <th className="py-3 pr-4">Yritys</th>
+                          <th className="py-3 pr-4 text-right">Hinta/yksikkö</th>
+                          <th className="py-3 pr-4 text-right">Toimitus</th>
+                          <th className="py-3 pr-4 text-right">Toimituspäivä</th>
+                          <th className="py-3 text-right">Yhteensä</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {selectedQuote.items.map((item, index) => {
+                          // Find the delivery group for this item to get the actual delivery cost
+                          const deliveryGroup = selectedQuote.deliveryGroups.find(g => 
+                            g.companyName === item.companyName
+                          )
+                          // If multiple items from same company, divide shared cost, otherwise use individual cost
+                          const itemDeliveryCost = deliveryGroup 
+                            ? (deliveryGroup.items.length > 1 
+                                ? deliveryGroup.deliveryCost / deliveryGroup.items.length
+                                : item.deliveryCost)
+                            : item.deliveryCost
+                          
+                          return (
+                            <tr key={index} className="border-b border-gray-100">
+                              <td className="py-3 pr-4 text-gray-700">{item.itemName}</td>
+                              <td className="py-3 pr-4 text-gray-600">{item.quantity} {item.unit}</td>
+                              <td className="py-3 pr-4 text-gray-600">{item.companyName}</td>
+                              <td className="py-3 pr-4 text-right text-gray-600">
+                                {item.pricePerUnit.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+                              </td>
+                              <td className="py-3 pr-4 text-right text-gray-600">
+                                {itemDeliveryCost > 0 ? (
+                                  <span>
+                                    {itemDeliveryCost.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                    {deliveryGroup && deliveryGroup.items.length > 1 && (
+                                      <span className="text-xs text-gray-500 block">(jaettu {deliveryGroup.items.length} tuotteen kesken)</span>
+                                    )}
+                                  </span>
+                                ) : (
+                                  <span className="text-gray-400">-</span>
+                                )}
+                              </td>
+                              <td className="py-3 pr-4 text-right text-gray-600">
+                                {new Date(item.deliveryDate).toLocaleDateString('fi-FI')}
+                              </td>
+                              <td className="py-3 text-right font-medium text-gray-900">
+                                {item.totalPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+                              </td>
+                            </tr>
+                          )
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div className="border-t border-gray-200 pt-4 space-y-4 mb-6">
+                <h3 className="text-lg font-semibold text-gray-900">Toimitukset</h3>
+                <div className="space-y-3">
+                  {selectedQuote.deliveryGroups.map((group, index) => (
+                    <div key={index} className="bg-gray-50 rounded-lg p-4">
+                      <div className="flex justify-between items-start mb-2">
+                        <div>
+                          <span className="font-medium text-gray-900">Yritys: {group.companyName}</span>
+                          <p className="text-sm text-gray-600 mt-1">
+                            Toimituspäivä: {new Date(group.deliveryDate).toLocaleDateString('fi-FI')}
+                          </p>
+                          <p className="text-xs text-gray-500 mt-1">
+                            Tuotteet: {group.items.map(i => i.itemName).join(', ')}
+                          </p>
+                        </div>
+                        <span className="font-medium text-gray-900">
+                          {group.deliveryCost.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -96,17 +172,21 @@ export default function TenderDetail() {
 
               <div className="border-t border-gray-200 pt-4 space-y-3">
                 <div className="flex justify-between text-gray-700">
-                  <span>Toimitus</span>
-                  <span>{selectedQuote.deliveryPrice.toLocaleString('fi-FI')} €</span>
+                  <span>Tuotteet yhteensä</span>
+                  <span>{selectedQuote.totalItemPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}</span>
+                </div>
+                <div className="flex justify-between text-gray-700">
+                  <span>Toimitukset yhteensä</span>
+                  <span>{selectedQuote.totalDeliveryPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}</span>
                 </div>
                 <div className="flex justify-between text-lg font-bold text-gray-900 pt-3 border-t border-gray-200">
                   <span>Yhteensä</span>
-                  <span>{selectedQuote.totalPrice.toLocaleString('fi-FI')} €</span>
+                  <span>{selectedQuote.totalPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}</span>
                 </div>
                 <div className="pt-3 border-t border-gray-200">
-                  <span className="text-gray-500 text-sm">Toimituspäivä:</span>
+                  <span className="text-gray-500 text-sm">Aikaisin toimituspäivä:</span>
                   <span className="ml-2 font-medium text-gray-900">
-                    {new Date(selectedQuote.deliveryDate).toLocaleDateString('fi-FI')}
+                    {new Date(selectedQuote.earliestDeliveryDate).toLocaleDateString('fi-FI')}
                   </span>
                 </div>
               </div>
@@ -127,14 +207,20 @@ export default function TenderDetail() {
                       >
                         <div className="flex items-center justify-between mb-3">
                           <span className="text-sm font-medium text-gray-700">
-                            {index + 1}. {quote.companyName}
+                            {index + 1}. Yhdistetty tarjous
                           </span>
                         </div>
                         <div className="text-2xl font-bold text-green-700 mb-2">
-                          {quote.totalPrice.toLocaleString('fi-FI')} €
+                          {quote.totalPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
                         </div>
+                        <p className="text-xs text-gray-500 mb-2">
+                          Tuotteet: {quote.totalItemPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+                        </p>
+                        <p className="text-xs text-gray-500 mb-2">
+                          Toimitukset: {quote.totalDeliveryPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+                        </p>
                         <p className="text-xs text-gray-500 mb-3">
-                          Toimitus: {new Date(quote.deliveryDate).toLocaleDateString('fi-FI')}
+                          Aikaisin toimitus: {new Date(quote.earliestDeliveryDate).toLocaleDateString('fi-FI')}
                         </p>
                         <span className="text-sm text-green-600 font-medium">
                           Näytä yksityiskohdat →

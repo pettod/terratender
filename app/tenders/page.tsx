@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { tendersData } from '@/data/tenders'
-import { getCheapestQuotes } from '@/data/tenders'
+import { getCheapestQuotes, getUniqueCompaniesCount } from '@/data/tenders'
 
 export default function Tenders() {
   return (
@@ -74,7 +74,7 @@ export default function Tenders() {
                           </div>
                           <div className="flex items-center gap-2">
                             <span className="font-medium">Vastaanotettu:</span>
-                            <span className="text-green-600 font-semibold">{tender.quotesReceived} tarjousta</span>
+                            <span className="text-green-600 font-semibold">{getUniqueCompaniesCount(tender)} yritykseltä</span>
                           </div>
                           <div className="flex items-center gap-2">
                             <span className="font-medium">Luotu:</span>
@@ -87,7 +87,7 @@ export default function Tenders() {
                           <div className="text-right">
                             <div className="text-sm text-gray-500 mb-1">Halvin tarjous</div>
                             <div className="text-2xl font-bold text-green-600">
-                              {cheapestPrice.toLocaleString('fi-FI')} €
+                              {cheapestPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
                             </div>
                           </div>
                         )}
