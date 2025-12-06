@@ -11,8 +11,7 @@ export default function Hero() {
           Tarjouspyyntökilpailutus
         </h1>
         <p className="text-lg sm:text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto animate-slide-up" style={{ animationDelay: '0.2s' }}>
-          Discover modern solutions for your landscaping needs. We combine
-          innovation with expertise to bring your vision to life.
+          Kuvaa tarjouspyyntösi ja kilpailuta se meidän kautta kymmenien paikallisten yritysten kesken.
         </p>
       </div>
     </section>
