@@ -105,42 +105,44 @@ export default function Home() {
             )}
           </div>
 
-          <div className="mb-6">
-            <label className="block text-gray-900 font-medium mb-2">
-              Sähköpostiosoite *
-            </label>
-            <input
-              ref={emailRef}
-              type="email"
-              onChange={() => clearError('email')}
-              className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
-                errors.email
-                  ? 'border-red-500 focus:border-red-500'
-                  : 'border-gray-200 hover:border-green-500 focus:border-green-500'
-              } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
-            />
-            {errors.email && (
-              <p className="mt-1 text-sm text-red-600">{errors.email}</p>
-            )}
-          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label className="block text-gray-900 font-medium mb-2">
+                Sähköpostiosoite *
+              </label>
+              <input
+                ref={emailRef}
+                type="email"
+                onChange={() => clearError('email')}
+                className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
+                  errors.email
+                    ? 'border-red-500 focus:border-red-500'
+                    : 'border-gray-200 hover:border-green-500 focus:border-green-500'
+                } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
+              />
+              {errors.email && (
+                <p className="mt-1 text-sm text-red-600">{errors.email}</p>
+              )}
+            </div>
 
-          <div className="mb-6">
-            <label className="block text-gray-900 font-medium mb-2">
-              Puhelinnumero *
-            </label>
-            <input
-              ref={phoneRef}
-              type="tel"
-              onChange={() => clearError('phone')}
-              className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
-                errors.phone
-                  ? 'border-red-500 focus:border-red-500'
-                  : 'border-gray-200 hover:border-green-500 focus:border-green-500'
-              } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
-            />
-            {errors.phone && (
-              <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
-            )}
+            <div>
+              <label className="block text-gray-900 font-medium mb-2">
+                Puhelinnumero *
+              </label>
+              <input
+                ref={phoneRef}
+                type="tel"
+                onChange={() => clearError('phone')}
+                className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
+                  errors.phone
+                    ? 'border-red-500 focus:border-red-500'
+                    : 'border-gray-200 hover:border-green-500 focus:border-green-500'
+                } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
+              />
+              {errors.phone && (
+                <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
+              )}
+            </div>
           </div>
 
           <div className="mb-6">
@@ -162,42 +164,44 @@ export default function Home() {
             )}
           </div>
 
-          <div className="mb-6">
-            <label className="block text-gray-900 font-medium mb-2">
-              Postinumero *
-            </label>
-            <input
-              ref={postalCodeRef}
-              type="text"
-              onChange={() => clearError('postalCode')}
-              className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
-                errors.postalCode
-                  ? 'border-red-500 focus:border-red-500'
-                  : 'border-gray-200 hover:border-green-500 focus:border-green-500'
-              } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
-            />
-            {errors.postalCode && (
-              <p className="mt-1 text-sm text-red-600">{errors.postalCode}</p>
-            )}
-          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label className="block text-gray-900 font-medium mb-2">
+                Postinumero *
+              </label>
+              <input
+                ref={postalCodeRef}
+                type="text"
+                onChange={() => clearError('postalCode')}
+                className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
+                  errors.postalCode
+                    ? 'border-red-500 focus:border-red-500'
+                    : 'border-gray-200 hover:border-green-500 focus:border-green-500'
+                } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
+              />
+              {errors.postalCode && (
+                <p className="mt-1 text-sm text-red-600">{errors.postalCode}</p>
+              )}
+            </div>
 
-          <div className="mb-6">
-            <label className="block text-gray-900 font-medium mb-2">
-              Postitoimipaikka *
-            </label>
-            <input
-              ref={cityRef}
-              type="text"
-              onChange={() => clearError('city')}
-              className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
-                errors.city
-                  ? 'border-red-500 focus:border-red-500'
-                  : 'border-gray-200 hover:border-green-500 focus:border-green-500'
-              } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
-            />
-            {errors.city && (
-              <p className="mt-1 text-sm text-red-600">{errors.city}</p>
-            )}
+            <div>
+              <label className="block text-gray-900 font-medium mb-2">
+                Postitoimipaikka *
+              </label>
+              <input
+                ref={cityRef}
+                type="text"
+                onChange={() => clearError('city')}
+                className={`w-full px-4 py-3 rounded-xl border text-gray-900 ${
+                  errors.city
+                    ? 'border-red-500 focus:border-red-500'
+                    : 'border-gray-200 hover:border-green-500 focus:border-green-500'
+                } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
+              />
+              {errors.city && (
+                <p className="mt-1 text-sm text-red-600">{errors.city}</p>
+              )}
+            </div>
           </div>
 
           <div className="text-center">
