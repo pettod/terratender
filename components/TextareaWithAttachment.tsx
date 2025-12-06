@@ -55,7 +55,7 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
         </button>
         <div className="absolute top-full left-0 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
           <div className="bg-gray-900 text-white text-sm px-3 py-2 rounded-lg">
-            Add files and more
+            Liitä tiedostoja
           </div>
         </div>
       </div>
