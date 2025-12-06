@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+
 export default function Hero() {
   return (
     <section
@@ -16,9 +18,15 @@ export default function Hero() {
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 animate-slide-up">
           Tarjouspyyntökilpailutus
         </h1>
-        <p className="text-lg sm:text-xl md:text-2xl text-gray-800 max-w-3xl mx-auto animate-slide-up" style={{ animationDelay: '0.2s' }}>
+        <p className="text-lg sm:text-xl md:text-2xl text-gray-800 max-w-3xl mx-auto animate-slide-up mb-4" style={{ animationDelay: '0.2s' }}>
           Kuvaa tarjouspyyntösi ja kilpailuta se meidän kautta kymmenien paikallisten yritysten kesken.
         </p>
+        <Link
+          href="/new-tender"
+          className="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors duration-200 mt-4"
+        >
+          Luo uusi kilpailutus
+        </Link>
       </div>
     </section>
   )
