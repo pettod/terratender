@@ -16,6 +16,7 @@ export default function Home() {
   const cityRef = useRef<HTMLInputElement>(null)
 
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [isSubmitted, setIsSubmitted] = useState(false)
 
   const clearError = (field: string) => {
     if (errors[field]) {
@@ -56,6 +57,7 @@ export default function Home() {
 
     if (Object.keys(newErrors).length === 0) {
       // All fields are valid, proceed with submission
+      setIsSubmitted(true)
       console.log('Form submitted successfully')
     }
   }
@@ -71,8 +73,35 @@ export default function Home() {
         className="py-20 px-4 sm:px-6 lg:px-8"
       >
         <div className="max-w-4xl mx-auto animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 text-center">Tarjouspyyntö</h2>
-          <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12">
+          {isSubmitted ? (
+            <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12 text-center">
+              <div className="mb-6">
+                <svg
+                  className="mx-auto h-16 w-16 text-green-600 mb-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                Tarjouspyyntösi on lähetetty!
+              </h2>
+              <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+                Tarjouspyyntösi lähetetään nyt paikallisille yrityksille tarjouksia varten. 
+                Seuraa kilpailutuksen etenemistä <Link href="/tenders" className="text-green-600 hover:text-green-700 underline font-medium">täältä</Link>.
+              </p>
+            </div>
+          ) : (
+            <>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 text-center">Tarjouspyyntö</h2>
+              <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12">
           <div className="mb-6">
             <label className="block text-gray-900 font-medium mb-2">
               Pyydän tarjouksen seuraavista tuotteista tai palveluista *
@@ -213,6 +242,8 @@ export default function Home() {
             </button>
           </div>
           </div>
+            </>
+          )}
         </div>
       </section>
 
