@@ -1,8 +1,12 @@
 'use client'
 
-import { useRef } from 'react'
+import { useRef, forwardRef } from 'react'
 
-export default function TextareaWithAttachment() {
+interface TextareaWithAttachmentProps {
+  onChange?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void
+}
+
+const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttachmentProps>(({ onChange }, ref) => {
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const handlePlusClick = () => {
@@ -20,6 +24,8 @@ export default function TextareaWithAttachment() {
   return (
     <div className="relative">
       <textarea
+        ref={ref}
+        onChange={onChange}
         placeholder="Kirjoita viestisi tähän"
         className="w-full px-4 py-3 rounded-xl border border-gray-200 hover:border-green-500 focus:border-green-500 focus:outline-none transition-all duration-300 resize-none min-h-[150px] text-gray-900 placeholder-gray-400"
         rows={6}
@@ -63,5 +69,9 @@ export default function TextareaWithAttachment() {
       />
     </div>
   )
-}
+})
+
+TextareaWithAttachment.displayName = 'TextareaWithAttachment'
+
+export default TextareaWithAttachment
 
