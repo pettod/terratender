@@ -39,27 +39,31 @@ export default function Navbar() {
           <div className="hidden md:flex space-x-8 absolute left-1/2 transform -translate-x-1/2">
             <Link
               href="/"
-              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200"
+              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
             >
               Koti
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/kilpailutukset"
-              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200"
+              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
             >
               Kilpailutukset
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/tilaukset"
-              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200"
+              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
             >
               Tilaukset
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/apua"
-              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200"
+              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
             >
               Apua
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
           </div>
 
