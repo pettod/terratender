@@ -14,22 +14,76 @@ export default function Home() {
         className="py-20 px-4 sm:px-6 lg:px-8 bg-white"
       >
         <div className="max-w-4xl mx-auto animate-fade-in">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center text-gray-900 mb-6">
-            Get In Touch
-          </h2>
-          <p className="text-lg text-gray-600 mb-8 text-center">
-            Ready to start your landscaping project? Contact us today for a
-            free consultation.
-          </p>
           <div className="mb-6">
             <label className="block text-gray-900 font-medium mb-2">
               Pyydän tarjouksen seuraavista tuotteista tai palveluista *
             </label>
             <TextareaWithAttachment />
           </div>
+          
+          <div className="mb-6">
+            <label className="block text-gray-900 font-medium mb-2">
+              Nimi *
+            </label>
+            <input
+              type="text"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 hover:border-green-500 focus:border-green-500 focus:outline-none transition-all duration-300 text-gray-900"
+            />
+          </div>
+
+          <div className="mb-6">
+            <label className="block text-gray-900 font-medium mb-2">
+              Sähköpostiosoite *
+            </label>
+            <input
+              type="email"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 hover:border-green-500 focus:border-green-500 focus:outline-none transition-all duration-300 text-gray-900"
+            />
+          </div>
+
+          <div className="mb-6">
+            <label className="block text-gray-900 font-medium mb-2">
+              Puhelinnumero *
+            </label>
+            <input
+              type="tel"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 hover:border-green-500 focus:border-green-500 focus:outline-none transition-all duration-300 text-gray-900"
+            />
+          </div>
+
+          <div className="mb-6">
+            <label className="block text-gray-900 font-medium mb-2">
+              Toimitusosoite *
+            </label>
+            <input
+              type="text"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 hover:border-green-500 focus:border-green-500 focus:outline-none transition-all duration-300 text-gray-900"
+            />
+          </div>
+
+          <div className="mb-6">
+            <label className="block text-gray-900 font-medium mb-2">
+              Postinumero *
+            </label>
+            <input
+              type="text"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 hover:border-green-500 focus:border-green-500 focus:outline-none transition-all duration-300 text-gray-900"
+            />
+          </div>
+
+          <div className="mb-6">
+            <label className="block text-gray-900 font-medium mb-2">
+              Postitoimipaikka *
+            </label>
+            <input
+              type="text"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 hover:border-green-500 focus:border-green-500 focus:outline-none transition-all duration-300 text-gray-900"
+            />
+          </div>
+
           <div className="text-center">
             <button className="bg-gray-900 text-white px-8 py-4 rounded-xl font-semibold hover:bg-gray-800 transition-all duration-300 border border-gray-700 hover:border-gray-600">
-              Contact Us
+              Kilpailuta
             </button>
           </div>
         </div>
