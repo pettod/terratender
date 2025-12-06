@@ -70,16 +70,10 @@ export default function TenderDetail() {
 
           {selectedQuote ? (
             <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
-              <div className="flex items-center justify-between mb-6">
+              <div className="mb-6">
                 <h2 className="text-2xl font-bold text-gray-900">
                   Yhdistetty tarjous
                 </h2>
-                <button
-                  onClick={() => window.history.back()}
-                  className="text-gray-500 hover:text-gray-700"
-                >
-                  ✕
-                </button>
               </div>
 
               <div className="space-y-4 mb-6">
