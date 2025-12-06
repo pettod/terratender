@@ -1,0 +1,59 @@
+'use client'
+
+import Link from 'next/link'
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
+
+export default function Tenders() {
+  return (
+    <main className="min-h-screen bg-green-50/30">
+      <Navbar />
+      
+      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 text-center">
+            Kilpailutukset
+          </h1>
+          <p className="text-lg text-gray-600 mb-12 text-center max-w-3xl mx-auto">
+            Seuraa kilpailutustesi tilaa ja tarjouksia täältä.
+          </p>
+
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12">
+              <div className="text-center py-12">
+                <svg
+                  className="mx-auto h-16 w-16 text-gray-400 mb-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                  />
+                </svg>
+                <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+                  Ei kilpailutuksia vielä
+                </h2>
+                <p className="text-gray-600 mb-8">
+                  Kun luot ensimmäisen kilpailutuksesi, se näkyy tässä.
+                </p>
+                <Link
+                  href="/new-tender"
+                  className="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-200"
+                >
+                  Luo uusi kilpailutus
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </main>
+  )
+}
+

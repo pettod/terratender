@@ -41,21 +41,21 @@ export default function Navbar() {
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
-              href="/kilpailutukset"
+              href="/tenders"
               className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
             >
               Kilpailutukset
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
-              href="/tilaukset"
+              href="/orders"
               className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
             >
               Tilaukset
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
-              href="/apua"
+              href="/help"
               className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
             >
               Apua
@@ -66,7 +66,7 @@ export default function Navbar() {
           {/* Right side: New Tender button and User logged in indicator */}
           <div className="hidden md:flex items-center gap-4 flex-shrink-0">
             <Link
-              href="/uusi-kilpailutus"
+              href="/new-tender"
               className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200"
             >
               Uusi kilpailutus
