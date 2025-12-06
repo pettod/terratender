@@ -61,16 +61,17 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-green-50/30">
       <Navbar />
       <Hero />
 
       {/* Contact Section */}
       <section
         id="contact"
-        className="py-20 px-4 sm:px-6 lg:px-8 bg-white"
+        className="py-20 px-4 sm:px-6 lg:px-8"
       >
         <div className="max-w-4xl mx-auto animate-fade-in">
+          <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12">
           <div className="mb-6">
             <label className="block text-gray-900 font-medium mb-2">
               Pyydän tarjouksen seuraavista tuotteista tai palveluista *
@@ -201,10 +202,11 @@ export default function Home() {
           <div className="text-center">
             <button
               onClick={handleSubmit}
-              className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors duration-200 shadow-md"
+              className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors duration-200"
             >
               Kilpailuta
             </button>
+          </div>
           </div>
         </div>
       </section>
