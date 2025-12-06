@@ -201,7 +201,7 @@ export default function Home() {
           <div className="text-center">
             <button
               onClick={handleSubmit}
-              className="bg-gray-900 text-white px-8 py-4 rounded-xl font-semibold hover:bg-gray-800 transition-all duration-300 border border-gray-700 hover:border-gray-600"
+              className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors duration-200 shadow-md"
             >
               Kilpailuta
             </button>
