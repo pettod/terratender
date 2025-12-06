@@ -4,9 +4,10 @@ import { useRef, forwardRef, useState, useEffect } from 'react'
 
 interface TextareaWithAttachmentProps {
   onChange?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void
+  error?: boolean
 }
 
-const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttachmentProps>(({ onChange }, ref) => {
+const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttachmentProps>(({ onChange, error }, ref) => {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [attachedFiles, setAttachedFiles] = useState<File[]>([])
   const [isDragging, setIsDragging] = useState(false)
@@ -174,7 +175,11 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
         </div>
       )}
       <div
-        className="rounded-xl border border-gray-200 hover:border-green-500 p-4 transition-colors duration-300"
+        className={`rounded-xl border p-4 transition-colors duration-300 ${
+          error
+            ? 'border-red-500'
+            : 'border-gray-200 hover:border-green-500'
+        }`}
         onDragEnter={handleDragEnter}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}

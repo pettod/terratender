@@ -110,6 +110,7 @@ export default function NewTender() {
                   <TextareaWithAttachment
                     ref={messageRef}
                     onChange={() => clearError('message')}
+                    error={!!errors.message}
                   />
                   {errors.message && (
                     <p className="mt-1 text-sm text-red-600">{errors.message}</p>
