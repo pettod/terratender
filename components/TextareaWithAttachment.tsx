@@ -21,7 +21,7 @@ export default function TextareaWithAttachment() {
     <div className="relative">
       <textarea
         placeholder="Kirjoita viestisi tähän"
-        className="w-full px-4 py-3 rounded-xl border border-gray-200 hover:border-green-500 focus:border-green-500 focus:outline-none transition-all duration-300 resize-y min-h-[150px] text-gray-900 placeholder-gray-400"
+        className="w-full px-4 py-3 rounded-xl border border-gray-200 hover:border-green-500 focus:border-green-500 focus:outline-none transition-all duration-300 resize-none min-h-[150px] text-gray-900 placeholder-gray-400"
         rows={6}
       />
       <div className="absolute bottom-3 left-4 group">
