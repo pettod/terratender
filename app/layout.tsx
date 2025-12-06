@@ -5,7 +5,7 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Landscape Tendering Demo',
+  title: 'TerraTender',
   description: 'Modern responsive website with Tailwind CSS',
 }
 

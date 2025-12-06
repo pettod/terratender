@@ -28,9 +28,10 @@ export default function Navbar() {
           <div className="flex-shrink-0">
             <Link
               href="/"
-              className="text-2xl md:text-3xl font-bold text-gray-900 hover:text-gray-700 transition-colors duration-200"
+              className="text-2xl md:text-3xl font-bold text-gray-900 hover:text-gray-700 transition-colors duration-200 flex items-center gap-2"
             >
-              Landscape
+              <span className="text-2xl md:text-3xl">🌳</span>
+              TerraTender
             </Link>
           </div>
 
