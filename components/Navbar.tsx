@@ -23,7 +23,7 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 md:h-20">
+        <div className="flex justify-between items-center h-16 md:h-20 relative">
           {/* Logo/Title */}
           <div className="flex-shrink-0">
             <Link
@@ -34,8 +34,8 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Navigation Links */}
-          <div className="hidden md:flex space-x-8">
+          {/* Navigation Links - Centered */}
+          <div className="hidden md:flex space-x-8 absolute left-1/2 transform -translate-x-1/2">
             <Link
               href="#home"
               className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200"
