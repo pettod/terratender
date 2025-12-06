@@ -62,6 +62,49 @@ export default function Navbar() {
             </Link>
           </div>
 
+          {/* User logged in indicator with dropdown */}
+          <div className="hidden md:flex items-center gap-2 flex-shrink-0">
+            <div className="relative group">
+              <div className="flex items-center gap-2 text-gray-700 cursor-pointer hover:text-gray-900 transition-colors duration-200">
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  />
+                </svg>
+                <span className="text-sm font-medium">Peter</span>
+              </div>
+              {/* Dropdown menu */}
+              <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="py-1">
+                  <Link
+                    href="#settings"
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200"
+                  >
+                    Settings
+                  </Link>
+                  <button
+                    className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200"
+                    onClick={() => {
+                      // Handle logout logic here
+                      console.log('Log out clicked')
+                    }}
+                  >
+                    Log out
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Mobile menu button */}
           <div className="md:hidden">
             <button className="text-gray-700 hover:text-gray-900 transition-colors duration-200">
