@@ -37,33 +37,39 @@ export default function Navbar() {
           {/* Navigation Links - Centered */}
           <div className="hidden md:flex space-x-8 absolute left-1/2 transform -translate-x-1/2">
             <Link
-              href="#home"
+              href="/"
               className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200"
             >
-              Home
+              Koti
             </Link>
             <Link
-              href="#services"
+              href="/kilpailutukset"
               className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200"
             >
-              Services
+              Kilpailutukset
             </Link>
             <Link
-              href="#about"
+              href="/tilaukset"
               className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200"
             >
-              About
+              Tilaukset
             </Link>
             <Link
-              href="#contact"
+              href="/apua"
               className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200"
             >
-              Contact
+              Apua
             </Link>
           </div>
 
-          {/* User logged in indicator with dropdown */}
-          <div className="hidden md:flex items-center gap-2 flex-shrink-0">
+          {/* Right side: New Tender button and User logged in indicator */}
+          <div className="hidden md:flex items-center gap-4 flex-shrink-0">
+            <Link
+              href="/uusi-kilpailutus"
+              className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200"
+            >
+              Uusi kilpailutus
+            </Link>
             <div className="relative group">
               <div className="flex items-center gap-2 text-gray-700 cursor-pointer hover:text-gray-900 transition-colors duration-200">
                 <svg
