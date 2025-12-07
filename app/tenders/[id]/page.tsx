@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect, useMemo, useCallback } from 'react'
 import { useSearchParams, useParams } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
@@ -14,6 +15,53 @@ export default function TenderDetail() {
   const tenderId = params.id as string
   
   const tender = getTenderById(tenderId)
+  
+  // Memoize these to prevent unnecessary recalculations
+  const cheapestQuotes = useMemo(() => {
+    return tender ? getCheapestQuotes(tender, 3) : []
+  }, [tender])
+  
+  const selectedQuote = useMemo(() => {
+    return quoteId && tender ? getQuoteById(tender, quoteId) : null
+  }, [quoteId, tender])
+  
+  // Track which delivery groups are selected (using Set for O(1) lookups)
+  const [selectedDeliveries, setSelectedDeliveries] = useState<Set<number>>(new Set())
+  
+  // Initialize with all deliveries selected when quote changes
+  useEffect(() => {
+    if (selectedQuote && selectedQuote.deliveryGroups.length > 0) {
+      setSelectedDeliveries(new Set(selectedQuote.deliveryGroups.map((_, index) => index)))
+    } else {
+      setSelectedDeliveries(new Set())
+    }
+  }, [selectedQuote?.id]) // Only depend on quote ID, not the entire object
+  
+  // Memoized toggle function
+  const toggleDelivery = useCallback((index: number) => {
+    setSelectedDeliveries(prev => {
+      const newSet = new Set(prev)
+      if (newSet.has(index)) {
+        newSet.delete(index)
+      } else {
+        newSet.add(index)
+      }
+      return newSet
+    })
+  }, [])
+  
+  // Memoized calculations
+  const selectedDeliveryTotal = useMemo(() => {
+    if (!selectedQuote) return 0
+    return selectedQuote.deliveryGroups
+      .filter((_, index) => selectedDeliveries.has(index))
+      .reduce((sum, group) => sum + group.deliveryCost, 0)
+  }, [selectedQuote, selectedDeliveries])
+  
+  const finalTotal = useMemo(() => {
+    if (!selectedQuote) return 0
+    return selectedQuote.totalItemPrice + selectedDeliveryTotal
+  }, [selectedQuote, selectedDeliveryTotal])
   
   if (!tender) {
     return (
@@ -31,9 +79,6 @@ export default function TenderDetail() {
       </main>
     )
   }
-
-  const cheapestQuotes = getCheapestQuotes(tender, 3)
-  const selectedQuote = quoteId ? getQuoteById(tender, quoteId) : null
 
   return (
     <main className="min-h-screen bg-green-50/30">
@@ -95,9 +140,18 @@ export default function TenderDetail() {
                       <tbody>
                         {selectedQuote.items.map((item, index) => {
                           // Find the delivery group for this item to get the actual delivery cost
-                          const deliveryGroup = selectedQuote.deliveryGroups.find(g => 
+                          const deliveryGroupIndex = selectedQuote.deliveryGroups.findIndex(g => 
                             g.companyName === item.companyName
                           )
+                          const deliveryGroup = deliveryGroupIndex >= 0 
+                            ? selectedQuote.deliveryGroups[deliveryGroupIndex] 
+                            : null
+                          
+                          // Check if this delivery group is selected
+                          const isDeliverySelected = deliveryGroupIndex >= 0 
+                            ? selectedDeliveries.has(deliveryGroupIndex)
+                            : false
+                          
                           // If multiple items from same company, divide shared cost, otherwise use individual cost
                           const itemDeliveryCost = deliveryGroup 
                             ? (deliveryGroup.items.length > 1 
@@ -114,7 +168,7 @@ export default function TenderDetail() {
                                 {item.pricePerUnit.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
                               </td>
                               <td className="py-3 pr-4 text-right text-gray-600">
-                                {itemDeliveryCost > 0 ? (
+                                {isDeliverySelected && itemDeliveryCost > 0 ? (
                                   <span>
                                     {itemDeliveryCost.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                     {deliveryGroup && deliveryGroup.items.length > 1 && (
@@ -143,24 +197,39 @@ export default function TenderDetail() {
               <div className="border-t border-gray-200 pt-4 space-y-4 mb-6">
                 <h3 className="text-lg font-semibold text-gray-900">Toimitukset</h3>
                 <div className="space-y-3">
-                  {selectedQuote.deliveryGroups.map((group, index) => (
-                    <div key={index} className="bg-gray-50 rounded-lg p-4">
-                      <div className="flex justify-between items-start mb-2">
-                        <div>
-                          <span className="font-medium text-gray-900">Yritys: {group.companyName}</span>
-                          <p className="text-sm text-gray-600 mt-1">
-                            Toimituspäivä: {new Date(group.deliveryDate).toLocaleDateString('fi-FI')}
-                          </p>
-                          <p className="text-xs text-gray-500 mt-1">
-                            Tuotteet: {group.items.map(i => i.itemName).join(', ')}
-                          </p>
+                  {selectedQuote.deliveryGroups.map((group, index) => {
+                    const isSelected = selectedDeliveries.has(index)
+                    return (
+                      <div key={index} className="bg-gray-50 rounded-lg p-4">
+                        <div className="flex items-start gap-4">
+                          <div className="flex-shrink-0 mt-1">
+                            <input
+                              type="checkbox"
+                              checked={isSelected}
+                              onChange={() => toggleDelivery(index)}
+                              className="w-5 h-5 text-green-600 border-gray-300 rounded focus:ring-green-500 focus:ring-2 cursor-pointer"
+                            />
+                          </div>
+                          <div className="flex-1 flex justify-between items-start">
+                            <div>
+                              <span className={`font-medium ${isSelected ? 'text-gray-900' : 'text-gray-400 line-through'}`}>
+                                Yritys: {group.companyName}
+                              </span>
+                              <p className={`text-sm mt-1 ${isSelected ? 'text-gray-600' : 'text-gray-400 line-through'}`}>
+                                Toimituspäivä: {new Date(group.deliveryDate).toLocaleDateString('fi-FI')}
+                              </p>
+                              <p className={`text-xs mt-1 ${isSelected ? 'text-gray-500' : 'text-gray-400 line-through'}`}>
+                                Tuotteet: {group.items.map(i => i.itemName).join(', ')}
+                              </p>
+                            </div>
+                            <span className={`font-medium ${isSelected ? 'text-gray-900' : 'text-gray-400 line-through'}`}>
+                              {group.deliveryCost.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+                            </span>
+                          </div>
                         </div>
-                        <span className="font-medium text-gray-900">
-                          {group.deliveryCost.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
-                        </span>
                       </div>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
               </div>
 
@@ -171,11 +240,11 @@ export default function TenderDetail() {
                 </div>
                 <div className="flex justify-between text-gray-700">
                   <span>Toimitukset yhteensä</span>
-                  <span>{selectedQuote.totalDeliveryPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}</span>
+                  <span>{selectedDeliveryTotal.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}</span>
                 </div>
                 <div className="flex justify-between text-lg font-bold text-gray-900 pt-3 border-t border-gray-200">
                   <span>Yhteensä</span>
-                  <span>{selectedQuote.totalPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}</span>
+                  <span>{finalTotal.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}</span>
                 </div>
                 <div className="pt-3 border-t border-gray-200">
                   <span className="text-gray-500 text-sm">Aikaisin toimituspäivä:</span>
