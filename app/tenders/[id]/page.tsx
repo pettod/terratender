@@ -197,7 +197,7 @@ export default function TenderDetail() {
               {cheapestQuotes.length > 0 && (
                 <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8">
                   <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                    Kolme halvinta tarjousta
+                    Kolme edullisinta tarjousta
                   </h2>
                   <div className="space-y-4">
                     {cheapestQuotes.map((quote, index) => (
@@ -206,26 +206,34 @@ export default function TenderDetail() {
                         href={`/tenders/${tender.id}?quote=${quote.id}`}
                         className="block bg-green-50 border-2 border-green-200 rounded-lg p-5 hover:border-green-400 transition-colors"
                       >
-                        <div className="flex items-center justify-between mb-3">
-                          <span className="text-sm font-medium text-gray-700">
-                            {index + 1}. Yhdistetty tarjous
-                          </span>
+                        <div className="flex items-start justify-between">
+                          <div className="flex-1">
+                            <div className="mb-3">
+                              <span className="text-xl font-semibold text-gray-700">
+                                Tarjous {String.fromCharCode(65 + index)}
+                              </span>
+                            </div>
+                            <div className="space-y-1">
+                              <p className="text-xs text-gray-500">
+                                Tuotteet: {quote.totalItemPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+                              </p>
+                              <p className="text-xs text-gray-500">
+                                Toimitukset: {quote.totalDeliveryPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+                              </p>
+                              <p className="text-xs text-gray-500">
+                                Aikaisin toimitus: {new Date(quote.earliestDeliveryDate).toLocaleDateString('fi-FI')}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="text-right ml-4">
+                            <div className="text-2xl font-bold text-green-700 mb-2">
+                              {quote.totalPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+                            </div>
+                            <span className="text-sm text-green-600 font-medium">
+                              Näytä yksityiskohdat →
+                            </span>
+                          </div>
                         </div>
-                        <div className="text-2xl font-bold text-green-700 mb-2">
-                          {quote.totalPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
-                        </div>
-                        <p className="text-xs text-gray-500 mb-2">
-                          Tuotteet: {quote.totalItemPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
-                        </p>
-                        <p className="text-xs text-gray-500 mb-2">
-                          Toimitukset: {quote.totalDeliveryPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
-                        </p>
-                        <p className="text-xs text-gray-500 mb-3">
-                          Aikaisin toimitus: {new Date(quote.earliestDeliveryDate).toLocaleDateString('fi-FI')}
-                        </p>
-                        <span className="text-sm text-green-600 font-medium">
-                          Näytä yksityiskohdat →
-                        </span>
                       </Link>
                     ))}
                   </div>
