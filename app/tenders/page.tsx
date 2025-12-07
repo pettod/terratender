@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { tendersData } from '@/data/tenders'
-import { getCheapestQuotes, getUniqueCompaniesCount } from '@/data/tenders'
+import { getCheapestQuotes, getUniqueCompaniesCount, getPriceVariance } from '@/data/tenders'
 
 export default function Tenders() {
   return (
@@ -57,6 +57,7 @@ export default function Tenders() {
               {tendersData.map((tender) => {
                 const cheapestQuotes = getCheapestQuotes(tender, 1)
                 const cheapestPrice = cheapestQuotes.length > 0 ? cheapestQuotes[0].totalPrice : null
+                const priceVariance = getPriceVariance(tender)
                 return (
                   <div key={tender.id} className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8">
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-6">
@@ -100,6 +101,37 @@ export default function Tenders() {
                         </span>
                       </div>
                     </div>
+
+                    {priceVariance && priceVariance.savings > 0 && (
+                      <div className="mt-6 mb-4 py-4 px-4 bg-green-50 rounded-lg border border-green-200">
+                        <div className="flex items-center gap-4 text-sm flex-wrap">
+                          <div>
+                            <span className="text-gray-600">Halvin: </span>
+                            <span className="font-semibold text-green-700">
+                              {priceVariance.cheapest.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Kallein: </span>
+                            <span className="font-semibold text-gray-700">
+                              {priceVariance.mostExpensive.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="text-gray-600">Keskimäärin: </span>
+                            <span className="font-semibold text-gray-700">
+                              {priceVariance.average.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            </span>
+                          </div>
+                          <div className="ml-auto">
+                            <span className="text-gray-600">Säästö vs. keskiarvo: </span>
+                            <span className="font-bold text-green-700">
+                              {priceVariance.savings.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })} ({priceVariance.savingsPercent}%)
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
 
                     {tender.quotesReceived > 0 && (
                       <Link
