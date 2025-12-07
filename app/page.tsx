@@ -28,7 +28,7 @@ export default function Home() {
           </p>
           <Link
             href="/new-tender"
-            className="inline-block bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-lg font-semibold text-lg transition-colors duration-200 shadow-lg hover:shadow-xl"
+            className="inline-block bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-lg font-semibold text-lg transition-colors duration-200"
           >
             Tee tarjouspyyntö
           </Link>
