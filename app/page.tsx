@@ -17,21 +17,24 @@ export default function Home() {
         }}
       >
         {/* Overlay for text readability */}
-        <div className="absolute inset-0 bg-green-50/40 backdrop-blur-[1px]"></div>
+        <div className="absolute inset-0 bg-green-50/20 backdrop-blur-[1px]"></div>
         
-        <div className="max-w-7xl mx-auto text-center relative z-10">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 mb-6">
-            Yksi tarjouspyyntö – edullisimmat hinnat kymmeniltä toimittajilta
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-800 max-w-4xl mx-auto mb-8 leading-relaxed">
-            Alustamme tekee viheralan ammattilaisten ja rakentajien arjesta huomattavasti helpompaa. Sen sijaan, että käyttäisit tunteja eri tavarantoimittajien etsimiseen, hintojen vertailuun ja tarjousten selvittämiseen, teet meillä vain yhden tarjouspyynnön. Me hoidamme loput.
-          </p>
-          <Link
-            href="/new-tender"
-            className="inline-block bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-lg font-semibold text-lg transition-colors duration-200"
-          >
-            Tee tarjouspyyntö
-          </Link>
+        <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-center px-4 sm:px-6 lg:px-8">
+          {/* Semi-transparent white text box */}
+          <div className="bg-white/70 backdrop-blur-sm rounded-lg p-8 md:p-12 max-w-4xl w-full text-center shadow-lg">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 mb-6">
+              Viheralan kilpailutus yhdellä klikkauksella
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-800 mb-8 leading-relaxed">
+              Sen sijaan, että käyttäisit tunteja eri tavarantoimittajien etsimiseen, hintojen vertailuun ja tarjousten optimoimiseen, teet meillä vain yhden tarjouspyynnön. Työkalumme hoitaa loput.
+            </p>
+            <Link
+              href="/new-tender"
+              className="inline-block bg-green-600 hover:bg-green-700 text-white px-10 py-4 rounded-lg font-semibold text-lg transition-colors duration-200"
+            >
+              Tee tarjouspyyntö
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -254,7 +257,7 @@ export default function Home() {
             Miksi me?
           </h2>
           <p className="text-xl text-gray-700 mb-8 leading-relaxed">
-            Olemme rakentaneet alustan, joka yksinkertaistaa viheralan ja rakentamisen tarjousprosessia. Sen sijaan, että käyttäisit aikaa useiden toimittajien etsimiseen ja hintojen vertailuun, teet vain yhden tarjouspyynnön. Me hoidamme markkinakartoituksen, kilpailutuksen ja vertailun puolestasi.
+            Olemme rakentaneet alustan, joka yksinkertaistaa viheralan ja rakentamisen tarjousprosessia. Sen sijaan, että käyttäisit aikaa useiden toimittajien etsimiseen ja hintojen vertailuun, teet vain yhden tarjouspyynnön. TerraTenderillä teet markkinakartoituksen, kilpailutuksen ja vertailun välittömästi.
           </p>
           <Link
             href="/new-tender"

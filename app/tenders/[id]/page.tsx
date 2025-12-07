@@ -213,7 +213,7 @@ export default function TenderDetail() {
                           <div className="flex-1 flex justify-between items-start">
                             <div>
                               <span className={`font-medium ${isSelected ? 'text-gray-900' : 'text-gray-400 line-through'}`}>
-                                Yritys: {group.companyName}
+                                {group.companyName}
                               </span>
                               <p className={`text-sm mt-1 ${isSelected ? 'text-gray-600' : 'text-gray-400 line-through'}`}>
                                 Toimituspäivä: {new Date(group.deliveryDate).toLocaleDateString('fi-FI')}
