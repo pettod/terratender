@@ -207,7 +207,7 @@ export default function TenderDetail() {
                               type="checkbox"
                               checked={isSelected}
                               onChange={() => toggleDelivery(index)}
-                              className="w-5 h-5 text-green-600 border-gray-300 rounded focus:ring-green-500 focus:ring-2 cursor-pointer"
+                              className="w-5 h-5 text-green-600 border-gray-300 rounded cursor-pointer"
                             />
                           </div>
                           <div className="flex-1 flex justify-between items-start">
