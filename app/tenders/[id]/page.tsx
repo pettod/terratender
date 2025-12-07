@@ -183,6 +183,13 @@ export default function TenderDetail() {
                     {new Date(selectedQuote.earliestDeliveryDate).toLocaleDateString('fi-FI')}
                   </span>
                 </div>
+                <div className="pt-6">
+                  <button
+                    className="w-full py-4 px-6 rounded-lg font-semibold text-lg transition-colors duration-200 bg-green-600 hover:bg-green-700 text-white"
+                  >
+                    Osta tämä tarjous
+                  </button>
+                </div>
               </div>
             </div>
           ) : (
