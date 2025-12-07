@@ -13,6 +13,7 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
   const [isDragging, setIsDragging] = useState(false)
   const [draggedFiles, setDraggedFiles] = useState<File[]>([])
   const dragCounter = useRef(0)
+  const dropHandledLocally = useRef(false)
 
   const handlePlusClick = () => {
     fileInputRef.current?.click()
@@ -38,6 +39,8 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
     e.preventDefault()
     e.stopPropagation()
     dragCounter.current++
+    // Mark that we're handling this drag locally
+    dropHandledLocally.current = true
     if (e.dataTransfer.types.includes('Files')) {
       setIsDragging(true)
       const files = e.dataTransfer.files
@@ -59,12 +62,17 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
     if (dragCounter.current === 0) {
       setIsDragging(false)
       setDraggedFiles([])
+      dropHandledLocally.current = false
     }
   }
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault()
     e.stopPropagation()
+    
+    // Set flag immediately to prevent global handler from processing
+    dropHandledLocally.current = true
+    
     dragCounter.current = 0
     setIsDragging(false)
 
@@ -74,6 +82,11 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
       setAttachedFiles(prev => [...prev, ...newFiles])
       setDraggedFiles([])
     }
+
+    // Reset flag after event propagation completes
+    setTimeout(() => {
+      dropHandledLocally.current = false
+    }, 0)
   }
 
   // Global drag event handlers for dropping anywhere on the screen
@@ -108,6 +121,17 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
 
     const handleGlobalDrop = (e: DragEvent) => {
       e.preventDefault()
+      
+      // If the local handler already processed this drop, just reset state
+      if (dropHandledLocally.current) {
+        dragCounter.current = 0
+        setIsDragging(false)
+        setDraggedFiles([])
+        dropHandledLocally.current = false
+        return
+      }
+
+      // Only process files if drop happened outside the component
       dragCounter.current = 0
       setIsDragging(false)
 
