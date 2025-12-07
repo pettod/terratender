@@ -41,7 +41,7 @@ export default function Home() {
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-16">
             Miten palvelu toimii
           </h2>
-          <div className="space-y-12 md:space-y-0">
+          <div className="space-y-12 md:space-y-24">
             {/* Steps 1-3 in a row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
               {/* Step 1 */}
@@ -73,7 +73,7 @@ export default function Home() {
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Automaattinen kilpailutus</h3>
                 <p className="text-gray-600">
-                  Järjestelmä kilpailuttaa tuotteet eri toimijoiden kesken, pyytää tarjoukset ja selvittää todelliset kokonaishinnat (tuote + kuljetus).
+                  Järjestelmä kilpailuttaa tuotteet eri toimijoiden kesken, pyytää tarjoukset ja optimoi todelliset kokonaishinnat (tuote + kuljetus).
                 </p>
               </div>
             </div>
