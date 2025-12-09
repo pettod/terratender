@@ -23,7 +23,7 @@ export default function Pricing() {
 
       {/* Pricing Cards Section */}
       <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
             {/* Buyer Pricing Card */}
             <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 flex flex-col">
