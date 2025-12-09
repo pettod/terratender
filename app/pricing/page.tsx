@@ -9,21 +9,17 @@ export default function Pricing() {
     <main className="min-h-screen bg-white">
       <Navbar />
       
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-green-50 to-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Hinnasto
-          </h1>
-          <p className="text-xl text-gray-600 mb-12">
-            Yksinkertainen ja läpinäkyvä hinnoittelu kaikille alustan käyttäjille
-          </p>
-        </div>
-      </section>
-
       {/* Pricing Cards Section */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
+      <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+              Hinnasto
+            </h1>
+            <p className="text-xl text-gray-600 mb-12">
+              Yksinkertainen ja läpinäkyvä hinnoittelu kaikille alustan käyttäjille
+            </p>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
             {/* Buyer Pricing Card */}
             <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 flex flex-col">
@@ -146,10 +142,10 @@ export default function Pricing() {
       </section>
 
       {/* Transaction Fee Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-green-50">
         <div className="max-w-4xl mx-auto">
           <div className="bg-white rounded-2xl p-8 md:p-12 border border-gray-200">
-            <div className="text-center mb-8">
+            <div className="text-center">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
                 Transaktioiden käsittelymaksu
               </h2>
@@ -158,29 +154,8 @@ export default function Pricing() {
                 <span className="text-xl text-gray-600 ml-2">marginaali</span>
               </div>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Veloitamme 2.5% marginaalin jokaisesta alustan kautta tehdystä transaktiosta. 
-                Tämä kattaa maksun käsittelyn, turvallisuuden ja alustan ylläpidon.
+                Veloitamme 2.5% marginaalin jokaisesta alustan kautta tehdystä transaktiosta.
               </p>
-            </div>
-
-            <div className="mt-8">
-              <div className="bg-green-50 rounded-lg p-6 max-w-md mx-auto">
-                <h3 className="font-semibold text-gray-900 mb-2">Mitä maksu kattaa</h3>
-                <ul className="space-y-2 text-gray-700 text-sm">
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-600 mt-1">•</span>
-                    <span>Turvallinen maksunkäsittely</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-600 mt-1">•</span>
-                    <span>Toimittajien koordinoinnin</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-600 mt-1">•</span>
-                    <span>Alustan ylläpidon</span>
-                  </li>
-                </ul>
-              </div>
             </div>
           </div>
         </div>
