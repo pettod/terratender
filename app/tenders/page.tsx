@@ -62,6 +62,9 @@ export default function Tenders() {
                     <div key={tender.id} className={index !== tendersData.length - 1 ? 'pb-6 border-b border-gray-200' : ''}>
                       <div className="flex flex-col md:flex-row md:items-start md:justify-between">
                         <div className="flex-1">
+                          <div className="text-sm text-gray-600 mb-2">
+                            <span>{new Date(tender.createdAt).toLocaleDateString('fi-FI')}</span>
+                          </div>
                           <h2 className="text-2xl font-bold text-gray-900 mb-2">
                             {tender.title}
                           </h2>
@@ -76,10 +79,6 @@ export default function Tenders() {
                             <div className="flex items-center gap-2">
                               <span className="font-medium">Vastaanotettu:</span>
                               <span className="text-green-600 font-semibold">{getUniqueCompaniesCount(tender)} yritykseltä</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <span className="font-medium">Luotu:</span>
-                              <span>{new Date(tender.createdAt).toLocaleDateString('fi-FI')}</span>
                             </div>
                           </div>
                         </div>

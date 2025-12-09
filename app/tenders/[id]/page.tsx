@@ -91,6 +91,9 @@ export default function TenderDetail() {
           </Link>
 
           <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
+            <div className="text-sm text-gray-600 mb-2">
+              <span>{new Date(tender.createdAt).toLocaleDateString('fi-FI')}</span>
+            </div>
             <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
               {tender.title}
             </h1>
@@ -105,10 +108,6 @@ export default function TenderDetail() {
               <div>
                 <span className="text-gray-500">Vastaanotettu:</span>
                 <span className="ml-2 font-medium text-green-600">{getUniqueCompaniesCount(tender)} yritykseltä</span>
-              </div>
-              <div>
-                <span className="text-gray-500">Luotu:</span>
-                <span className="ml-2 font-medium">{new Date(tender.createdAt).toLocaleDateString('fi-FI')}</span>
               </div>
             </div>
           </div>
