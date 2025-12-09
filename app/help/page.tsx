@@ -6,8 +6,8 @@ import Footer from '@/components/Footer'
 export default function Help() {
   const faqItems = [
     {
-      question: 'Saako muut yritykset tietää toisten yritysten tarjouksista?',
-      answer: 'Ehdottomasti ei. Tarjoukset ovat yksityisiä ja kilpailutus hoidetaan anonyymisti.'
+      question: 'Saavatko muut yritykset nähdä toisten yritysten tarjoukset?',
+      answer: 'Eivät missään tapauksessa. Kaikki tarjoukset ovat luottamuksellisia, ja kilpailutus toteutetaan täysin anonyymisti. Myös tilaaja näkee tarjoavat yritykset vasta tilausvahvistuksen jälkeen.'
     },
     {
       question: 'Kuinka kauan kestää saada tarjouksia?',
