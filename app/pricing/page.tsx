@@ -26,22 +26,30 @@ export default function Pricing() {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
             {/* Supplier/Contractor Pricing Card */}
-            <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 flex flex-col">
-              <div className="text-center mb-8">
-                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+            <div className="bg-gradient-to-br from-green-800 via-green-700 to-green-600 border-2 rounded-2xl p-8 flex flex-col relative overflow-hidden" style={{ borderColor: '#22c55e' }}>
+              {/* Bright green diagonal line from bottom left to top right */}
+              <div 
+                className="absolute inset-0 pointer-events-none rounded-2xl"
+                style={{
+                  background: 'linear-gradient(135deg, transparent 25%, rgba(144, 238, 144, 0.3) 45%, rgba(144, 238, 144, 0.4) 50%, rgba(144, 238, 144, 0.3) 55%, transparent 75%)'
+                }}
+              ></div>
+              
+              <div className="text-center mb-8 relative z-10">
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
                   Toimittajat ja urakoitsijat
                 </h2>
                 <div className="mb-6">
-                  <span className="text-5xl md:text-6xl font-bold text-gray-900">200€</span>
-                  <span className="text-xl text-gray-600 ml-2">/vuosi</span>
+                  <span className="text-5xl md:text-6xl font-bold text-white">200€</span>
+                  <span className="text-xl text-green-100 ml-2">/vuosi</span>
                 </div>
-                <p className="text-gray-600 mb-6">
+                <p className="text-green-50">
                   Liity alustaan ja aloita tarjouksien vastaanotto
                 </p>
               </div>
               
               {/* Early Bird Badge */}
-              <div className="bg-gradient-to-r from-yellow-400 to-orange-400 rounded-lg p-4 mb-6 text-center">
+              <div className="bg-gradient-to-r from-yellow-400 to-orange-400 rounded-lg p-4 mb-6 text-center relative z-10">
                 <div className="flex items-center justify-center gap-2 mb-2">
                   <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -56,30 +64,30 @@ export default function Pricing() {
                 </p>
               </div>
 
-              <ul className="space-y-4 mb-8 flex-grow">
+              <ul className="space-y-4 mb-8 flex-grow relative z-10">
                 <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-gray-700">Helppo tarjousten lähettäminen</span>
+                  <span className="text-white">Helppo tarjousten lähettäminen</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-gray-700">Pääsy laajaan asiakasverkostoon</span>
+                  <span className="text-white">Pääsy laajaan asiakasverkostoon</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-gray-700">Automaattinen kilpailutusprosessi</span>
+                  <span className="text-white">Automaattinen kilpailutusprosessi</span>
                 </li>
               </ul>
 
               <Link
                 href="/new-tender"
-                className="block w-full bg-green-600 hover:bg-green-700 text-white text-center py-4 rounded-full font-semibold text-lg transition-colors duration-200 mt-auto"
+                className="block w-full bg-white text-green-700 text-center py-4 rounded-full font-semibold text-lg transition-all duration-200 mt-auto relative z-10 hover:shadow-[0_0_12px_rgba(255,255,255,0.4)]"
               >
                 Liity nyt
               </Link>
@@ -92,9 +100,9 @@ export default function Pricing() {
                   Tilaajat
                 </h2>
                 <div className="mb-6">
-                  <span className="text-5xl md:text-6xl font-bold text-gray-900">Ilmainen</span>
+                  <span className="text-5xl md:text-6xl font-bold text-gray-900">0€</span>
                 </div>
-                <p className="text-gray-600 mb-6">
+                <p className="text-gray-600">
                   Tee tarjouspyyntöjä ja vertaile tarjouksia
                 </p>
               </div>
@@ -110,7 +118,7 @@ export default function Pricing() {
                   <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-gray-700">Vertailuraportit parhaista tarjouksista</span>
+                  <span className="text-gray-700">Vertailuraportti tarjouksista</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
