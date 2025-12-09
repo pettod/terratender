@@ -132,9 +132,6 @@ export default function TenderDetail() {
         <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-2xl font-bold text-gray-900 mb-4">Kilpailutusta ei löytynyt</h1>
-            <Link href="/tenders" className="text-green-600 hover:text-green-700">
-              ← Takaisin kilpailutuksiin
-            </Link>
           </div>
         </section>
         <Footer />
@@ -148,10 +145,6 @@ export default function TenderDetail() {
       
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <Link href="/tenders" className="text-green-600 hover:text-green-700 mb-6 inline-block">
-            ← Takaisin kilpailutuksiin
-          </Link>
-
           <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
             <div className="text-sm text-gray-600 mb-2">
               <span>{new Date(tender.createdAt).toLocaleDateString('fi-FI')}</span>
