@@ -149,8 +149,8 @@ export default function Pricing() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-              <div className="bg-green-50 rounded-lg p-6">
+            <div className="mt-8">
+              <div className="bg-green-50 rounded-lg p-6 max-w-md mx-auto">
                 <h3 className="font-semibold text-gray-900 mb-2">Mitä maksu kattaa</h3>
                 <ul className="space-y-2 text-gray-700 text-sm">
                   <li className="flex items-start gap-2">
@@ -164,23 +164,6 @@ export default function Pricing() {
                   <li className="flex items-start gap-2">
                     <span className="text-green-600 mt-1">•</span>
                     <span>Alustan ylläpidon</span>
-                  </li>
-                </ul>
-              </div>
-              <div className="bg-green-50 rounded-lg p-6">
-                <h3 className="font-semibold text-gray-900 mb-2">Läpinäkyvyys</h3>
-                <ul className="space-y-2 text-gray-700 text-sm">
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-600 mt-1">•</span>
-                    <span>Selkeä hinnoittelu</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-600 mt-1">•</span>
-                    <span>Ei piilotettuja maksuja</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-600 mt-1">•</span>
-                    <span>Maksu näkyy ennen vahvistusta</span>
                   </li>
                 </ul>
               </div>
