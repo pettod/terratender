@@ -9,13 +9,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           {/* Company Info */}
           <div>
-            <Link
-              href="/"
-              className="flex items-center gap-2 mb-4 text-2xl font-bold text-white hover:text-green-100 transition-colors duration-200"
-            >
+            <div className="flex items-center gap-2 mb-4 text-2xl font-bold text-white">
               <span className="text-2xl">🌳</span>
               <span>TerraTender</span>
-            </Link>
+            </div>
             <p className="text-green-100 text-sm mb-4">
               Yhteydenottopalvelu maanrakennus- ja maisemointiprojekteihin. Kilpailuta projektisi kymmenien paikallisten yritysten kesken.
             </p>
