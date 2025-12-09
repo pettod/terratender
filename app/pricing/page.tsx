@@ -17,7 +17,7 @@ export default function Pricing() {
               Hinnasto
             </h1>
             <p className="text-xl text-gray-600 mb-12">
-              Yksinkertainen ja läpinäkyvä hinnoittelu kaikille alustan käyttäjille
+              Yksinkertainen hinnoittelu kaikille alustan käyttäjille
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
