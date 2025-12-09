@@ -22,7 +22,7 @@ export default function NewTender() {
   const [selectedCategory, setSelectedCategory] = useState<string>('')
 
   const categories = [
-    'Maisemasuunnittelu',
+    'Piha- tai maisemasuunnittelu',
     'Tuotteiden osto',
     'Urakointi',
     'Tuotteiden osto ja urakointi'
