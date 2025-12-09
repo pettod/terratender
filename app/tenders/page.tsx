@@ -53,65 +53,55 @@ export default function Tenders() {
               </div>
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8">
-              <div className="space-y-6">
-                {tendersData.map((tender, index) => {
-                  const cheapestQuotes = getCheapestQuotes(tender, 1)
-                  const cheapestPrice = cheapestQuotes.length > 0 ? cheapestQuotes[0].totalPrice : null
-                  return (
-                    <div key={tender.id} className={index !== tendersData.length - 1 ? 'pb-6 border-b border-gray-200' : ''}>
-                      <div className="flex flex-col md:flex-row md:items-start md:justify-between">
-                        <div className="flex-1">
-                          <div className="text-sm text-gray-600 mb-2">
-                            <span>{new Date(tender.createdAt).toLocaleDateString('fi-FI')}</span>
-                          </div>
-                          <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                            {tender.title}
-                          </h2>
-                          <p className="text-gray-600 mb-4">
-                            {tender.description}
-                          </p>
-                          <div className="flex items-baseline gap-2">
-                            <div className="text-4xl font-bold text-green-600 leading-none">{getUniqueCompaniesCount(tender)}</div>
-                            <div className="text-sm text-gray-600 self-end pb-1">
-                              <span className="text-xs text-gray-600">/{tender.requestsSent}</span>{' '}
-                              tarjousta vastaanotettu
-                            </div>
-                          </div>
+            <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+              {tendersData.map((tender) => {
+                const cheapestQuotes = getCheapestQuotes(tender, 1)
+                const cheapestPrice = cheapestQuotes.length > 0 ? cheapestQuotes[0].totalPrice : null
+                return (
+                  <Link
+                    key={tender.id}
+                    href={`/tenders/${tender.id}`}
+                    className="block px-6 md:px-8 py-6 md:py-8 hover:bg-gray-50 transition-colors duration-200 cursor-pointer border-b border-gray-100 last:border-b-0"
+                  >
+                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                      <div className="flex-1">
+                        <div className="text-sm text-gray-600 mb-2">
+                          <span>{new Date(tender.createdAt).toLocaleDateString('fi-FI')}</span>
                         </div>
-                        <div className="mt-4 md:mt-0 flex flex-col items-end gap-3">
-                          {cheapestPrice && (
-                            <div className="text-right">
-                              <div className="text-sm text-gray-500 mb-1">Halvin tarjous</div>
-                              <div className="text-2xl font-bold text-green-600">
-                                {cheapestPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
-                              </div>
-                            </div>
-                          )}
-                          <span className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${
-                            tender.status === 'open' 
-                              ? 'bg-green-100 text-green-700' 
-                              : 'bg-gray-100 text-gray-700'
-                          }`}>
-                            {tender.status === 'open' ? 'Avoin' : 'Suljettu'}
-                          </span>
+                        <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                          {tender.title}
+                        </h2>
+                        <p className="text-gray-600 mb-4">
+                          {tender.description}
+                        </p>
+                        <div className="flex items-baseline gap-2">
+                          <div className="text-4xl font-bold text-green-600 leading-none">{getUniqueCompaniesCount(tender)}</div>
+                          <div className="text-sm text-gray-600 self-end pb-1">
+                            <span className="text-xs text-gray-600">/{tender.requestsSent}</span>{' '}
+                            tarjousta vastaanotettu
+                          </div>
                         </div>
                       </div>
-
-                      {tender.quotesReceived > 0 && (
-                        <div className="mt-4">
-                          <Link
-                            href={`/tenders/${tender.id}`}
-                            className="inline-block text-green-600 hover:text-green-700 font-medium"
-                          >
-                            Näytä tarjoukset →
-                          </Link>
-                        </div>
-                      )}
+                      <div className="mt-4 md:mt-0 flex flex-col items-end gap-3 md:text-right">
+                        {cheapestPrice && (
+                          <div>
+                            <div className="text-2xl md:text-3xl font-bold text-green-600">
+                              {cheapestPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+                            </div>
+                          </div>
+                        )}
+                        <span className={`inline-block px-3 py-1 rounded-full text-sm font-semibold border ${
+                          tender.status === 'open' 
+                            ? 'bg-green-100 text-green-800 border-green-200' 
+                            : 'bg-gray-100 text-gray-800 border-gray-200'
+                        }`}>
+                          {tender.status === 'open' ? 'Avoin' : 'Suljettu'}
+                        </span>
+                      </div>
                     </div>
-                  )
-                })}
-              </div>
+                  </Link>
+                )
+              })}
             </div>
           )}
         </div>
