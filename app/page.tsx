@@ -26,7 +26,7 @@ export default function Home() {
               Viheralan kilpailutus yhdellä klikkauksella
             </h1>
             <p className="text-xl md:text-2xl text-gray-800 mb-8 leading-relaxed">
-              Työkalullamme tilaat viheralan tarvikkeet edullisimpaan hintaan vain yhdellä tarjouspyynnöllä.
+              Työkalullamme tilaat viheralan tuotteet ja tarvikkeet edullisimpaan hintaan vain yhdellä tarjouspyynnöllä.
             </p>
             <Link
               href="/new-tender"
