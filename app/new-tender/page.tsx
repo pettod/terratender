@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import TextareaWithAttachment from '@/components/TextareaWithAttachment'
@@ -14,9 +14,32 @@ export default function NewTender() {
   const addressRef = useRef<HTMLInputElement>(null)
   const postalCodeRef = useRef<HTMLInputElement>(null)
   const cityRef = useRef<HTMLInputElement>(null)
+  const dropdownRef = useRef<HTMLDivElement>(null)
 
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+  const [selectedCategory, setSelectedCategory] = useState<string>('')
+
+  const categories = [
+    'Maisemasuunnittelu',
+    'Tuotteiden osto',
+    'Urakointi',
+    'Tuotteiden osto ja urakointi'
+  ]
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [])
 
   const clearError = (field: string) => {
     if (errors[field]) {
@@ -31,6 +54,9 @@ export default function NewTender() {
   const handleSubmit = () => {
     const newErrors: Record<string, string> = {}
 
+    if (!selectedCategory) {
+      newErrors.category = 'Tämä kenttä on pakollinen'
+    }
     if (!messageRef.current?.value.trim()) {
       newErrors.message = 'Tämä kenttä on pakollinen'
     }
@@ -103,6 +129,58 @@ export default function NewTender() {
           ) : (
             <>
               <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12">
+                <div className="mb-6" ref={dropdownRef}>
+                  <label className="block text-gray-900 font-medium mb-2">
+                    Kategoria *
+                  </label>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                      className={`w-full px-4 py-3 rounded-xl border text-left text-gray-900 flex items-center justify-between ${
+                        errors.category
+                          ? 'border-red-500 focus:border-red-500'
+                          : 'border-gray-200 hover:border-green-500 focus:border-green-500'
+                      } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
+                    >
+                      <span className={selectedCategory ? 'text-gray-900' : 'text-gray-400'}>
+                        {selectedCategory || 'Valitse kategoria'}
+                      </span>
+                      <svg
+                        className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${
+                          isDropdownOpen ? 'transform rotate-180' : ''
+                        }`}
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                    {isDropdownOpen && (
+                      <div className="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden">
+                        {categories.map((category) => (
+                          <button
+                            key={category}
+                            type="button"
+                            onClick={() => {
+                              setSelectedCategory(category)
+                              setIsDropdownOpen(false)
+                              clearError('category')
+                            }}
+                            className="w-full px-4 py-3 text-left text-gray-900 hover:bg-green-50 transition-colors duration-200"
+                          >
+                            {category}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  {errors.category && (
+                    <p className="mt-1 text-sm text-red-600">{errors.category}</p>
+                  )}
+                </div>
+
                 <div className="mb-6">
                   <label className="block text-gray-900 font-medium mb-2">
                     Pyydän tarjouksen seuraavista tuotteista tai palveluista *

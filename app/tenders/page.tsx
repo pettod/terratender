@@ -104,7 +104,7 @@ export default function Tenders() {
                             href={`/tenders/${tender.id}`}
                             className="inline-block text-green-600 hover:text-green-700 font-medium"
                           >
-                            Näytä kaikki tarjoukset →
+                            Näytä tarjoukset →
                           </Link>
                         </div>
                       )}
