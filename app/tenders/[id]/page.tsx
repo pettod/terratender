@@ -100,14 +100,11 @@ export default function TenderDetail() {
             <p className="text-gray-600 mb-6">
               {tender.description}
             </p>
-            <div className="flex flex-wrap gap-6 text-sm">
-              <div>
-                <span className="text-gray-500">Lähetetty:</span>
-                <span className="ml-2 font-medium">{tender.requestsSent} yritykselle</span>
-              </div>
-              <div>
-                <span className="text-gray-500">Vastaanotettu:</span>
-                <span className="ml-2 font-medium text-green-600">{getUniqueCompaniesCount(tender)} yritykseltä</span>
+            <div className="flex items-baseline gap-2">
+              <div className="text-4xl font-bold text-green-600 leading-none">{getUniqueCompaniesCount(tender)}</div>
+              <div className="text-sm text-gray-600 self-end pb-1">
+                <span className="text-xs text-gray-600">/{tender.requestsSent}</span>{' '}
+                tarjousta vastaanotettu
               </div>
             </div>
           </div>
