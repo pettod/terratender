@@ -63,7 +63,7 @@ export default function Pricing() {
               </ul>
 
               <Link
-                href="/new-tender"
+                href="/pricing"
                 className="block w-full bg-green-600 hover:bg-green-700 text-white text-center py-4 rounded-full font-semibold text-lg transition-colors duration-200 mt-auto"
               >
                 Aloita nyt
@@ -131,7 +131,7 @@ export default function Pricing() {
               </ul>
 
               <Link
-                href="/new-tender"
+                href="/pricing"
                 className="block w-full bg-white text-green-700 text-center py-4 rounded-full font-semibold text-lg transition-all duration-200 mt-auto relative z-10 hover:shadow-[0_0_12px_rgba(255,255,255,0.4)]"
               >
                 Liity nyt
