@@ -15,11 +15,7 @@ export default function Help() {
     },
     {
       question: 'Voinko peruuttaa kilpailutuksen?',
-      answer: 'Kyllä, voit peruuttaa kilpailutuksesi milloin tahansa kilpailutukset-sivulta.'
-    },
-    {
-      question: 'Miten valitsen parhaan tarjouksen?',
-      answer: 'Vertaa saamiasi tarjouksia hinnan, aikataulun ja laadun perusteella. Voit myös ottaa yhteyttä yrityksiin suoraan kysyäksesi lisätietoja.'
+      answer: 'Kyllä. Tarjouspyyntö on sitova vasta, kun teet tilausvahvistuksen.'
     }
   ]
 
