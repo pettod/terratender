@@ -26,7 +26,7 @@ export default function Pricing() {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
             {/* Supplier/Contractor Pricing Card */}
-            <div className="bg-white border-2 border-gray-200 rounded-2xl p-8">
+            <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 flex flex-col">
               <div className="text-center mb-8">
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
                   Toimittajat ja urakoitsijat
@@ -36,7 +36,7 @@ export default function Pricing() {
                   <span className="text-xl text-gray-600 ml-2">/vuosi</span>
                 </div>
                 <p className="text-gray-600 mb-6">
-                  Liity alustaan toimittajana tai urakoitsijana ja aloita tarjouksien vastaanotto
+                  Liity alustaan ja aloita tarjouksien vastaanotto
                 </p>
               </div>
               
@@ -56,7 +56,7 @@ export default function Pricing() {
                 </p>
               </div>
 
-              <ul className="space-y-4 mb-8">
+              <ul className="space-y-4 mb-8 flex-grow">
                 <li className="flex items-start gap-3">
                   <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -79,14 +79,14 @@ export default function Pricing() {
 
               <Link
                 href="/new-tender"
-                className="block w-full bg-green-600 hover:bg-green-700 text-white text-center py-4 rounded-lg font-semibold text-lg transition-colors duration-200"
+                className="block w-full bg-green-600 hover:bg-green-700 text-white text-center py-4 rounded-lg font-semibold text-lg transition-colors duration-200 mt-auto"
               >
                 Liity nyt
               </Link>
             </div>
 
             {/* Buyer Pricing Card */}
-            <div className="bg-white border-2 border-gray-200 rounded-2xl p-8">
+            <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 flex flex-col">
               <div className="text-center mb-8">
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
                   Tilaajat
@@ -95,11 +95,11 @@ export default function Pricing() {
                   <span className="text-5xl md:text-6xl font-bold text-gray-900">Ilmainen</span>
                 </div>
                 <p className="text-gray-600 mb-6">
-                  Tee tarjouspyyntöjä ja vertaile tarjouksia ilmaiseksi
+                  Tee tarjouspyyntöjä ja vertaile tarjouksia
                 </p>
               </div>
 
-              <ul className="space-y-4 mb-8">
+              <ul className="space-y-4 mb-8 flex-grow">
                 <li className="flex items-start gap-3">
                   <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -122,7 +122,7 @@ export default function Pricing() {
 
               <Link
                 href="/new-tender"
-                className="block w-full bg-green-600 hover:bg-green-700 text-white text-center py-4 rounded-lg font-semibold text-lg transition-colors duration-200"
+                className="block w-full bg-green-600 hover:bg-green-700 text-white text-center py-4 rounded-lg font-semibold text-lg transition-colors duration-200 mt-auto"
               >
                 Aloita nyt
               </Link>
