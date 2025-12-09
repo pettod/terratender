@@ -186,7 +186,6 @@ export default function TenderDetail() {
                     <table className="min-w-full">
                       <thead>
                         <tr className="text-left text-xs font-medium text-gray-500 uppercase border-b border-gray-200">
-                          <th className="py-3 pr-4 w-12"></th>
                           <th className="py-3 pr-4">Tuote/Palvelu</th>
                           <th className="py-3 pr-4">Määrä</th>
                           <th className="py-3 pr-4">Yritys</th>
@@ -229,23 +228,11 @@ export default function TenderDetail() {
                           
                           return (
                             <>
-                              <tr key={index} className="border-b border-gray-100">
-                                <td className="py-3 pr-4">
-                                  <button
-                                    onClick={() => toggleRowExpansion(index)}
-                                    className="text-gray-400 hover:text-gray-600 transition-colors"
-                                  >
-                                    {isExpanded ? (
-                                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                      </svg>
-                                    ) : (
-                                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                                      </svg>
-                                    )}
-                                  </button>
-                                </td>
+                              <tr 
+                                key={index} 
+                                onClick={() => toggleRowExpansion(index)}
+                                className="border-b border-gray-100 hover:bg-gray-50 cursor-pointer transition-colors"
+                              >
                                 <td className="py-3 pr-4 text-gray-700">{item.itemName}</td>
                                 <td className="py-3 pr-4 text-gray-600">{item.quantity} {item.unit}</td>
                                 <td className="py-3 pr-4 text-gray-600">{item.companyName}</td>
@@ -272,8 +259,8 @@ export default function TenderDetail() {
                                 </td>
                               </tr>
                               {isExpanded && requiredItem && (
-                                <tr>
-                                  <td colSpan={8} className="px-4 py-4 bg-gray-50">
+                                <tr onClick={(e) => e.stopPropagation()}>
+                                  <td colSpan={7} className="px-4 py-4 bg-gray-50">
                                     <div className="space-y-3">
                                       <h4 className="font-semibold text-gray-900 mb-3">Kaikki tarjoukset:</h4>
                                       {allOffersForItem.map((offer) => {
@@ -289,13 +276,17 @@ export default function TenderDetail() {
                                                 : 'bg-white border-gray-200'
                                             }`}
                                           >
-                                            <div className="flex items-start gap-4">
+                                            <div 
+                                              className="flex items-start gap-4"
+                                              onClick={(e) => e.stopPropagation()}
+                                            >
                                               <div className="flex-shrink-0 mt-1">
                                                 <input
                                                   type="checkbox"
                                                   checked={isSelected}
                                                   onChange={() => selectOffer(item.itemType, offer.id)}
                                                   className="w-5 h-5 text-green-600 border-gray-300 rounded cursor-pointer"
+                                                  onClick={(e) => e.stopPropagation()}
                                                 />
                                               </div>
                                               <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-4">
