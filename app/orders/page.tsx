@@ -77,7 +77,7 @@ export default function Orders() {
                 {ordersData.map((order, index) => (
                   <Link
                     key={order.id}
-                    href={`/tenders/${order.tenderId}`}
+                    href={`/orders/${order.id}`}
                     className="block px-6 md:px-8 py-6 md:py-8 hover:bg-gray-50 transition-colors duration-200 cursor-pointer border-b border-gray-100 last:border-b-0"
                   >
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
