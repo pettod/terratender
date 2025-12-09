@@ -45,7 +45,7 @@ export default function Tenders() {
                   </p>
                   <Link
                     href="/new-tender"
-                    className="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-200"
+                    className="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-semibold transition-colors duration-200"
                   >
                     Luo uusi kilpailutus
                   </Link>

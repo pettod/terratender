@@ -238,7 +238,7 @@ export default function NewTender() {
                 <div className="text-center">
                   <button
                     onClick={handleSubmit}
-                    className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors duration-200"
+                    className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full font-semibold transition-colors duration-200"
                   >
                     Kilpailuta
                   </button>

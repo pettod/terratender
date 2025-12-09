@@ -399,7 +399,7 @@ export default function TenderDetail() {
                 </div>
                 <div className="pt-6">
                   <button
-                    className="w-full py-4 px-6 rounded-lg font-semibold text-lg transition-colors duration-200 bg-green-600 hover:bg-green-700 text-white"
+                    className="w-full py-4 px-6 rounded-full font-semibold text-lg transition-colors duration-200 bg-green-600 hover:bg-green-700 text-white"
                   >
                     Osta tämä tarjous
                   </button>
