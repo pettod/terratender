@@ -131,6 +131,64 @@ export default function Pricing() {
         </div>
       </section>
 
+      {/* Transaction Fee Section */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div className="max-w-4xl mx-auto">
+          <div className="bg-white rounded-2xl p-8 md:p-12 border border-gray-200">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                Transaktioiden käsittelymaksu
+              </h2>
+              <div className="mb-6">
+                <span className="text-5xl md:text-6xl font-bold text-green-600">2.5%</span>
+                <span className="text-xl text-gray-600 ml-2">marginaali</span>
+              </div>
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                Veloitamme 2.5% marginaalin jokaisesta alustan kautta tehdystä transaktiosta. 
+                Tämä kattaa maksun käsittelyn, turvallisuuden ja alustan ylläpidon.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+              <div className="bg-green-50 rounded-lg p-6">
+                <h3 className="font-semibold text-gray-900 mb-2">Mitä maksu kattaa</h3>
+                <ul className="space-y-2 text-gray-700 text-sm">
+                  <li className="flex items-start gap-2">
+                    <span className="text-green-600 mt-1">•</span>
+                    <span>Turvallinen maksunkäsittely</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-green-600 mt-1">•</span>
+                    <span>Toimittajien koordinoinnin</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-green-600 mt-1">•</span>
+                    <span>Alustan ylläpidon</span>
+                  </li>
+                </ul>
+              </div>
+              <div className="bg-green-50 rounded-lg p-6">
+                <h3 className="font-semibold text-gray-900 mb-2">Läpinäkyvyys</h3>
+                <ul className="space-y-2 text-gray-700 text-sm">
+                  <li className="flex items-start gap-2">
+                    <span className="text-green-600 mt-1">•</span>
+                    <span>Selkeä hinnoittelu</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-green-600 mt-1">•</span>
+                    <span>Ei piilotettuja maksuja</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-green-600 mt-1">•</span>
+                    <span>Maksu näkyy ennen vahvistusta</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Footer />
     </main>
   )
