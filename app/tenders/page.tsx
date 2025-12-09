@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { tendersData } from '@/data/tenders'
-import { getCheapestQuotes, getUniqueCompaniesCount, getPriceVariance } from '@/data/tenders'
+import { getCheapestQuotes, getUniqueCompaniesCount } from '@/data/tenders'
 
 export default function Tenders() {
   return (
@@ -53,97 +53,69 @@ export default function Tenders() {
               </div>
             </div>
           ) : (
-            <div className="space-y-6">
-              {tendersData.map((tender) => {
-                const cheapestQuotes = getCheapestQuotes(tender, 1)
-                const cheapestPrice = cheapestQuotes.length > 0 ? cheapestQuotes[0].totalPrice : null
-                const priceVariance = getPriceVariance(tender)
-                return (
-                  <div key={tender.id} className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8">
-                    <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-6">
-                      <div className="flex-1">
-                        <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                          {tender.title}
-                        </h2>
-                        <p className="text-gray-600 mb-4">
-                          {tender.description}
-                        </p>
-                        <div className="flex flex-wrap gap-4 text-sm text-gray-600">
-                          <div className="flex items-center gap-2">
-                            <span className="font-medium">Lähetetty:</span>
-                            <span>{tender.requestsSent} yritykselle</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-medium">Vastaanotettu:</span>
-                            <span className="text-green-600 font-semibold">{getUniqueCompaniesCount(tender)} yritykseltä</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-medium">Luotu:</span>
-                            <span>{new Date(tender.createdAt).toLocaleDateString('fi-FI')}</span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="mt-4 md:mt-0 flex flex-col items-end gap-3">
-                        {cheapestPrice && (
-                          <div className="text-right">
-                            <div className="text-sm text-gray-500 mb-1">Halvin tarjous</div>
-                            <div className="text-2xl font-bold text-green-600">
-                              {cheapestPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+            <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8">
+              <div className="space-y-6">
+                {tendersData.map((tender, index) => {
+                  const cheapestQuotes = getCheapestQuotes(tender, 1)
+                  const cheapestPrice = cheapestQuotes.length > 0 ? cheapestQuotes[0].totalPrice : null
+                  return (
+                    <div key={tender.id} className={index !== tendersData.length - 1 ? 'pb-6 border-b border-gray-200' : ''}>
+                      <div className="flex flex-col md:flex-row md:items-start md:justify-between">
+                        <div className="flex-1">
+                          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                            {tender.title}
+                          </h2>
+                          <p className="text-gray-600 mb-4">
+                            {tender.description}
+                          </p>
+                          <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+                            <div className="flex items-center gap-2">
+                              <span className="font-medium">Lähetetty:</span>
+                              <span>{tender.requestsSent} yritykselle</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="font-medium">Vastaanotettu:</span>
+                              <span className="text-green-600 font-semibold">{getUniqueCompaniesCount(tender)} yritykseltä</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className="font-medium">Luotu:</span>
+                              <span>{new Date(tender.createdAt).toLocaleDateString('fi-FI')}</span>
                             </div>
                           </div>
-                        )}
-                        <span className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${
-                          tender.status === 'open' 
-                            ? 'bg-green-100 text-green-700' 
-                            : 'bg-gray-100 text-gray-700'
-                        }`}>
-                          {tender.status === 'open' ? 'Avoin' : 'Suljettu'}
-                        </span>
-                      </div>
-                    </div>
-
-                    {priceVariance && priceVariance.savings > 0 && (
-                      <div className="mt-6 mb-4 py-4 px-4 bg-green-50 rounded-lg border border-green-200">
-                        <div className="flex items-center gap-4 text-sm flex-wrap">
-                          <div>
-                            <span className="text-gray-600">Halvin: </span>
-                            <span className="font-semibold text-green-700">
-                              {priceVariance.cheapest.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
-                            </span>
-                          </div>
-                          <div>
-                            <span className="text-gray-600">Kallein: </span>
-                            <span className="font-semibold text-gray-700">
-                              {priceVariance.mostExpensive.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
-                            </span>
-                          </div>
-                          <div>
-                            <span className="text-gray-600">Keskimäärin: </span>
-                            <span className="font-semibold text-gray-700">
-                              {priceVariance.average.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                            </span>
-                          </div>
-                          <div className="ml-auto">
-                            <span className="text-gray-600">Säästö vs. keskiarvo: </span>
-                            <span className="font-bold text-green-700">
-                              {priceVariance.savings.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })} ({priceVariance.savingsPercent}%)
-                            </span>
-                          </div>
+                        </div>
+                        <div className="mt-4 md:mt-0 flex flex-col items-end gap-3">
+                          {cheapestPrice && (
+                            <div className="text-right">
+                              <div className="text-sm text-gray-500 mb-1">Halvin tarjous</div>
+                              <div className="text-2xl font-bold text-green-600">
+                                {cheapestPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
+                              </div>
+                            </div>
+                          )}
+                          <span className={`inline-block px-3 py-1 rounded-full text-sm font-medium ${
+                            tender.status === 'open' 
+                              ? 'bg-green-100 text-green-700' 
+                              : 'bg-gray-100 text-gray-700'
+                          }`}>
+                            {tender.status === 'open' ? 'Avoin' : 'Suljettu'}
+                          </span>
                         </div>
                       </div>
-                    )}
 
-                    {tender.quotesReceived > 0 && (
-                      <Link
-                        href={`/tenders/${tender.id}`}
-                        className="inline-block text-green-600 hover:text-green-700 font-medium"
-                      >
-                        Näytä kaikki tarjoukset →
-                      </Link>
-                    )}
-                  </div>
-                )
-              })}
+                      {tender.quotesReceived > 0 && (
+                        <div className="mt-4">
+                          <Link
+                            href={`/tenders/${tender.id}`}
+                            className="inline-block text-green-600 hover:text-green-700 font-medium"
+                          >
+                            Näytä kaikki tarjoukset →
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
             </div>
           )}
         </div>

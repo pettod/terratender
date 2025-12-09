@@ -65,7 +65,7 @@ export default function Home() {
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Markkinakartoitus</h3>
                 <p className="text-gray-600">
-                  Alustamme etsii kaikki relevantit tavarantoimittajat ja valmistajat. Mukana on kymmeniä yrityksiä – niin isoja kuin pieniäkin.
+                  Alustamme etsii kaikki relevantit tavarantoimittajat ja valmistajat. Mukana on satoja yrityksiä – niin isoja kuin pieniäkin.
                 </p>
               </div>
 
