@@ -63,7 +63,7 @@ export default function Help() {
                 href="tel:+358501234567"
                 className="block text-green-600 hover:text-green-700 font-medium"
               >
-                +358 50 123 4567
+                +358 44 283 7983
               </a>
             </div>
           </div>
