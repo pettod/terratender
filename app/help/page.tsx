@@ -6,8 +6,8 @@ import Footer from '@/components/Footer'
 export default function Help() {
   const faqItems = [
     {
-      question: 'Miten luon uuden kilpailutuksen?',
-      answer: 'Klikkaa "Uusi kilpailutus" -painiketta navigaatiopalkissa ja täytä lomake. Kuvaile projektisi mahdollisimman tarkasti saadaksesi parhaat tarjoukset.'
+      question: 'Saako muut yritykset tietää toisten yritysten tarjouksista?',
+      answer: 'Ehdottomasti ei. Tarjoukset ovat yksityisiä ja kilpailutus hoidetaan anonyymisti.'
     },
     {
       question: 'Kuinka kauan kestää saada tarjouksia?',
