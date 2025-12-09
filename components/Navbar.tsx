@@ -55,6 +55,13 @@ export default function Navbar() {
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
+              href="/pricing"
+              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
+            >
+              Hinnasto
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
+            </Link>
+            <Link
               href="/help"
               className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
             >

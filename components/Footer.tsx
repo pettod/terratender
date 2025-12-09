@@ -64,6 +64,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/pricing" className="text-green-100 hover:text-white transition-colors text-sm">
+                  Hinnasto
+                </Link>
+              </li>
+              <li>
                 <Link href="/help" className="text-green-100 hover:text-white transition-colors text-sm">
                   Apua
                 </Link>
