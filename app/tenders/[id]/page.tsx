@@ -5,8 +5,7 @@ import { useSearchParams, useParams } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { getTenderById, getCheapestQuotes, getQuoteById, getUniqueCompaniesCount } from '@/data/tenders'
-import { CombinedQuote } from '@/data/tenders'
+import { getTenderById, getCheapestQuotes, getQuoteById, getUniqueCompaniesCount, CombinedQuote, CombinedQuoteItem, DeliveryGroup, CompanyItemOffer, RequiredItem } from '@/data/tenders'
 
 export default function TenderDetail() {
   const params = useParams()
@@ -75,6 +74,128 @@ export default function TenderDetail() {
       return newMap
     })
   }, [])
+
+  // Helper function to calculate delivery groups
+  const calculateDeliveryGroups = useCallback((items: CombinedQuoteItem[], allOffers: CompanyItemOffer[]): DeliveryGroup[] => {
+    const companyGroups: Map<string, CombinedQuoteItem[]> = new Map()
+    
+    items.forEach(item => {
+      if (!companyGroups.has(item.companyName)) {
+        companyGroups.set(item.companyName, [])
+      }
+      companyGroups.get(item.companyName)!.push(item)
+    })
+
+    const deliveryGroups: DeliveryGroup[] = []
+    
+    companyGroups.forEach((groupItems, companyName) => {
+      const itemOffers = groupItems.map(item => {
+        return allOffers.find(o => 
+          o.companyName === item.companyName && 
+          o.itemType === item.itemType
+        )
+      }).filter(Boolean) as CompanyItemOffer[]
+
+      if (itemOffers.length > 0) {
+        const offerWithDelivery = itemOffers.find(o => o.deliveryCostPerItem > 0 || o.deliveryCostPerGroup > 0)
+        const offer = offerWithDelivery || itemOffers[0]
+
+        const deliveryCost = groupItems.length > 1 
+          ? offer.deliveryCostPerGroup 
+          : offer.deliveryCostPerItem
+
+        const deliveryDates = groupItems.map(item => {
+          const itemOffer = allOffers.find(o => 
+            o.companyName === item.companyName && 
+            o.itemType === item.itemType
+          )
+          return itemOffer?.deliveryDate || new Date().toISOString().split('T')[0]
+        })
+        const earliestDate = deliveryDates.reduce((earliest, date) => 
+          new Date(date) < new Date(earliest) ? date : earliest,
+          deliveryDates[0]
+        )
+
+        const distanceHash = companyName.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
+        const deliveryDistance = Math.round((distanceHash % 50) + 15)
+
+        deliveryGroups.push({
+          companyName,
+          items: groupItems,
+          deliveryCost,
+          deliveryDate: earliestDate,
+          deliveryDistance
+        })
+      }
+    })
+
+    return deliveryGroups
+  }, [])
+
+  // Compute current quote based on selected offers
+  const currentQuote = useMemo(() => {
+    if (!tender || !selectedQuote) return selectedQuote
+
+    const validOffers = tender.companyOffers.filter(o => o.status === 'received')
+    const newItems: CombinedQuoteItem[] = []
+
+    tender.requiredItems.forEach(reqItem => {
+      const selectedOfferId = selectedOffers.get(reqItem.type)
+      let offer: CompanyItemOffer | undefined
+
+      if (selectedOfferId) {
+        // Use the selected offer
+        offer = validOffers.find(o => o.id === selectedOfferId && o.itemType === reqItem.type)
+      }
+
+      // If no selected offer or not found, use the original from selectedQuote
+      if (!offer) {
+        const originalItem = selectedQuote.items.find(i => i.itemType === reqItem.type)
+        if (originalItem) {
+          newItems.push(originalItem)
+          return
+        }
+        // Fallback: find any offer for this item type
+        offer = validOffers.find(o => o.itemType === reqItem.type)
+      }
+
+      if (offer) {
+        const quoteItem: CombinedQuoteItem = {
+          itemType: reqItem.type,
+          itemName: offer.itemName,
+          quantity: reqItem.quantity,
+          unit: reqItem.unit,
+          companyName: offer.companyName,
+          pricePerUnit: offer.price,
+          totalPrice: offer.price * reqItem.quantity,
+          deliveryCost: offer.deliveryCostPerItem,
+          sharedDeliveryCost: offer.deliveryCostPerGroup,
+          deliveryDate: offer.deliveryDate
+        }
+        newItems.push(quoteItem)
+      }
+    })
+
+    const deliveryGroups = calculateDeliveryGroups(newItems, validOffers)
+    const totalItemPrice = newItems.reduce((sum, item) => sum + item.totalPrice, 0)
+    const totalDeliveryPrice = deliveryGroups.reduce((sum, group) => sum + group.deliveryCost, 0)
+    const earliestDeliveryDate = deliveryGroups.length > 0
+      ? deliveryGroups.reduce((earliest, group) => 
+          new Date(group.deliveryDate) < new Date(earliest) ? group.deliveryDate : earliest,
+          deliveryGroups[0].deliveryDate
+        )
+      : new Date().toISOString().split('T')[0]
+
+    return {
+      id: selectedQuote.id,
+      items: newItems,
+      deliveryGroups,
+      totalItemPrice,
+      totalDeliveryPrice,
+      totalPrice: totalItemPrice + totalDeliveryPrice,
+      earliestDeliveryDate
+    } as CombinedQuote
+  }, [tender, selectedQuote, selectedOffers, calculateDeliveryGroups])
   
   // Function to find quotes that include a specific offer
   const getQuotesWithOffer = useCallback((offerId: string) => {
@@ -87,26 +208,26 @@ export default function TenderDetail() {
     ).slice(0, 3) // Show top 3 quotes with this offer
   }, [tender, allQuotes])
   
-  // Track which delivery groups are selected (using Set for O(1) lookups)
-  const [selectedDeliveries, setSelectedDeliveries] = useState<Set<number>>(new Set())
+  // Track which delivery groups are selected (using Set of company names for stability)
+  const [selectedDeliveries, setSelectedDeliveries] = useState<Set<string>>(new Set())
   
   // Initialize with all deliveries selected when quote changes
   useEffect(() => {
-    if (selectedQuote && selectedQuote.deliveryGroups.length > 0) {
-      setSelectedDeliveries(new Set(selectedQuote.deliveryGroups.map((_, index) => index)))
+    if (currentQuote && currentQuote.deliveryGroups.length > 0) {
+      setSelectedDeliveries(new Set(currentQuote.deliveryGroups.map(g => g.companyName)))
     } else {
       setSelectedDeliveries(new Set())
     }
-  }, [selectedQuote?.id]) // Only depend on quote ID, not the entire object
+  }, [currentQuote?.id]) // Only depend on quote ID, not the entire object
   
   // Memoized toggle function
-  const toggleDelivery = useCallback((index: number) => {
+  const toggleDelivery = useCallback((companyName: string) => {
     setSelectedDeliveries(prev => {
       const newSet = new Set(prev)
-      if (newSet.has(index)) {
-        newSet.delete(index)
+      if (newSet.has(companyName)) {
+        newSet.delete(companyName)
       } else {
-        newSet.add(index)
+        newSet.add(companyName)
       }
       return newSet
     })
@@ -114,16 +235,16 @@ export default function TenderDetail() {
   
   // Memoized calculations
   const selectedDeliveryTotal = useMemo(() => {
-    if (!selectedQuote) return 0
-    return selectedQuote.deliveryGroups
-      .filter((_, index) => selectedDeliveries.has(index))
+    if (!currentQuote) return 0
+    return currentQuote.deliveryGroups
+      .filter(group => selectedDeliveries.has(group.companyName))
       .reduce((sum, group) => sum + group.deliveryCost, 0)
-  }, [selectedQuote, selectedDeliveries])
-  
+  }, [currentQuote, selectedDeliveries])
+
   const finalTotal = useMemo(() => {
-    if (!selectedQuote) return 0
-    return selectedQuote.totalItemPrice + selectedDeliveryTotal
-  }, [selectedQuote, selectedDeliveryTotal])
+    if (!currentQuote) return 0
+    return currentQuote.totalItemPrice + selectedDeliveryTotal
+  }, [currentQuote, selectedDeliveryTotal])
   
   if (!tender) {
     return (
@@ -164,7 +285,7 @@ export default function TenderDetail() {
             </div>
           </div>
 
-          {selectedQuote ? (
+          {currentQuote ? (
             <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
               <div className="mb-6">
                 <h2 className="text-2xl font-bold text-gray-900">
@@ -189,18 +310,15 @@ export default function TenderDetail() {
                         </tr>
                       </thead>
                       <tbody>
-                        {selectedQuote.items.map((item, index) => {
+                        {currentQuote.items.map((item, index) => {
                           // Find the delivery group for this item to get the actual delivery cost
-                          const deliveryGroupIndex = selectedQuote.deliveryGroups.findIndex(g => 
+                          const deliveryGroup = currentQuote.deliveryGroups.find(g => 
                             g.companyName === item.companyName
-                          )
-                          const deliveryGroup = deliveryGroupIndex >= 0 
-                            ? selectedQuote.deliveryGroups[deliveryGroupIndex] 
-                            : null
+                          ) || null
                           
                           // Check if this delivery group is selected
-                          const isDeliverySelected = deliveryGroupIndex >= 0 
-                            ? selectedDeliveries.has(deliveryGroupIndex)
+                          const isDeliverySelected = deliveryGroup 
+                            ? selectedDeliveries.has(deliveryGroup.companyName)
                             : false
                           
                           // If multiple items from same company, divide shared cost, otherwise use individual cost
@@ -332,8 +450,8 @@ export default function TenderDetail() {
               <div className="border-t border-gray-200 pt-4 space-y-4 mb-6">
                 <h3 className="text-lg font-semibold text-gray-900">Toimitukset</h3>
                 <div className="space-y-3">
-                  {selectedQuote.deliveryGroups.map((group, index) => {
-                    const isSelected = selectedDeliveries.has(index)
+                  {currentQuote.deliveryGroups.map((group, index) => {
+                    const isSelected = selectedDeliveries.has(group.companyName)
                     return (
                       <div key={index} className="bg-gray-50 rounded-lg p-4">
                         <div className="flex items-start gap-4">
@@ -341,7 +459,7 @@ export default function TenderDetail() {
                             <input
                               type="checkbox"
                               checked={isSelected}
-                              onChange={() => toggleDelivery(index)}
+                              onChange={() => toggleDelivery(group.companyName)}
                               className="w-5 h-5 text-green-600 border-gray-300 rounded cursor-pointer"
                             />
                           </div>
@@ -374,7 +492,7 @@ export default function TenderDetail() {
               <div className="border-t border-gray-200 pt-4 space-y-3">
                 <div className="flex justify-between text-gray-700">
                   <span>Tuotteet yhteensä</span>
-                  <span>{selectedQuote.totalItemPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}</span>
+                  <span>{currentQuote.totalItemPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}</span>
                 </div>
                 <div className="flex justify-between text-gray-700">
                   <span>Toimitukset yhteensä</span>
@@ -387,7 +505,7 @@ export default function TenderDetail() {
                 <div className="pt-3 border-t border-gray-200">
                   <span className="text-gray-500 text-sm">Aikaisin toimituspäivä:</span>
                   <span className="ml-2 font-medium text-gray-900">
-                    {new Date(selectedQuote.earliestDeliveryDate).toLocaleDateString('fi-FI')}
+                    {new Date(currentQuote.earliestDeliveryDate).toLocaleDateString('fi-FI')}
                   </span>
                 </div>
                 <div className="pt-6">
