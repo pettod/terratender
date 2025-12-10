@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'TerraTender',
-  description: 'Modern responsive website with Tailwind CSS',
+  description: 'Marketplace for all landscaping projects',
   icons: {
     icon: '/favicon.ico',
   },
