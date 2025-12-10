@@ -7,6 +7,9 @@ const inter = Inter({ subsets: ['latin'] })
 export const metadata: Metadata = {
   title: 'TerraTender',
   description: 'Modern responsive website with Tailwind CSS',
+  icons: {
+    icon: '/favicon.ico',
+  },
 }
 
 export default function RootLayout({
