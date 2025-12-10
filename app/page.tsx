@@ -22,6 +22,22 @@ export default function Home() {
         </div>
       </div>
 
+      {/* Navigation Bar */}
+      <nav className="w-full bg-white border-b border-gray-200 py-4 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          {/* Left: Logo and Name */}
+          <div className="flex items-center gap-3">
+            <span className="text-2xl">🌳</span>
+            <span className="text-xl font-normal text-gray-900">TerraTender</span>
+          </div>
+          
+          {/* Right: Login Button */}
+          <button className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-full font-medium text-sm transition-colors duration-200">
+            Kirjaudu
+          </button>
+        </div>
+      </nav>
+
       {/* Testimonials Section */}
       <section className="w-full pt-8 pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
@@ -35,7 +51,7 @@ export default function Home() {
             {/* Heading Section */}
             <div className="text-center mb-6 relative z-10">
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                TerraTender
+                Löydä oikea viheralan toimija heti
               </h2>
               <p className="text-xl text-black font-light max-w-2xl mx-auto">
               Varaa demo ja pääse osaksi viheralan suurinta markkinapaikkaa, josta voit tilata kaikki viherpalvelut yhdellä klikkauksella koko Suomessa
@@ -55,59 +71,26 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
               {/* Card 1 */}
               <div className="bg-white/25 backdrop-blur-lg rounded-2xl p-6 border border-white/30">
-                <div className="mb-4">
-                  <div className="text-2xl font-bold text-white">🌿</div>
-                </div>
                 <p className="text-white mb-6 leading-relaxed italic">
                   "TerraTender on muuttanut täysin miten löydämme viheralan palveluntarjoajia. Automaattinen kilpailutus säästää meille tunteja aikaa joka viikko."
                 </p>
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
-                    MK
-                  </div>
-                  <div>
-                    <p className="font-bold text-white">Matti Kivinen</p>
-                    <p className="text-sm text-gray-200">Projektipäällikkö</p>
-                  </div>
-                </div>
+                <p className="text-white leading-relaxed">- Viheralan yrittäjä</p>
               </div>
 
               {/* Card 2 */}
               <div className="bg-white/25 backdrop-blur-lg rounded-2xl p-6 border border-white/30">
-                <div className="mb-4">
-                  <div className="text-2xl font-bold text-white">🌳</div>
-                </div>
                 <p className="text-white mb-6 leading-relaxed italic">
                   "Yksi alusta, kaikki tarjoukset. TerraTenderin kautta saamme parhaat hinnat ja laadukkaat palveluntarjoajat ilman vaivaa."
                 </p>
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
-                    SL
-                  </div>
-                  <div>
-                    <p className="font-bold text-white">Sari Lehtonen</p>
-                    <p className="text-sm text-gray-200">Ostopäällikkö</p>
-                  </div>
-                </div>
+                <p className="text-white leading-relaxed">- Viheralan yrittäjä</p>
               </div>
 
               {/* Card 3 */}
               <div className="bg-white/25 backdrop-blur-lg rounded-2xl p-6 border border-white/30">
-                <div className="mb-4">
-                  <div className="text-2xl font-bold text-white">🍃</div>
-                </div>
                 <p className="text-white mb-6 leading-relaxed italic">
                   "Automaattinen kilpailutus ja keskitetty järjestelmä on säästänyt meidät sadoilta sähköposteilta ja puheluilla. Loistava palvelu!"
                 </p>
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
-                    JP
-                  </div>
-                  <div>
-                    <p className="font-bold text-white">Jukka Peltola</p>
-                    <p className="text-sm text-gray-200">Toimitusjohtaja</p>
-                  </div>
-                </div>
+                <p className="text-white leading-relaxed">- Viheralan yrittäjä</p>
               </div>
             </div>
           </div>
@@ -120,7 +103,7 @@ export default function Home() {
           {/* Left: Logo and Name */}
           <div className="flex items-center gap-3">
             <span className="text-2xl">🌳</span>
-            <span className="text-xl font-bold text-gray-900">TerraTender</span>
+            <span className="text-xl font-normal text-gray-900">TerraTender</span>
           </div>
           
           {/* Right: Contact Info */}
