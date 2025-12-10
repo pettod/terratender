@@ -16,14 +16,14 @@ export default function Home() {
             TerraTender
           </h1>
           <p className="text-xl md:text-2xl text-gray-600">
-            Tilaa maisemasuunnittelija, urakoitsija tai viheralan tuotteet yhdellä klikkauksella koko Suomen alueella
+            Tilaa viheralan tuotteet, maisemasuunnittelija, tai urakoitsija yhdellä klikkauksella koko Suomen alueella
           </p>
         </div>
 
         {/* Short Intro */}
         <div className="mb-6">
           <p className="text-lg text-gray-700 leading-relaxed">
-            Varaa aika demoon ja tutustu palveluun lähemmin
+            Varaa aika demoon ja tutustu markkinapaikkaamme
           </p>
         </div>
 
