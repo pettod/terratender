@@ -42,7 +42,7 @@ export default function Home() {
   const lastTimeRef = useRef(0)
   const CARD_WIDTH = 368
   const CARD_GAP = 24
-  const SCROLL_SPEED = 0.5 // pixels per frame (adjust for speed)
+  const SCROLL_SPEED = 0.2 // pixels per frame (adjust for speed)
 
   const setupCarousel = () => {
     if (!carouselRef.current) return
