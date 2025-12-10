@@ -1,18 +1,9 @@
 'use client'
 
-import { useState } from 'react'
-
 export default function Home() {
-  const [email, setEmail] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Handle form submission here
-    console.log('Email submitted:', email)
-    setSubmitted(true)
-    setEmail('')
-    setTimeout(() => setSubmitted(false), 3000)
+  const handleBookDemo = () => {
+    // Handle demo booking - navigate to calendar link
+    window.location.href = 'https://cal.com/peter-todorov/viheralan-kauppapaikka'
   }
 
   return (
@@ -30,35 +21,20 @@ export default function Home() {
         </div>
 
         {/* Short Intro */}
-        <div className="mb-12">
+        <div className="mb-6">
           <p className="text-lg text-gray-700 leading-relaxed">
-            Liity odotuslistalle saadaksesi ilmoituksen, kun palvelu käynnistyy
+            Varaa aika demoon ja tutustu palveluun lähemmin
           </p>
         </div>
 
-        {/* Waiting List Form */}
+        {/* Demo Booking Button */}
         <div className="mb-16">
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Sähköpostiosoite"
-              required
-              className="flex-1 px-6 py-4 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-transparent text-gray-900 placeholder-gray-400"
-            />
-            <button
-              type="submit"
-              className="px-8 py-4 bg-green-600 hover:bg-green-700 text-white rounded-full font-semibold transition-colors duration-200 whitespace-nowrap"
-            >
-              {submitted ? 'Kiitos!' : 'Liity listalle'}
-            </button>
-          </form>
-          {submitted && (
-            <p className="mt-4 text-green-600 font-medium">
-              Kiitos! Ilmoitamme sinulle, kun palvelu on käytettävissä.
-            </p>
-          )}
+          <button
+            onClick={handleBookDemo}
+            className="px-10 py-4 bg-green-600 hover:bg-green-700 text-white rounded-full font-semibold text-lg transition-colors duration-200"
+          >
+            Varaa demo
+          </button>
         </div>
 
         {/* Contact Information */}
