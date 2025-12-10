@@ -37,7 +37,7 @@ export default function Footer() {
             <h3 className="text-white font-semibold mb-4">Navigointi</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/" className="text-green-100 hover:text-white transition-colors text-sm">
+                <Link href="/demo" className="text-green-100 hover:text-white transition-colors text-sm">
                   Koti
                 </Link>
               </li>

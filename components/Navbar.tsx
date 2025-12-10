@@ -23,7 +23,7 @@ export default function Navbar() {
           {/* Logo/Title */}
           <div className="flex-shrink-0">
             <Link
-              href="/"
+              href="/demo"
               className="text-2xl md:text-3xl font-bold text-gray-900 hover:text-gray-700 transition-colors duration-200 flex items-center gap-2"
             >
               <span className="text-2xl md:text-3xl">🌳</span>
@@ -34,7 +34,7 @@ export default function Navbar() {
           {/* Navigation Links - Centered */}
           <div className="hidden md:flex space-x-8 absolute left-1/2 transform -translate-x-1/2">
             <Link
-              href="/"
+              href="/demo"
               className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
             >
               Koti
