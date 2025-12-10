@@ -1,10 +1,113 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
+
 export default function Home() {
   const handleBookDemo = () => {
     // Handle demo booking - navigate to calendar link
     window.location.href = 'https://cal.com/peter-todorov/viheralan-kauppapaikka'
   }
+
+  const testimonials = [
+    {
+      id: 1,
+      text: "TerraTender on muuttanut täysin miten löydämme viheralan palveluntarjoajia. Automaattinen kilpailutus säästää meille tunteja aikaa joka viikko."
+    },
+    {
+      id: 2,
+      text: "Yksi alusta, kaikki tarjoukset. TerraTenderin kautta saamme parhaat hinnat ja laadukkaat palveluntarjoajat ilman vaivaa."
+    },
+    {
+      id: 3,
+      text: "Automaattinen kilpailutus ja keskitetty järjestelmä on säästänyt meidät sadoilta sähköposteilta ja puheluilla. Loistava palvelu!"
+    },
+    {
+      id: 4,
+      text: "TerraTenderin avulla löysimme nopeasti useita laadukkaita tarjouksia. Prosessi oli sujuva ja helppo seurata."
+    },
+    {
+      id: 5,
+      text: "Markkinapaikka on muuttanut työtapamme täysin. Nyt löydämme oikeat yhteistyökumppanit paljon nopeammin kuin ennen."
+    }
+  ]
+
+  const carouselRef = useRef<HTMLDivElement>(null)
+  const animationFrameRef = useRef<number>()
+  const positionRef = useRef(0)
+  const lastTimeRef = useRef(0)
+  const CARD_WIDTH = 368
+  const CARD_GAP = 24
+  const SCROLL_SPEED = 0.5 // pixels per frame (adjust for speed)
+
+  const setupCarousel = () => {
+    if (!carouselRef.current) return
+
+    const container = carouselRef.current
+    const track = container.querySelector('.carousel-track') as HTMLElement
+    if (!track) return
+
+    // Duplicate cards for seamless loop
+    const cards = track.querySelectorAll('.carousel-card')
+    const totalCards = cards.length
+    
+    // Clone first 2 cards and append to end for seamless loop
+    for (let i = 0; i < 2; i++) {
+      const clone = cards[i].cloneNode(true) as HTMLElement
+      clone.classList.add('carousel-card-clone')
+      track.appendChild(clone)
+    }
+  }
+
+  const recycleCardWhenOutOfView = () => {
+    if (!carouselRef.current) return
+
+    const track = carouselRef.current.querySelector('.carousel-track') as HTMLElement
+    if (!track) return
+
+    const cards = track.querySelectorAll('.carousel-card:not(.carousel-card-clone)')
+    const clones = track.querySelectorAll('.carousel-card-clone')
+    const totalOriginalCards = cards.length
+    const cardWidthWithGap = CARD_WIDTH + CARD_GAP
+
+    // When we've scrolled past the original cards, reset position
+    if (positionRef.current <= -totalOriginalCards * cardWidthWithGap) {
+      positionRef.current += totalOriginalCards * cardWidthWithGap
+      track.style.transform = `translateX(${positionRef.current}px)`
+    }
+  }
+
+  const updateFrame = (currentTime: number) => {
+    if (!carouselRef.current) return
+
+    const track = carouselRef.current.querySelector('.carousel-track') as HTMLElement
+    if (!track) return
+
+    if (lastTimeRef.current === 0) {
+      lastTimeRef.current = currentTime
+    }
+
+    // Constant speed scrolling
+    positionRef.current -= SCROLL_SPEED
+    track.style.transform = `translateX(${positionRef.current}px)`
+
+    // Recycle cards for infinite loop
+    recycleCardWhenOutOfView()
+
+    lastTimeRef.current = currentTime
+    animationFrameRef.current = requestAnimationFrame(updateFrame)
+  }
+
+  useEffect(() => {
+    setupCarousel()
+    lastTimeRef.current = 0
+    animationFrameRef.current = requestAnimationFrame(updateFrame)
+
+    return () => {
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current)
+      }
+    }
+  }, [])
 
   return (
     <main className="min-h-screen bg-white flex flex-col">
@@ -43,13 +146,13 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           {/* Testimonial Cards Container with Gradient Background */}
           <div 
-            className="relative rounded-3xl p-12 md:p-16 overflow-hidden"
+            className="relative rounded-3xl py-12 md:py-16 overflow-hidden"
             style={{
               background: 'linear-gradient(to bottom, white 15%, rgba(22, 163, 74, 0.1) 30%, rgba(22, 163, 74, 0.4) 40%, rgb(22, 163, 74, 0.9) 60%, rgb(15, 118, 53) 80%, rgb(13, 76, 37) 100%)'
             }}
           >
             {/* Heading Section */}
-            <div className="text-center mb-6 relative z-10">
+            <div className="text-center mb-6 relative z-10 px-12 md:px-16">
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
                 Löydä oikea viheralan toimija heti
               </h2>
@@ -59,7 +162,7 @@ export default function Home() {
             </div>
 
             {/* Demo Booking Button */}
-            <div className="text-center mb-12 relative z-10">
+            <div className="text-center mb-12 relative z-10 px-12 md:px-16">
               <button
                 onClick={handleBookDemo}
                 className="px-10 py-3 bg-black hover:bg-gray-800 text-white rounded-full font-semibold text-lg transition-colors duration-200"
@@ -67,30 +170,33 @@ export default function Home() {
                 Varaa demo
               </button>
             </div>
-            {/* Animated Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
-              {/* Card 1 */}
-              <div className="bg-white/25 backdrop-blur-lg rounded-2xl p-6 border border-white/30">
-                <p className="text-white mb-6 leading-relaxed italic">
-                  "TerraTender on muuttanut täysin miten löydämme viheralan palveluntarjoajia. Automaattinen kilpailutus säästää meille tunteja aikaa joka viikko."
-                </p>
-                <p className="text-white leading-relaxed">- Viheralan yrittäjä</p>
-              </div>
-
-              {/* Card 2 */}
-              <div className="bg-white/25 backdrop-blur-lg rounded-2xl p-6 border border-white/30">
-                <p className="text-white mb-6 leading-relaxed italic">
-                  "Yksi alusta, kaikki tarjoukset. TerraTenderin kautta saamme parhaat hinnat ja laadukkaat palveluntarjoajat ilman vaivaa."
-                </p>
-                <p className="text-white leading-relaxed">- Viheralan yrittäjä</p>
-              </div>
-
-              {/* Card 3 */}
-              <div className="bg-white/25 backdrop-blur-lg rounded-2xl p-6 border border-white/30">
-                <p className="text-white mb-6 leading-relaxed italic">
-                  "Automaattinen kilpailutus ja keskitetty järjestelmä on säästänyt meidät sadoilta sähköposteilta ja puheluilla. Loistava palvelu!"
-                </p>
-                <p className="text-white leading-relaxed">- Viheralan yrittäjä</p>
+            {/* Infinite Scrolling Carousel */}
+            <div 
+              ref={carouselRef}
+              className="relative z-10 overflow-hidden w-full"
+              style={{ 
+                maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 2%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0.4) 98%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 2%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0.4) 98%, transparent 100%)'
+              }}
+            >
+              <div className="carousel-track flex" style={{ gap: `${CARD_GAP}px` }}>
+                {testimonials.map((testimonial) => (
+                  <div
+                    key={testimonial.id}
+                    className="carousel-card flex-shrink-0"
+                    style={{
+                      width: `${CARD_WIDTH}px`,
+                      height: '204px'
+                    }}
+                  >
+                    <div className="bg-white/25 backdrop-blur-lg rounded-2xl p-6 border border-white/30 h-full flex flex-col">
+                      <p className="text-white mb-6 leading-relaxed italic flex-grow">
+                        "{testimonial.text}"
+                      </p>
+                      <p className="text-white leading-relaxed">- Viheralan yrittäjä</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
