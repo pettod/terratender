@@ -11,23 +11,28 @@ export default function Home() {
   const testimonials = [
     {
       id: 1,
-      text: "TerraTender on muuttanut täysin miten löydämme viheralan palveluntarjoajia. Automaattinen kilpailutus säästää meille tunteja aikaa joka viikko."
+      text: "TerraTender on muuttanut täysin miten löydämme viheralan palveluntarjoajia. Automaattinen kilpailutus säästää meille tunteja aikaa joka viikko.",
+      name: "1"
     },
     {
       id: 2,
-      text: "Yksi alusta, kaikki tarjoukset. TerraTenderin kautta saamme parhaat hinnat ja laadukkaat palveluntarjoajat ilman vaivaa."
+      text: "Yksi alusta, kaikki tarjoukset. TerraTenderin kautta saamme parhaat hinnat ja laadukkaat palveluntarjoajat ilman vaivaa.",
+      name: "2"
     },
     {
       id: 3,
-      text: "Automaattinen kilpailutus ja keskitetty järjestelmä on säästänyt meidät sadoilta sähköposteilta ja puheluilla. Loistava palvelu!"
+      text: "Automaattinen kilpailutus ja keskitetty järjestelmä on säästänyt meidät sadoilta sähköposteilta ja puheluilla. Loistava palvelu!",
+      name: "3"
     },
     {
       id: 4,
-      text: "TerraTenderin avulla löysimme nopeasti useita laadukkaita tarjouksia. Prosessi oli sujuva ja helppo seurata."
+      text: "TerraTenderin avulla löysimme nopeasti useita laadukkaita tarjouksia. Prosessi oli sujuva ja helppo seurata.",
+      name: "4"
     },
     {
       id: 5,
-      text: "Markkinapaikka on muuttanut työtapamme täysin. Nyt löydämme oikeat yhteistyökumppanit paljon nopeammin kuin ennen."
+      text: "Markkinapaikka on muuttanut työtapamme täysin. Nyt löydämme oikeat yhteistyökumppanit paljon nopeammin kuin ennen.",
+      name: "5"
     }
   ]
 
@@ -46,16 +51,19 @@ export default function Home() {
     const track = container.querySelector('.carousel-track') as HTMLElement
     if (!track) return
 
-    // Duplicate cards for seamless loop
-    const cards = track.querySelectorAll('.carousel-card')
-    const totalCards = cards.length
+    // Check if clones already exist to prevent duplicates
+    const existingClones = track.querySelectorAll('.carousel-card-clone')
+    if (existingClones.length > 0) return
+
+    // Duplicate all cards for seamless infinite loop
+    const cards = track.querySelectorAll('.carousel-card:not(.carousel-card-clone)')
     
-    // Clone first 2 cards and append to end for seamless loop
-    for (let i = 0; i < 2; i++) {
-      const clone = cards[i].cloneNode(true) as HTMLElement
+    // Clone all cards and append to end for seamless loop
+    cards.forEach((card) => {
+      const clone = card.cloneNode(true) as HTMLElement
       clone.classList.add('carousel-card-clone')
       track.appendChild(clone)
-    }
+    })
   }
 
   const recycleCardWhenOutOfView = () => {
@@ -65,13 +73,14 @@ export default function Home() {
     if (!track) return
 
     const cards = track.querySelectorAll('.carousel-card:not(.carousel-card-clone)')
-    const clones = track.querySelectorAll('.carousel-card-clone')
     const totalOriginalCards = cards.length
     const cardWidthWithGap = CARD_WIDTH + CARD_GAP
+    const resetThreshold = -totalOriginalCards * cardWidthWithGap
 
-    // When we've scrolled past the original cards, reset position
-    if (positionRef.current <= -totalOriginalCards * cardWidthWithGap) {
-      positionRef.current += totalOriginalCards * cardWidthWithGap
+    // When we've scrolled past all original cards, reset to start position
+    // Since cloned cards are identical to originals, this reset is visually seamless
+    if (positionRef.current <= resetThreshold) {
+      positionRef.current = 0
       track.style.transform = `translateX(${positionRef.current}px)`
     }
   }
@@ -193,7 +202,7 @@ export default function Home() {
                       <p className="text-white mb-6 leading-relaxed italic flex-grow">
                         "{testimonial.text}"
                       </p>
-                      <p className="text-white leading-relaxed">- Viheralan yrittäjä</p>
+                      <p className="text-white leading-relaxed">- {testimonial.name}</p>
                     </div>
                   </div>
                 ))}
