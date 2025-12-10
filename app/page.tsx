@@ -32,7 +32,7 @@ export default function Home() {
           </div>
           
           {/* Right: Login Button */}
-          <button className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-full font-medium text-sm transition-colors duration-200">
+          <button className="px-6 py-2 bg-black hover:bg-gray-800 text-white rounded-full font-medium text-sm transition-colors duration-200">
             Kirjaudu
           </button>
         </div>
@@ -62,7 +62,7 @@ export default function Home() {
             <div className="text-center mb-12 relative z-10">
               <button
                 onClick={handleBookDemo}
-                className="px-10 py-3 bg-green-600 hover:bg-green-700 text-white rounded-full font-semibold text-lg transition-colors duration-200"
+                className="px-10 py-3 bg-black hover:bg-gray-800 text-white rounded-full font-semibold text-lg transition-colors duration-200"
               >
                 Varaa demo
               </button>
