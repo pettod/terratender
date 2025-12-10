@@ -11,28 +11,33 @@ export default function Home() {
   const testimonials = [
     {
       id: 1,
-      text: "TerraTender on muuttanut täysin miten löydämme viheralan palveluntarjoajia. Automaattinen kilpailutus säästää meille tunteja aikaa joka viikko.",
-      name: "1"
+      text: "TerraTenderillä löysimme viheralan urakoitsijan helposti. Aiemmin urakoitsijan löytäminen on ollut iso työ.",
+      name: "Kesämökin rakentaja"
     },
     {
       id: 2,
-      text: "Yksi alusta, kaikki tarjoukset. TerraTenderin kautta saamme parhaat hinnat ja laadukkaat palveluntarjoajat ilman vaivaa.",
-      name: "2"
+      text: "TerraTender automatisoi hinnanoptimoinnin täysin. Se vapautti minulta 60 tuntia kuukaudessa muuhun kuin rutiinityöhön.",
+      name: "Urakoitsija"
     },
     {
       id: 3,
-      text: "Automaattinen kilpailutus ja keskitetty järjestelmä on säästänyt meidät sadoilta sähköposteilta ja puheluilla. Loistava palvelu!",
-      name: "3"
+      text: "Olemme pieni peluri alalla, mutta tämä alusta on lisännyt näkyvyyttämme huomattavasti! Suosittelen lämpimästi.",
+      name: "Taimitarhan omistaja"
     },
     {
       id: 4,
-      text: "TerraTenderin avulla löysimme nopeasti useita laadukkaita tarjouksia. Prosessi oli sujuva ja helppo seurata.",
-      name: "4"
+      text: "TerraTenderillä löysimme kaikki viheralan tuotteet vaivatta – asia, johon ennen kului tuhottoman paljon aikaa nettisivuja selailemalla.",
+      name: "Kuluttaja"
     },
     {
       id: 5,
-      text: "Markkinapaikka on muuttanut työtapamme täysin. Nyt löydämme oikeat yhteistyökumppanit paljon nopeammin kuin ennen.",
-      name: "5"
+      text: "Markkinapaikka on mullistanut työtapamme. Löydämme oikeat yhteistyökumppanit nyt moninkertaisesti nopeammin kuin ennen.",
+      name: "Urakoitsija"
+    },
+    {
+      id: 6,
+      text: "Olen valmis maksamaan lähes mitä vain erikoiskasveista, joita Suomesta ei löydy. Tältä alustalta löysin oikeat myyjät ulkomailta silmänräpäyksessä!",
+      name: "Intohimoinen harrastaja"
     }
   ]
 
