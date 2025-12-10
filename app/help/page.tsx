@@ -59,12 +59,6 @@ export default function Help() {
               >
                 info@terratender.fi
               </a>
-              <a
-                href="tel:+358501234567"
-                className="block text-green-600 hover:text-green-700 font-medium"
-              >
-                +358 44 283 7983
-              </a>
             </div>
           </div>
         </div>
