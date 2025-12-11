@@ -203,7 +203,7 @@ export default function Home() {
                       height: '204px'
                     }}
                   >
-                    <div className="bg-white/25 backdrop-blur-lg rounded-2xl p-6 border border-white/30 h-full flex flex-col">
+                    <div className="bg-white/25 backdrop-blur-lg rounded-2xl p-6 border border-white/30 h-full flex flex-col transition-colors duration-300 hover:bg-white/30">
                       <p className="text-white mb-6 leading-relaxed italic flex-grow">
                         "{testimonial.text}"
                       </p>
