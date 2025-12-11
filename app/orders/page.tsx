@@ -29,15 +29,15 @@ function getStatusColor(status: OrderStatus): string {
 
 export default function Orders() {
   return (
-    <main className="min-h-screen bg-green-50/30">
+    <main className="min-h-screen bg-white">
       <Navbar />
       
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold text-black mb-6 text-center">
             Tilaukset
           </h1>
-          <p className="text-lg text-gray-600 mb-12 text-center max-w-3xl mx-auto">
+          <p className="text-lg text-black font-light mb-12 text-center max-w-3xl mx-auto">
             Näet kaikki tilauksesi ja niiden tilan täältä
           </p>
 
@@ -58,10 +58,10 @@ export default function Orders() {
                       d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
                     />
                   </svg>
-                  <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+                  <h2 className="text-2xl font-semibold text-black mb-4">
                     Ei tilauksia vielä
                   </h2>
-                  <p className="text-gray-600 mb-8">
+                  <p className="text-black font-light mb-8">
                     Kun hyväksyt ensimmäisen tarjouksen, se näkyy tässä.
                   </p>
                   <Link
@@ -82,14 +82,14 @@ export default function Orders() {
                   >
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                       <div className="flex-1">
-                        <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-3">
+                        <h2 className="text-xl md:text-2xl font-bold text-black mb-3">
                           {order.tenderTitle}
                         </h2>
                         
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
                           <div>
-                            <p className="text-sm text-gray-500 mb-1">Tilauspäivä</p>
-                            <p className="text-gray-900 font-medium">
+                            <p className="text-sm text-black font-light mb-1">Tilauspäivä</p>
+                            <p className="text-black font-medium">
                               {new Date(order.orderDate).toLocaleDateString('fi-FI', {
                                 year: 'numeric',
                                 month: 'long',
@@ -98,8 +98,8 @@ export default function Orders() {
                             </p>
                           </div>
                           <div>
-                            <p className="text-sm text-gray-500 mb-1">Toimituspäivä</p>
-                            <p className="text-gray-900 font-medium">
+                            <p className="text-sm text-black font-light mb-1">Toimituspäivä</p>
+                            <p className="text-black font-medium">
                               {new Date(order.deliveryDate).toLocaleDateString('fi-FI', {
                                 year: 'numeric',
                                 month: 'long',
@@ -108,14 +108,14 @@ export default function Orders() {
                             </p>
                           </div>
                           <div>
-                            <p className="text-sm text-gray-500 mb-1">Tuotteita</p>
-                            <p className="text-gray-900 font-medium">
+                            <p className="text-sm text-black font-light mb-1">Tuotteita</p>
+                            <p className="text-black font-medium">
                               {order.itemsCount} tuotetta
                             </p>
                           </div>
                           <div>
-                            <p className="text-sm text-gray-500 mb-1">Toimittajia</p>
-                            <p className="text-gray-900 font-medium">
+                            <p className="text-sm text-black font-light mb-1">Toimittajia</p>
+                            <p className="text-black font-medium">
                               {order.companiesCount} yritystä
                             </p>
                           </div>
@@ -123,7 +123,7 @@ export default function Orders() {
                       </div>
                       
                       <div className="md:text-right">
-                        <p className="text-2xl md:text-3xl font-bold text-gray-900">
+                        <p className="text-2xl md:text-3xl font-bold text-black">
                           {order.totalPrice.toLocaleString('fi-FI', {
                             style: 'currency',
                             currency: 'EUR'
