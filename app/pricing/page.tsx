@@ -58,7 +58,7 @@ export default function Pricing() {
 
               <Link
                 href="/pricing"
-                className="block w-full bg-green-600 hover:bg-green-700 text-white text-center py-4 rounded-full font-semibold text-lg transition-colors duration-200 mt-auto"
+                className="block w-full bg-black hover:bg-gray-800 text-white text-center py-4 rounded-full font-semibold text-lg transition-colors duration-200 mt-auto"
               >
                 Aloita nyt
               </Link>
