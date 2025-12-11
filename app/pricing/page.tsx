@@ -17,7 +17,7 @@ export default function Pricing() {
               Hinnasto
             </h1>
             <p className="text-xl text-black font-light max-w-2xl mx-auto mb-6">
-              Liittymismaksu alustalla myyville toimijoille
+              TerraTender veloittaa liittymismaksun alustalla myyviltä toimijoilta
             </p>
           </div>
           <div className="max-w-md mx-auto mb-16">
@@ -91,7 +91,7 @@ export default function Pricing() {
               </Link>
               
               <p className="text-white/70 text-xs text-center mt-4 relative z-10">
-                *Kaikkiin tilauksiin lisätään 2,5 % alustamaksu.
+                *Kaikkiin tilauksiin lisätään 2,5%:n alustamaksu.
               </p>
             </div>
           </div>
