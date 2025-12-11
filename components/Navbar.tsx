@@ -17,17 +17,17 @@ export default function Navbar() {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-gray-200 bg-white/80 backdrop-blur-md"
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-gray-200 bg-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 md:h-20 relative">
+        <div className="flex justify-between items-center py-4 relative">
           {/* Logo/Title */}
           <div className="flex-shrink-0">
             <Link
               href="/demo"
-              className="text-2xl md:text-3xl font-bold text-gray-900 hover:text-gray-700 transition-colors duration-200 flex items-center gap-2"
+              className="text-xl font-normal text-gray-900 hover:text-gray-700 transition-colors duration-200 flex items-center gap-2"
             >
-              <span className="text-2xl md:text-3xl">🌳</span>
+              <span className="text-2xl">🌳</span>
               TerraTender
             </Link>
           </div>
@@ -36,35 +36,35 @@ export default function Navbar() {
           <div className="hidden md:flex space-x-8 absolute left-1/2 transform -translate-x-1/2">
             <Link
               href="/demo"
-              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
+              className="text-gray-700 hover:text-gray-900 font-normal text-base transition-colors duration-200 relative group"
             >
               Koti
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/tenders"
-              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
+              className="text-gray-700 hover:text-gray-900 font-normal text-base transition-colors duration-200 relative group"
             >
               Kilpailutukset
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/orders"
-              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
+              className="text-gray-700 hover:text-gray-900 font-normal text-base transition-colors duration-200 relative group"
             >
               Tilaukset
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/pricing"
-              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
+              className="text-gray-700 hover:text-gray-900 font-normal text-base transition-colors duration-200 relative group"
             >
               Hinnasto
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/help"
-              className="text-gray-700 hover:text-gray-900 font-medium transition-colors duration-200 relative group"
+              className="text-gray-700 hover:text-gray-900 font-normal text-base transition-colors duration-200 relative group"
             >
               Apua
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
@@ -75,7 +75,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-4 flex-shrink-0">
             <Link
               href="/new-tender"
-              className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-full font-semibold transition-colors duration-200"
+              className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-full font-medium text-sm transition-colors duration-200"
             >
               Uusi kilpailutus
             </Link>
@@ -169,35 +169,35 @@ export default function Navbar() {
               <Link
                 href="/demo"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-medium transition-colors"
+                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-normal text-base transition-colors"
               >
                 Koti
               </Link>
               <Link
                 href="/tenders"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-medium transition-colors"
+                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-normal text-base transition-colors"
               >
                 Kilpailutukset
               </Link>
               <Link
                 href="/orders"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-medium transition-colors"
+                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-normal text-base transition-colors"
               >
                 Tilaukset
               </Link>
               <Link
                 href="/pricing"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-medium transition-colors"
+                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-normal text-base transition-colors"
               >
                 Hinnasto
               </Link>
               <Link
                 href="/help"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-medium transition-colors"
+                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-normal text-base transition-colors"
               >
                 Apua
               </Link>
@@ -205,7 +205,7 @@ export default function Navbar() {
                 <Link
                   href="/new-tender"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full text-center bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-full font-semibold transition-colors duration-200"
+                  className="block w-full text-center bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-full font-medium text-sm transition-colors duration-200"
                 >
                   Uusi kilpailutus
                 </Link>
