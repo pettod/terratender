@@ -143,8 +143,8 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
               {/* Step 1 */}
               <div className="text-center">
-                <div className="bg-green-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-green-700">1</span>
+                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+                  <span className="text-3xl font-bold text-white">1</span>
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Yksi tarjouspyyntö</h3>
                 <p className="text-black font-light">
@@ -154,8 +154,8 @@ export default function Home() {
 
               {/* Step 2 */}
               <div className="text-center">
-                <div className="bg-green-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-green-700">2</span>
+                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+                  <span className="text-3xl font-bold text-white">2</span>
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Markkinakartoitus</h3>
                 <p className="text-black font-light">
@@ -165,8 +165,8 @@ export default function Home() {
 
               {/* Step 3 */}
               <div className="text-center">
-                <div className="bg-green-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-green-700">3</span>
+                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+                  <span className="text-3xl font-bold text-white">3</span>
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Automaattinen kilpailutus</h3>
                 <p className="text-black font-light">
@@ -179,8 +179,8 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-4xl mx-auto">
               {/* Step 4 */}
               <div className="text-center">
-                <div className="bg-green-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-green-700">4</span>
+                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+                  <span className="text-3xl font-bold text-white">4</span>
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Vertailuraportti</h3>
                 <p className="text-black font-light">
@@ -190,8 +190,8 @@ export default function Home() {
 
               {/* Step 5 */}
               <div className="text-center">
-                <div className="bg-green-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-green-700">5</span>
+                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
+                  <span className="text-3xl font-bold text-white">5</span>
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Yksi maksu</h3>
                 <p className="text-black font-light">
