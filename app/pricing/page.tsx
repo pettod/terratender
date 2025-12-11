@@ -16,7 +16,7 @@ export default function Pricing() {
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
               Hinnasto
             </h1>
-            <p className="text-xl text-gray-600 mb-12">
+            <p className="text-xl text-black font-light max-w-2xl mx-auto mb-6">
               Yksinkertainen hinnoittelu kaikille alustan käyttäjille
             </p>
           </div>
@@ -138,22 +138,15 @@ export default function Pricing() {
       </section>
 
       {/* Transaction Fee Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-green-50">
-        <div className="max-w-5xl mx-auto">
-          <div className="bg-white rounded-2xl p-8 md:p-12 border border-gray-200">
-            <div className="text-center">
-              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-                Transaktioiden käsittelymaksu
-              </h2>
-              <div className="mb-6">
-                <span className="text-5xl md:text-6xl font-bold text-green-600">2,5%</span>
-                <span className="text-xl text-gray-600 ml-2">marginaali</span>
-              </div>
-              <p className="text-lg text-gray-600 max-w-4xl mx-auto">
-              Toimittaja tai urakoitsija saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta 2,5%:n transaktiomarginaalin jokaisesta alustan kautta tehdystä kaupasta.
-              </p>
-            </div>
-          </div>
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+            Transaktioiden käsittelymaksu
+          </h2>
+          <p className="text-xl text-black font-light mx-auto mb-6">
+            Toimittaja tai urakoitsija saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta
+            <br></br>2,5%:n transaktiomarginaalin jokaisesta alustan kautta tehdystä kaupasta.
+          </p>
         </div>
       </section>
 
