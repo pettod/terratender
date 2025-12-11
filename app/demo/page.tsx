@@ -179,13 +179,15 @@ export default function Home() {
       </section>
 
       {/* Why Us / CTA Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-green-50">
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-            Miksi me?
+            Miksi me
           </h2>
-          <p className="text-xl text-gray-700 mb-8 leading-relaxed">
-            Olemme rakentaneet alustan, joka yksinkertaistaa viheralan ja rakentamisen tarjousprosessin. Sen sijaan, että käyttäisit aikaa useiden toimittajien etsimiseen ja hintojen vertailuun, TerraTender tekee kaiken tämän puolestasi vain yhdellä tarjouspyynnöllä.
+          <p className="text-xl text-black font-light mx-auto mb-6">
+            Olemme rakentaneet alustan, joka yksinkertaistaa viheralan ja rakentamisen tarjousprosessin.
+            Sen sijaan, että käyttäisit aikaa useiden toimittajien etsimiseen ja hintojen vertailuun,
+            <br></br>TerraTender tekee kaiken tämän puolestasi vain yhdellä tarjouspyynnöllä.
           </p>
           <Link
             href="/new-tender"
