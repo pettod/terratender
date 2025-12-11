@@ -17,53 +17,10 @@ export default function Pricing() {
               Hinnasto
             </h1>
             <p className="text-xl text-black font-light max-w-2xl mx-auto mb-6">
-              Yksinkertainen hinnoittelu kaikille alustan käyttäjille
+              Liittymismaksu alustalla myyville toimijoille
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-            {/* Buyer Pricing Card */}
-            <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 flex flex-col">
-              <div className="text-center mb-8">
-                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-                  Tilaajat
-                </h2>
-                <div className="mb-6">
-                  <span className="text-5xl md:text-6xl font-bold text-gray-900">0€</span>
-                </div>
-                <p className="text-black font-light">
-                  Tee tarjouspyyntöjä ja vertaile tarjouksia
-                </p>
-              </div>
-
-              <ul className="space-y-4 mb-8 flex-grow">
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-black font-light">Nopea pääsy viheralan toimijoihin</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-black font-light">Tarjousten automaattinen kilpailutus</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-black font-light">Kaikki hankinnat eri toimijoilta yhdellä maksulla</span>
-                </li>
-              </ul>
-
-              <Link
-                href="/pricing"
-                className="block w-full bg-black hover:bg-gray-800 text-white text-center py-3 rounded-full font-semibold text-lg transition-colors duration-200 mt-auto"
-              >
-                Aloita nyt
-              </Link>
-            </div>
-
+          <div className="max-w-md mx-auto mb-16">
             {/* Supplier/Contractor Pricing Card */}
             <div className="bg-gradient-to-br from-green-800 via-green-700 to-green-600 border-2 rounded-2xl p-8 flex flex-col relative overflow-hidden" style={{ borderColor: '#22c55e' }}>
               {/* Bright green diagonal line from bottom left to top right */}
@@ -132,21 +89,12 @@ export default function Pricing() {
               >
                 Liity nyt
               </Link>
+              
+              <p className="text-white/70 text-xs text-center mt-4 relative z-10">
+                *Kaikkiin tilauksiin lisätään 2,5 % alustamaksu.
+              </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Transaction Fee Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-            Transaktioiden käsittelymaksu
-          </h2>
-          <p className="text-xl text-black font-light mx-auto mb-6">
-            Toimittaja tai urakoitsija saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta
-            <br></br>2,5%:n transaktiomarginaalin jokaisesta alustan kautta tehdystä kaupasta.
-          </p>
         </div>
       </section>
 
