@@ -87,7 +87,7 @@ export default function NewTender() {
   }
 
   return (
-    <main className="min-h-screen bg-green-50/30">
+    <main className="min-h-screen bg-white">
       <Navbar />
 
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
@@ -95,7 +95,7 @@ export default function NewTender() {
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 text-center">
             Tarjouspyyntökilpailutus
           </h1>
-          <p className="text-lg text-gray-600 mb-12 text-center max-w-3xl mx-auto">
+          <p className="text-xl text-black font-light max-w-xl text-center mx-auto mb-12">
           Täytä vain alla oleva lomake ja me hoidamme puolestasi paikallisten yritysten etsimisen ja kilpailuttamisen.
           </p>
 
@@ -315,7 +315,7 @@ export default function NewTender() {
                 <div className="text-center">
                   <button
                     onClick={handleSubmit}
-                    className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full font-semibold transition-colors duration-200"
+                    className="bg-black hover:bg-gray-800 text-white px-8 py-3 rounded-full font-semibold transition-colors duration-200"
                   >
                     Kilpailuta
                   </button>
