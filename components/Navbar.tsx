@@ -36,35 +36,35 @@ export default function Navbar() {
           <div className="hidden md:flex space-x-8 absolute left-1/2 transform -translate-x-1/2">
             <Link
               href="/demo"
-              className="text-gray-700 hover:text-gray-900 font-normal text-base transition-colors duration-200 relative group"
+              className="text-black font-normal text-base relative group"
             >
               Koti
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/tenders"
-              className="text-gray-700 hover:text-gray-900 font-normal text-base transition-colors duration-200 relative group"
+              className="text-black font-normal text-base relative group"
             >
               Kilpailutukset
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/orders"
-              className="text-gray-700 hover:text-gray-900 font-normal text-base transition-colors duration-200 relative group"
+              className="text-black font-normal text-base relative group"
             >
               Tilaukset
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/pricing"
-              className="text-gray-700 hover:text-gray-900 font-normal text-base transition-colors duration-200 relative group"
+              className="text-black font-normal text-base relative group"
             >
               Hinnasto
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/help"
-              className="text-gray-700 hover:text-gray-900 font-normal text-base transition-colors duration-200 relative group"
+              className="text-black font-normal text-base relative group"
             >
               Apua
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
@@ -169,35 +169,35 @@ export default function Navbar() {
               <Link
                 href="/demo"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-normal text-base transition-colors"
+                className="block px-3 py-2 text-black rounded-md font-normal text-base"
               >
                 Koti
               </Link>
               <Link
                 href="/tenders"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-normal text-base transition-colors"
+                className="block px-3 py-2 text-black rounded-md font-normal text-base"
               >
                 Kilpailutukset
               </Link>
               <Link
                 href="/orders"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-normal text-base transition-colors"
+                className="block px-3 py-2 text-black rounded-md font-normal text-base"
               >
                 Tilaukset
               </Link>
               <Link
                 href="/pricing"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-normal text-base transition-colors"
+                className="block px-3 py-2 text-black rounded-md font-normal text-base"
               >
                 Hinnasto
               </Link>
               <Link
                 href="/help"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded-md font-normal text-base transition-colors"
+                className="block px-3 py-2 text-black rounded-md font-normal text-base"
               >
                 Apua
               </Link>
