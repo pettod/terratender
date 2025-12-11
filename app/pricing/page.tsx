@@ -58,7 +58,7 @@ export default function Pricing() {
 
               <Link
                 href="/pricing"
-                className="block w-full bg-black hover:bg-gray-800 text-white text-center py-4 rounded-full font-semibold text-lg transition-colors duration-200 mt-auto"
+                className="block w-full bg-black hover:bg-gray-800 text-white text-center py-3 rounded-full font-semibold text-lg transition-colors duration-200 mt-auto"
               >
                 Aloita nyt
               </Link>
@@ -128,7 +128,7 @@ export default function Pricing() {
 
               <Link
                 href="/pricing"
-                className="block w-full bg-white text-green-700 text-center py-4 rounded-full font-semibold text-lg transition-all duration-200 mt-auto relative z-10 hover:shadow-[0_0_12px_rgba(255,255,255,0.4)]"
+                className="block w-full bg-white text-green-700 text-center py-3 rounded-full font-semibold text-lg transition-all duration-200 mt-auto relative z-10 hover:shadow-[0_0_12px_rgba(255,255,255,0.4)]"
               >
                 Liity nyt
               </Link>
