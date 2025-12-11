@@ -118,111 +118,61 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Benefits Section */}
-      <section 
-        className="py-20 px-4 sm:px-6 lg:px-8 relative bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: 'url(/garden.png)',
-        }}
-      >
-        {/* Overlay for text readability */}
-        <div className="absolute inset-0 bg-green-50/20 backdrop-blur-[1px]"></div>
-        
-        <div className="max-w-7xl mx-auto relative z-10 flex items-center justify-center px-4 sm:px-6 lg:px-8">
-          {/* Semi-transparent white text box */}
-          <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 max-w-xl w-full shadow-lg">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-12">
-              Arvolupaus
-            </h2>
-            <div className="flex flex-col gap-0 max-w-2xl mx-auto">
-              <div className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0">
-                    <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Säästät aikaa</h3>
-                    <p className="text-gray-600">Ei tarvetta etsiä toimittajia ja vertailla hintoja itse.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0">
-                    <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Säästät rahaa</h3>
-                    <p className="text-gray-600">Automaattinen kilpailutus löytää parhaat hinnat markkinoilta.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0">
-                    <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">Helppous</h3>
-                    <p className="text-gray-600">Kaikki hoituu yhdellä pyynnöllä ja yhdellä maksulla.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Target Audience Section */}
+      {/* Garden Image Card Section with Target Audience Cards */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-12">
             Kenelle palvelu sopii
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-2xl">
-              <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className="text-gray-800 font-medium">Kuluttajille</span>
-            </div>
-            <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-2xl">
-              <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className="text-gray-800 font-medium">Viheralan ammattilaisille</span>
-            </div>
-            <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-2xl">
-              <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className="text-gray-800 font-medium">Rakennusliikkeille</span>
-            </div>
-            <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-2xl">
-              <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className="text-gray-800 font-medium">Kunnille ja infrarakentajille</span>
-            </div>
-            <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-2xl">
-              <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className="text-gray-800 font-medium">Pienille ja keskisuurille urakoitsijoille</span>
-            </div>
-            <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-2xl">
-              <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className="text-gray-800 font-medium">Piharakentajille ja -suunnittelijoille</span>
+          <div className="relative bg-white rounded-3xl overflow-hidden">
+            <img 
+              src="/garden.png" 
+              alt="Garden" 
+              className="w-full h-[200px] md:h-[300px] object-cover"
+            />
+            
+            {/* Target Audience Cards Overlay */}
+            <div className="absolute inset-0 flex items-center justify-center p-8 md:p-12">
+              <div className="relative z-10 w-full">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                  <div className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200">
+                    <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span className="text-gray-800 font-medium">Kuluttajille</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200">
+                    <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span className="text-gray-800 font-medium">Viheralan ammattilaisille</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200">
+                    <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span className="text-gray-800 font-medium">Rakennusliikkeille</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200">
+                    <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span className="text-gray-800 font-medium">Kunnille ja infrarakentajille</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200">
+                    <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span className="text-gray-800 font-medium">Pienille ja keskisuurille urakoitsijoille</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200">
+                    <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span className="text-gray-800 font-medium">Piharakentajille ja -suunnittelijoille</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
