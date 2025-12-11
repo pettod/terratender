@@ -1,10 +1,95 @@
 'use client'
 
 import Link from 'next/link'
+import { useRef, useEffect } from 'react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
 export default function Home() {
+  const targetAudienceCards = [
+    { id: 1, text: 'Kuluttajille' },
+    { id: 2, text: 'Viheralan ammattilaisille' },
+    { id: 3, text: 'Rakennusliikkeille' },
+    { id: 4, text: 'Kunnille ja infrarakentajille' },
+    { id: 5, text: 'Pienille ja keskisuurille urakoitsijoille' },
+    { id: 6, text: 'Piharakentajille ja -suunnittelijoille' },
+  ]
+
+  const audienceCarouselRef = useRef<HTMLDivElement>(null)
+  const audienceAnimationFrameRef = useRef<number>()
+  const audiencePositionRef = useRef(0)
+  const audienceLastTimeRef = useRef(0)
+  const CARD_WIDTH = 280 // Fixed width for all cards
+  const CARD_GAP = 24
+  const SCROLL_SPEED = 0.15 // pixels per frame
+
+  const setupAudienceCarousel = () => {
+    if (!audienceCarouselRef.current) return
+
+    const container = audienceCarouselRef.current
+    const track = container.querySelector('.audience-carousel-track') as HTMLElement
+    if (!track) return
+
+    const existingClones = track.querySelectorAll('.audience-card-clone')
+    if (existingClones.length > 0) return
+
+    const cards = track.querySelectorAll('.audience-carousel-card:not(.audience-card-clone)')
+    
+    cards.forEach((card) => {
+      const clone = card.cloneNode(true) as HTMLElement
+      clone.classList.add('audience-card-clone')
+      track.appendChild(clone)
+    })
+  }
+
+  const recycleAudienceCardWhenOutOfView = () => {
+    if (!audienceCarouselRef.current) return
+
+    const track = audienceCarouselRef.current.querySelector('.audience-carousel-track') as HTMLElement
+    if (!track) return
+
+    const cards = track.querySelectorAll('.audience-carousel-card:not(.audience-card-clone)')
+    const totalOriginalCards = cards.length
+    const cardWidthWithGap = CARD_WIDTH + CARD_GAP
+    const resetThreshold = -totalOriginalCards * cardWidthWithGap
+
+    if (audiencePositionRef.current <= resetThreshold) {
+      audiencePositionRef.current = 0
+      track.style.transform = `translateX(${audiencePositionRef.current}px)`
+    }
+  }
+
+  const updateAudienceFrame = (currentTime: number) => {
+    if (!audienceCarouselRef.current) return
+
+    const track = audienceCarouselRef.current.querySelector('.audience-carousel-track') as HTMLElement
+    if (!track) return
+
+    if (audienceLastTimeRef.current === 0) {
+      audienceLastTimeRef.current = currentTime
+    }
+
+    audiencePositionRef.current -= SCROLL_SPEED
+    track.style.transform = `translateX(${audiencePositionRef.current}px)`
+
+    recycleAudienceCardWhenOutOfView()
+
+    audienceLastTimeRef.current = currentTime
+    audienceAnimationFrameRef.current = requestAnimationFrame(updateAudienceFrame)
+  }
+
+  useEffect(() => {
+    setupAudienceCarousel()
+    audienceLastTimeRef.current = 0
+    audienceAnimationFrameRef.current = requestAnimationFrame(updateAudienceFrame)
+
+    return () => {
+      if (audienceAnimationFrameRef.current) {
+        cancelAnimationFrame(audienceAnimationFrameRef.current)
+      }
+    }
+  }, [])
+
   return (
     <main className="min-h-screen bg-white">
       <Navbar />
@@ -132,44 +217,30 @@ export default function Home() {
             />
             
             {/* Target Audience Cards Overlay */}
-            <div className="absolute inset-0 flex items-center justify-center p-8 md:p-12">
-              <div className="relative z-10 w-full">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-                  <div className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200">
-                    <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span className="text-gray-800 font-medium">Kuluttajille</span>
-                  </div>
-                  <div className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200">
-                    <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span className="text-gray-800 font-medium">Viheralan ammattilaisille</span>
-                  </div>
-                  <div className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200">
-                    <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span className="text-gray-800 font-medium">Rakennusliikkeille</span>
-                  </div>
-                  <div className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200">
-                    <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span className="text-gray-800 font-medium">Kunnille ja infrarakentajille</span>
-                  </div>
-                  <div className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200">
-                    <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span className="text-gray-800 font-medium">Pienille ja keskisuurille urakoitsijoille</span>
-                  </div>
-                  <div className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-200">
-                    <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span className="text-gray-800 font-medium">Piharakentajille ja -suunnittelijoille</span>
+            <div className="absolute inset-0 flex items-center justify-center py-8 md:py-12">
+              <div className="relative z-10 w-full overflow-hidden px-0">
+                <div 
+                  ref={audienceCarouselRef}
+                  className="relative overflow-hidden w-full"
+                >
+                  <div className="audience-carousel-track flex" style={{ gap: `${CARD_GAP}px` }}>
+                    {targetAudienceCards.map((card) => (
+                      <div
+                        key={card.id}
+                        className="audience-carousel-card flex-shrink-0"
+                        style={{
+                          width: `${CARD_WIDTH}px`,
+                          height: '80px'
+                        }}
+                      >
+                        <div className="flex items-center gap-3 p-5 bg-white rounded-2xl border border-gray-200 h-full">
+                          <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                          </svg>
+                          <span className="text-black font-light">{card.text}</span>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
