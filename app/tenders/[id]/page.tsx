@@ -248,11 +248,11 @@ export default function TenderDetail() {
   
   if (!tender) {
     return (
-      <main className="min-h-screen bg-green-50/30">
+      <main className="min-h-screen bg-white">
         <Navbar />
         <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">Kilpailutusta ei löytynyt</h1>
+            <h1 className="text-2xl font-bold text-black mb-4">Kilpailutusta ei löytynyt</h1>
           </div>
         </section>
         <Footer />
@@ -261,25 +261,25 @@ export default function TenderDetail() {
   }
 
   return (
-    <main className="min-h-screen bg-green-50/30">
+    <main className="min-h-screen bg-white">
       <Navbar />
       
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
-            <div className="text-sm text-gray-600 mb-2">
+            <div className="text-sm text-black font-light mb-2">
               <span>{new Date(tender.createdAt).toLocaleDateString('fi-FI')}</span>
             </div>
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+            <h1 className="text-3xl md:text-4xl font-bold text-black mb-4">
               {tender.title}
             </h1>
-            <p className="text-gray-600 mb-6">
+            <p className="text-black font-light mb-6">
               {tender.description}
             </p>
             <div className="flex items-baseline gap-2">
               <div className="text-4xl font-bold text-green-600 leading-none">{getUniqueCompaniesCount(tender)}</div>
-              <div className="text-sm text-gray-600 self-end pb-1">
-                <span className="text-xs text-gray-600">/{tender.requestsSent}</span>{' '}
+              <div className="text-sm text-black font-light self-end pb-1">
+                <span className="text-xs text-black font-light">/{tender.requestsSent}</span>{' '}
                 tarjousta vastaanotettu
               </div>
             </div>
@@ -288,18 +288,18 @@ export default function TenderDetail() {
           {currentQuote ? (
             <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
               <div className="mb-6">
-                <h2 className="text-2xl font-bold text-gray-900">
+                <h2 className="text-2xl font-bold text-black">
                   Optimoitu tarjous
                 </h2>
               </div>
 
               <div className="space-y-4 mb-6">
-                <h3 className="text-lg font-semibold text-gray-900">Tuotteet ja palvelut</h3>
+                <h3 className="text-lg font-semibold text-black">Tuotteet ja palvelut</h3>
                 <div className="border-t border-gray-200 pt-4">
                   <div className="overflow-x-auto">
                     <table className="min-w-full">
                       <thead>
-                        <tr className="text-left text-xs font-medium text-gray-500 uppercase border-b border-gray-200">
+                        <tr className="text-left text-xs font-medium text-black font-light uppercase border-b border-gray-200">
                           <th className="py-3 pr-4">Tuote/Palvelu</th>
                           <th className="py-3 pr-4">Määrä</th>
                           <th className="py-3 pr-4">Yritys</th>
@@ -344,28 +344,28 @@ export default function TenderDetail() {
                                 onClick={() => toggleRowExpansion(index)}
                                 className="border-b border-gray-100 hover:bg-gray-50 cursor-pointer transition-colors"
                               >
-                                <td className="py-3 pr-4 text-gray-700">{item.itemName}</td>
-                                <td className="py-3 pr-4 text-gray-600">{item.quantity} {item.unit}</td>
-                                <td className="py-3 pr-4 text-gray-600">{item.companyName}</td>
-                                <td className="py-3 pr-4 text-right text-gray-600">
+                                <td className="py-3 pr-4 text-black font-light">{item.itemName}</td>
+                                <td className="py-3 pr-4 text-black font-light">{item.quantity} {item.unit}</td>
+                                <td className="py-3 pr-4 text-black font-light">{item.companyName}</td>
+                                <td className="py-3 pr-4 text-right text-black font-light">
                                   {item.pricePerUnit.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
                                 </td>
-                                <td className="py-3 pr-4 text-right text-gray-600">
+                                <td className="py-3 pr-4 text-right text-black font-light">
                                   {isDeliverySelected && itemDeliveryCost > 0 ? (
                                     <span>
                                       {itemDeliveryCost.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                       {deliveryGroup && deliveryGroup.items.length > 1 && (
-                                        <span className="text-xs text-gray-500 block">(jaettu {deliveryGroup.items.length} tuotteen kesken)</span>
+                                        <span className="text-xs text-black font-light block">(jaettu {deliveryGroup.items.length} tuotteen kesken)</span>
                                       )}
                                     </span>
                                   ) : (
-                                    <span className="text-gray-400">-</span>
+                                    <span className="text-black font-light">-</span>
                                   )}
                                 </td>
-                                <td className="py-3 pr-4 text-right text-gray-600">
+                                <td className="py-3 pr-4 text-right text-black font-light">
                                   {new Date(item.deliveryDate).toLocaleDateString('fi-FI')}
                                 </td>
-                                <td className="py-3 text-right font-medium text-gray-900">
+                                <td className="py-3 text-right font-medium text-black">
                                   {item.totalPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
                                 </td>
                               </tr>
@@ -373,7 +373,7 @@ export default function TenderDetail() {
                                 <tr onClick={(e) => e.stopPropagation()}>
                                   <td colSpan={7} className="px-4 py-4 bg-gray-50">
                                     <div className="space-y-3">
-                                      <h4 className="font-semibold text-gray-900 mb-3">Kaikki tarjoukset:</h4>
+                                      <h4 className="font-semibold text-black mb-3">Kaikki tarjoukset:</h4>
                                       {allOffersForItem.map((offer) => {
                                         const totalPrice = offer.price * requiredItem.quantity
                                         const isSelected = selectedOfferId === offer.id
@@ -402,29 +402,29 @@ export default function TenderDetail() {
                                               </div>
                                               <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-4">
                                                 <div>
-                                                  <p className="text-xs text-gray-500 mb-1">Yritys</p>
-                                                  <p className="font-medium text-gray-900">{offer.companyName}</p>
+                                                  <p className="text-xs text-black font-light mb-1">Yritys</p>
+                                                  <p className="font-medium text-black">{offer.companyName}</p>
                                                 </div>
                                                 <div>
-                                                  <p className="text-xs text-gray-500 mb-1">Hinta/yksikkö</p>
-                                                  <p className="font-medium text-gray-900">
+                                                  <p className="text-xs text-black font-light mb-1">Hinta/yksikkö</p>
+                                                  <p className="font-medium text-black">
                                                     {offer.price.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
                                                   </p>
                                                 </div>
                                                 <div>
-                                                  <p className="text-xs text-gray-500 mb-1">Toimitus</p>
-                                                  <p className="font-medium text-gray-900">
+                                                  <p className="text-xs text-black font-light mb-1">Toimitus</p>
+                                                  <p className="font-medium text-black">
                                                     {offer.deliveryCostPerItem.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
                                                   </p>
                                                 </div>
                                                 <div>
-                                                  <p className="text-xs text-gray-500 mb-1">Toimituspäivä</p>
-                                                  <p className="font-medium text-gray-900">
+                                                  <p className="text-xs text-black font-light mb-1">Toimituspäivä</p>
+                                                  <p className="font-medium text-black">
                                                     {new Date(offer.deliveryDate).toLocaleDateString('fi-FI')}
                                                   </p>
                                                 </div>
                                                 <div>
-                                                  <p className="text-xs text-gray-500 mb-1">Yhteensä</p>
+                                                  <p className="text-xs text-black font-light mb-1">Yhteensä</p>
                                                   <p className="font-bold text-green-600">
                                                     {totalPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
                                                   </p>
@@ -448,7 +448,7 @@ export default function TenderDetail() {
               </div>
 
               <div className="border-t border-gray-200 pt-4 space-y-4 mb-6">
-                <h3 className="text-lg font-semibold text-gray-900">Toimitukset</h3>
+                <h3 className="text-lg font-semibold text-black">Toimitukset</h3>
                 <div className="space-y-3">
                   {currentQuote.deliveryGroups.map((group, index) => {
                     const isSelected = selectedDeliveries.has(group.companyName)
@@ -465,20 +465,20 @@ export default function TenderDetail() {
                           </div>
                           <div className="flex-1 flex justify-between items-start">
                             <div>
-                              <span className={`font-medium ${isSelected ? 'text-gray-900' : 'text-gray-400 line-through'}`}>
+                              <span className={`font-medium ${isSelected ? 'text-black' : 'text-black/40 line-through'}`}>
                                 {group.companyName}
                               </span>
-                              <p className={`text-sm mt-1 ${isSelected ? 'text-gray-600' : 'text-gray-400 line-through'}`}>
+                              <p className={`text-sm mt-1 font-light ${isSelected ? 'text-black' : 'text-black/40 line-through'}`}>
                                 Toimituspäivä: {new Date(group.deliveryDate).toLocaleDateString('fi-FI')}
                               </p>
-                              <p className={`text-xs mt-1 ${isSelected ? 'text-gray-500' : 'text-gray-400 line-through'}`}>
+                              <p className={`text-xs mt-1 font-light ${isSelected ? 'text-black' : 'text-black/40 line-through'}`}>
                                 Tuotteet: {group.items.map(i => i.itemName).join(', ')}
                               </p>
-                              <p className={`text-xs mt-1 ${isSelected ? 'text-gray-500' : 'text-gray-400 line-through'}`}>
+                              <p className={`text-xs mt-1 font-light ${isSelected ? 'text-black' : 'text-black/40 line-through'}`}>
                                 Etäisyys: {group.deliveryDistance} km
                               </p>
                             </div>
-                            <span className={`font-medium ${isSelected ? 'text-gray-900' : 'text-gray-400 line-through'}`}>
+                            <span className={`font-medium ${isSelected ? 'text-black' : 'text-black/40 line-through'}`}>
                               {group.deliveryCost.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
                             </span>
                           </div>
@@ -490,21 +490,21 @@ export default function TenderDetail() {
               </div>
 
               <div className="border-t border-gray-200 pt-4 space-y-3">
-                <div className="flex justify-between text-gray-700">
+                <div className="flex justify-between text-black font-light">
                   <span>Tuotteet yhteensä</span>
                   <span>{currentQuote.totalItemPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}</span>
                 </div>
-                <div className="flex justify-between text-gray-700">
+                <div className="flex justify-between text-black font-light">
                   <span>Toimitukset yhteensä</span>
                   <span>{selectedDeliveryTotal.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}</span>
                 </div>
-                <div className="flex justify-between text-lg font-bold text-gray-900 pt-3 border-t border-gray-200">
+                <div className="flex justify-between text-lg font-bold text-black pt-3 border-t border-gray-200">
                   <span>Yhteensä</span>
                   <span>{finalTotal.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}</span>
                 </div>
                 <div className="pt-3 border-t border-gray-200">
-                  <span className="text-gray-500 text-sm">Aikaisin toimituspäivä:</span>
-                  <span className="ml-2 font-medium text-gray-900">
+                  <span className="text-black font-light text-sm">Aikaisin toimituspäivä:</span>
+                  <span className="ml-2 font-medium text-black">
                     {new Date(currentQuote.earliestDeliveryDate).toLocaleDateString('fi-FI')}
                   </span>
                 </div>
@@ -521,7 +521,7 @@ export default function TenderDetail() {
             optimizedQuote && (
               <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
                 <div className="mb-6">
-                  <h2 className="text-2xl font-bold text-gray-900">
+                  <h2 className="text-2xl font-bold text-black">
                     Optimoitu tarjous
                   </h2>
                 </div>
@@ -532,18 +532,18 @@ export default function TenderDetail() {
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
                       <div className="mb-3">
-                        <span className="text-xl font-semibold text-gray-700">
+                        <span className="text-xl font-semibold text-black">
                           Optimoitu tarjous
                         </span>
                       </div>
                       <div className="space-y-1">
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-black font-light">
                           Tuotteet: {optimizedQuote.totalItemPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
                         </p>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-black font-light">
                           Toimitukset: {optimizedQuote.totalDeliveryPrice.toLocaleString('fi-FI', { style: 'currency', currency: 'EUR' })}
                         </p>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-black font-light">
                           Aikaisin toimitus: {new Date(optimizedQuote.earliestDeliveryDate).toLocaleDateString('fi-FI')}
                         </p>
                       </div>

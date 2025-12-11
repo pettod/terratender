@@ -8,16 +8,16 @@ import { getCheapestQuotes, getUniqueCompaniesCount } from '@/data/tenders'
 
 export default function Tenders() {
   return (
-    <main className="min-h-screen bg-green-50/30">
+    <main className="min-h-screen bg-white">
       <Navbar />
       
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold text-black mb-6 text-center">
             Kilpailutukset
           </h1>
-          <p className="text-lg text-gray-600 mb-12 text-center max-w-3xl mx-auto">
-            Seuraa kilpailutustesi tilaa ja tarjouksia täältä.
+          <p className="text-lg text-black font-light mb-12 text-center max-w-3xl mx-auto">
+            Seuraa kilpailutustesi tilaa ja tarjouksia täältä
           </p>
 
           {tendersData.length === 0 ? (
@@ -37,10 +37,10 @@ export default function Tenders() {
                       d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                     />
                   </svg>
-                  <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+                  <h2 className="text-2xl font-semibold text-black mb-4">
                     Ei kilpailutuksia vielä
                   </h2>
-                  <p className="text-gray-600 mb-8">
+                  <p className="text-black font-light mb-8">
                     Kun luot ensimmäisen kilpailutuksesi, se näkyy tässä.
                   </p>
                   <Link
@@ -65,19 +65,19 @@ export default function Tenders() {
                   >
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                       <div className="flex-1">
-                        <div className="text-sm text-gray-600 mb-2">
+                        <div className="text-sm text-black font-light mb-2">
                           <span>{new Date(tender.createdAt).toLocaleDateString('fi-FI')}</span>
                         </div>
-                        <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                        <h2 className="text-2xl font-bold text-black mb-2">
                           {tender.title}
                         </h2>
-                        <p className="text-gray-600 mb-4">
+                        <p className="text-black font-light mb-4">
                           {tender.description}
                         </p>
                         <div className="flex items-baseline gap-2">
                           <div className="text-4xl font-bold text-green-600 leading-none">{getUniqueCompaniesCount(tender)}</div>
-                          <div className="text-sm text-gray-600 self-end pb-1">
-                            <span className="text-xs text-gray-600">/{tender.requestsSent}</span>{' '}
+                          <div className="text-sm text-black font-light self-end pb-1">
+                            <span className="text-xs text-black font-light">/{tender.requestsSent}</span>{' '}
                             tarjousta vastaanotettu
                           </div>
                         </div>
