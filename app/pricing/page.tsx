@@ -30,7 +30,7 @@ export default function Pricing() {
                 <div className="mb-6">
                   <span className="text-5xl md:text-6xl font-bold text-gray-900">0€</span>
                 </div>
-                <p className="text-gray-600">
+                <p className="text-black font-light">
                   Tee tarjouspyyntöjä ja vertaile tarjouksia
                 </p>
               </div>
@@ -40,19 +40,19 @@ export default function Pricing() {
                   <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-gray-700">Nopea pääsy viheralan toimijoihin</span>
+                  <span className="text-black font-light">Nopea pääsy viheralan toimijoihin</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-gray-700">Tarjousten automaattinen kilpailutus</span>
+                  <span className="text-black font-light">Tarjousten automaattinen kilpailutus</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-gray-700">Kaikki hankinnat eri toimijoilta yhdellä maksulla</span>
+                  <span className="text-black font-light">Kaikki hankinnat eri toimijoilta yhdellä maksulla</span>
                 </li>
               </ul>
 
@@ -82,7 +82,7 @@ export default function Pricing() {
                   <span className="text-5xl md:text-6xl font-bold text-white">200€</span>
                   <span className="text-xl text-green-100 ml-2">/vuosi</span>
                 </div>
-                <p className="text-green-50">
+                <p className="text-white font-light">
                   Liity alustaan ja aloita tarjouksien vastaanotto
                 </p>
               </div>
@@ -110,19 +110,19 @@ export default function Pricing() {
                   <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-white">Pääsy laajaan asiakasverkostoon</span>
+                  <span className="text-white font-light">Pääsy laajaan asiakasverkostoon</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-white">Keskitetty myyntikanava viheralan tarpeisiin</span>
+                  <span className="text-white font-light">Keskitetty myyntikanava viheralan tarpeisiin</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-white">Yksi tilausjärjestelmä</span>
+                  <span className="text-white font-light">Yksi tilausjärjestelmä</span>
                 </li>
               </ul>
 
