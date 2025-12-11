@@ -20,7 +20,7 @@ export default function Help() {
   ]
 
   return (
-    <main className="min-h-screen bg-green-50/30">
+    <main className="min-h-screen bg-white">
       <Navbar />
       
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
@@ -28,19 +28,26 @@ export default function Help() {
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 text-center">
             Apua
           </h1>
-          <p className="text-lg text-gray-600 mb-12 text-center max-w-3xl mx-auto">
-            Tässä vastauksia yleisimpiin kysymyksiin.
+          <p className="text-xl text-black font-light text-center mx-auto mb-12">
+            Tässä vastauksia yleisimpiin kysymyksiin
           </p>
 
-          <div className="space-y-6 mb-12">
+          <div className="bg-white rounded-2xl border border-gray-200 mb-12">
             {faqItems.map((item, index) => (
-              <div key={index} className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8">
-                <h2 className="text-xl font-semibold text-gray-900 mb-3">
-                  {item.question}
-                </h2>
-                <p className="text-gray-600">
-                  {item.answer}
-                </p>
+              <div key={index}>
+                <div className="p-6 md:p-8">
+                  <h2 className="text-xl font-semibold text-gray-900 mb-3">
+                    {item.question}
+                  </h2>
+                  <p className="text-gray-600">
+                    {item.answer}
+                  </p>
+                </div>
+                {index !== faqItems.length - 1 && (
+                  <div className="flex justify-center">
+                    <div className="w-1/2 border-b border-gray-200"></div>
+                  </div>
+                )}
               </div>
             ))}
           </div>
