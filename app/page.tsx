@@ -165,7 +165,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           {/* Testimonial Cards Container with Gradient Background */}
           <div 
-            className="relative rounded-3xl py-12 md:py-16 overflow-hidden"
+            className="relative rounded-3xl py-12 overflow-hidden"
             style={{
               background: 'linear-gradient(to bottom, white 15%, rgba(22, 163, 74, 0.1) 30%, rgba(22, 163, 74, 0.4) 40%, rgb(22, 163, 74, 0.9) 60%, rgb(15, 118, 53) 80%, rgb(13, 76, 37) 100%)'
             }}
@@ -205,12 +205,13 @@ export default function Home() {
                     className="carousel-card flex-shrink-0"
                     style={{
                       width: `${CARD_WIDTH}px`,
-                      height: '204px'
+                      height: '245px'
                     }}
                   >
                     <div className="bg-white/25 backdrop-blur-lg rounded-2xl p-6 border border-white/30 h-full flex flex-col transition-colors duration-300 hover:bg-white/30">
+                      <div className="text-6xl text-white/70 leading-none -mb-4">〞</div>
                       <p className="text-white mb-6 leading-relaxed italic flex-grow">
-                        "{testimonial.text}"
+                        {testimonial.text}
                       </p>
                       <p className="text-white leading-relaxed">– {testimonial.name}</p>
                     </div>
