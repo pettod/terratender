@@ -38,7 +38,7 @@ export default function Navbar() {
               href="/demo"
               className="text-black font-normal text-base relative group"
             >
-              Koti
+              Etusivu
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
@@ -171,7 +171,7 @@ export default function Navbar() {
                 onClick={() => setMobileMenuOpen(false)}
                 className="block px-3 py-2 text-black rounded-md font-normal text-base"
               >
-                Koti
+                Etusivu
               </Link>
               <Link
                 href="/tenders"

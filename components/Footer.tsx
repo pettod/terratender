@@ -32,7 +32,7 @@ export default function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link href="/demo" className="text-green-100 hover:text-white transition-colors text-sm">
-                  Koti
+                  Etusivu
                 </Link>
               </li>
               <li>
