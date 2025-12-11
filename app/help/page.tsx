@@ -39,7 +39,7 @@ export default function Help() {
                   <h2 className="text-xl font-semibold text-gray-900 mb-3">
                     {item.question}
                   </h2>
-                  <p className="text-gray-600">
+                  <p className="text-black font-light">
                     {item.answer}
                   </p>
                 </div>
@@ -56,7 +56,7 @@ export default function Help() {
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">
               Tarvitsetko lisää apua?
             </h2>
-            <p className="text-gray-600 mb-6">
+            <p className="text-black font-light mb-6">
               Ota meihin yhteyttä, autamme mielellämme.
             </p>
             <div className="space-y-3">
