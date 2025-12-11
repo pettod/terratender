@@ -56,8 +56,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/help" className="text-green-100 hover:text-white transition-colors text-sm">
-                  Apua
+                <Link href="/faq" className="text-green-100 hover:text-white transition-colors text-sm">
+                  FAQ
                 </Link>
               </li>
             </ul>
@@ -68,8 +68,8 @@ export default function Footer() {
             <h3 className="text-white font-semibold mb-4">Tuki</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/help" className="text-green-100 hover:text-white transition-colors text-sm">
-                  Usein kysytyt kysymykset
+                <Link href="/faq" className="text-green-100 hover:text-white transition-colors text-sm">
+                  FAQ
                 </Link>
               </li>
               <li>

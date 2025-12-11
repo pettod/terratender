@@ -63,10 +63,10 @@ export default function Navbar() {
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
-              href="/help"
+              href="/faq"
               className="text-black font-normal text-base relative group"
             >
-              Apua
+              FAQ
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
           </div>
@@ -195,11 +195,11 @@ export default function Navbar() {
                 Hinnasto
               </Link>
               <Link
-                href="/help"
+                href="/faq"
                 onClick={() => setMobileMenuOpen(false)}
                 className="block px-3 py-2 text-black rounded-md font-normal text-base"
               >
-                Apua
+                FAQ
               </Link>
               <div className="pt-2 border-t border-gray-200">
                 <Link
