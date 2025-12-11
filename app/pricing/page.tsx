@@ -20,7 +20,7 @@ export default function Pricing() {
               TerraTender veloittaa liittymismaksun alustalla myyviltä toimijoilta
             </p>
           </div>
-          <div className="max-w-md mx-auto mb-16">
+          <div className="max-w-lg mx-auto mb-16">
             {/* Supplier/Contractor Pricing Card */}
             <div className="bg-gradient-to-br from-green-800 via-green-700 to-green-600 border-2 rounded-2xl p-8 flex flex-col relative overflow-hidden" style={{ borderColor: '#22c55e' }}>
               {/* Bright green diagonal line from bottom left to top right */}
@@ -91,7 +91,8 @@ export default function Pricing() {
               </Link>
               
               <p className="text-white/70 text-xs text-center mt-4 relative z-10">
-                *Kaikkiin tilauksiin lisätään 2,5%:n alustamaksu.
+                *Kaikkiin tilauksiin lisätään 2,5%:n alustamaksu. 
+                Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta transaktiomarginaalin.
               </p>
             </div>
           </div>
