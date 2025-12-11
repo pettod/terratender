@@ -62,7 +62,7 @@ export default function Home() {
                   <span className="text-3xl font-bold text-green-700">1</span>
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Yksi tarjouspyyntö</h3>
-                <p className="text-gray-600">
+                <p className="text-black font-light">
                   Kerrot mitä tuotteita tai materiaaleja tarvitset (esim. mullat, kasvit, kiveykset, rakenteet).
                 </p>
               </div>
@@ -73,7 +73,7 @@ export default function Home() {
                   <span className="text-3xl font-bold text-green-700">2</span>
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Markkinakartoitus</h3>
-                <p className="text-gray-600">
+                <p className="text-black font-light">
                   Alustamme etsii kaikki relevantit tavarantoimittajat ja valmistajat. Mukana on satoja yrityksiä – niin isoja kuin pieniäkin.
                 </p>
               </div>
@@ -84,7 +84,7 @@ export default function Home() {
                   <span className="text-3xl font-bold text-green-700">3</span>
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Automaattinen kilpailutus</h3>
-                <p className="text-gray-600">
+                <p className="text-black font-light">
                   Järjestelmä kilpailuttaa tuotteet eri toimijoiden kesken, pyytää tarjoukset ja optimoi todelliset kokonaishinnat (tuote + kuljetus).
                 </p>
               </div>
@@ -98,7 +98,7 @@ export default function Home() {
                   <span className="text-3xl font-bold text-green-700">4</span>
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Vertailuraportti</h3>
-                <p className="text-gray-600">
+                <p className="text-black font-light">
                   Lopputuloksena saat yhden koonnin, jossa näkyvät parhaat hinnat, toimitusajat ja ehdot.
                 </p>
               </div>
@@ -109,7 +109,7 @@ export default function Home() {
                   <span className="text-3xl font-bold text-green-700">5</span>
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Yksi maksu</h3>
-                <p className="text-gray-600">
+                <p className="text-black font-light">
                   Teet maksun helposti palvelun kautta. Me hoidamme toimittajien välisen koordinoinnin ja viestinnän.
                 </p>
               </div>
