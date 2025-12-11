@@ -38,7 +38,12 @@ export default function Home() {
       id: 6,
       text: "Olen valmis maksamaan lähes mitä vain erikoiskasveista, joita Suomesta ei löydy. Tältä alustalta löysin oikeat myyjät ulkomailta silmänräpäyksessä!",
       name: "Intohimoinen harrastaja"
-    }
+    },
+    {
+      id: 7,
+      text: "Ennen yhteistyökumppanimme veloittivat 20 – 30%:n välityspalkkiot meidän suosittelemisesta. Nyt asiakkaat löytävät meidät suoraan ja edullisesti!",
+      name: "Urakoitsija"
+    },
   ]
 
   const carouselRef = useRef<HTMLDivElement>(null)
@@ -207,7 +212,7 @@ export default function Home() {
                       <p className="text-white mb-6 leading-relaxed italic flex-grow">
                         "{testimonial.text}"
                       </p>
-                      <p className="text-white leading-relaxed">- {testimonial.name}</p>
+                      <p className="text-white leading-relaxed">– {testimonial.name}</p>
                     </div>
                   </div>
                 ))}
