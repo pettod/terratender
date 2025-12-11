@@ -24,8 +24,7 @@ export default function NewTender() {
   const categories = [
     'Piha- tai maisemasuunnittelu',
     'Tuotteiden osto',
-    'Urakointi',
-    'Tuotteiden osto ja urakointi'
+    'Urakointi'
   ]
 
   useEffect(() => {
