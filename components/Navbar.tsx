@@ -77,7 +77,7 @@ export default function Navbar() {
               href="/new-tender"
               className="bg-black hover:bg-gray-800 text-white px-6 py-2 rounded-full font-medium text-sm transition-colors duration-200"
             >
-              Uusi kilpailutus
+              Tee tarjouspyyntö
             </Link>
             <div className="relative group">
               <div className="flex items-center gap-2 text-gray-700 cursor-pointer hover:text-gray-900 transition-colors duration-200">
@@ -207,7 +207,7 @@ export default function Navbar() {
                   onClick={() => setMobileMenuOpen(false)}
                   className="block w-full text-center bg-black hover:bg-gray-800 text-white px-6 py-2 rounded-full font-medium text-sm transition-colors duration-200"
                 >
-                  Uusi kilpailutus
+                  Tee tarjouspyyntö
                 </Link>
               </div>
               <div className="pt-2 border-t border-gray-200">
