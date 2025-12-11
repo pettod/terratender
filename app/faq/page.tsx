@@ -14,8 +14,8 @@ export default function Help() {
       answer: 'Yritykset lähettävät yleensä tarjouksia 1-3 päivän kuluessa. Voit seurata kilpailutuksen etenemistä kilpailutukset-sivulta.'
     },
     {
-      question: 'Voinko peruuttaa kilpailutuksen?',
-      answer: 'Kyllä. Tarjouspyyntö on sitova vasta, kun teet tilausvahvistuksen.'
+      question: 'Olenko sitoutunut ostamaan tarjouspyynnön tehtyäni?',
+      answer: 'Et. Tarjouspyyntö on sitova vasta, kun teet tilausvahvistuksen.'
     }
   ]
 
