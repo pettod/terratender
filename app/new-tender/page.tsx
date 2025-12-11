@@ -96,7 +96,7 @@ export default function NewTender() {
             Tarjouspyyntökilpailutus
           </h1>
           <p className="text-xl text-black font-light max-w-xl text-center mx-auto mb-12">
-          Täytä vain alla oleva lomake ja me hoidamme puolestasi paikallisten yritysten etsimisen ja kilpailuttamisen.
+          Täytä vain alla oleva lomake ja me hoidamme puolestasi paikallisten yritysten etsimisen ja kilpailuttamisen
           </p>
 
           <div className="max-w-4xl mx-auto">
