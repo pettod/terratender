@@ -185,8 +185,7 @@ export default function Home() {
             Miksi me
           </h2>
           <p className="text-xl text-black font-light mx-auto mb-6">
-            Olemme rakentaneet alustan, joka yksinkertaistaa viheralan ja rakentamisen tarjousprosessin.
-            Sen sijaan, että käyttäisit aikaa useiden toimittajien etsimiseen ja hintojen vertailuun,
+            Olemme rakentaneet alustan, joka yksinkertaistaa viheralan tarjousprosessin. Sen<br></br>sijaan, että käyttäisit aikaa useiden toimittajien etsimiseen ja hintojen vertailuun,
             <br></br>TerraTender tekee kaiken tämän puolestasi vain yhdellä tarjouspyynnöllä.
           </p>
           <Link
