@@ -100,7 +100,7 @@ export default function NewTender() {
           Täytä vain alla oleva lomake ja me hoidamme puolestasi paikallisten yritysten etsimisen ja kilpailuttamisen.
           </p>
 
-          <div className="max-w-4xl mx-auto animate-fade-in">
+          <div className="max-w-4xl mx-auto">
           {isSubmitted ? (
             <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12 text-center">
               <div className="mb-6">
