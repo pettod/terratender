@@ -381,7 +381,7 @@ export default function TenderDetail() {
                                         return (
                                           <div
                                             key={offer.id}
-                                            className={`p-4 rounded-lg border-2 ${
+                                            className={`p-4 rounded-lg border ${
                                               isSelected 
                                                 ? 'bg-green-50 border-green-300' 
                                                 : 'bg-white border-gray-200'
