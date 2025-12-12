@@ -13,7 +13,7 @@ export default function Pricing() {
       <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
               Hinnasto
             </h1>
             <p className="text-xl text-black font-light max-w-2xl mx-auto mb-6">

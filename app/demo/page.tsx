@@ -6,86 +6,122 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 
 export default function Home() {
-  const targetAudienceCards = [
-    { id: 1, text: 'Kuluttajille' },
-    { id: 2, text: 'Viheralan ammattilaisille' },
-    { id: 3, text: 'Rakennusliikkeille' },
-    { id: 4, text: 'Kunnille ja infrarakentajille' },
-    { id: 5, text: 'Pienille ja keskisuurille urakoitsijoille' },
-    { id: 6, text: 'Piharakentajille ja -suunnittelijoille' },
+  const testimonials = [
+    {
+      id: 1,
+      text: "TerraTenderillä löysimme viheralan urakoitsijan helposti. Aiemmin urakoitsijan löytäminen on ollut iso työ.",
+      name: "Kesämökin rakentaja"
+    },
+    {
+      id: 2,
+      text: "TerraTender automatisoi hinnanoptimoinnin täysin. Se vapautti minulta 60 tuntia kuukaudessa muuhun kuin rutiinityöhön.",
+      name: "Urakoitsija"
+    },
+    {
+      id: 3,
+      text: "Olemme pieni peluri alalla, mutta tämä alusta on lisännyt näkyvyyttämme huomattavasti! Suosittelen lämpimästi.",
+      name: "Taimitarhan omistaja"
+    },
+    {
+      id: 4,
+      text: "TerraTenderillä löysimme kaikki viheralan tuotteet vaivatta – asia, johon ennen kului tuhottoman paljon aikaa nettisivuja selailemalla.",
+      name: "Kuluttaja"
+    },
+    {
+      id: 5,
+      text: "Markkinapaikka on mullistanut työtapamme. Löydämme oikeat yhteistyökumppanit nyt moninkertaisesti nopeammin kuin ennen.",
+      name: "Urakoitsija"
+    },
+    {
+      id: 6,
+      text: "Olen valmis maksamaan lähes mitä vain erikoiskasveista, joita Suomesta ei löydy. Tältä alustalta löysin oikeat myyjät ulkomailta silmänräpäyksessä!",
+      name: "Intohimoinen harrastaja"
+    },
+    {
+      id: 7,
+      text: "Ennen yhteistyökumppanimme veloittivat 20 – 30%:n välityspalkkiot meidän suosittelemisesta. Nyt asiakkaat löytävät meidät suoraan ja edullisesti!",
+      name: "Urakoitsija"
+    },
   ]
 
-  const audienceCarouselRef = useRef<HTMLDivElement>(null)
-  const audienceAnimationFrameRef = useRef<number>()
-  const audiencePositionRef = useRef(0)
-  const audienceLastTimeRef = useRef(0)
-  const CARD_WIDTH = 280 // Fixed width for all cards
+  const carouselRef = useRef<HTMLDivElement>(null)
+  const animationFrameRef = useRef<number>()
+  const positionRef = useRef(0)
+  const lastTimeRef = useRef(0)
+  const CARD_WIDTH = 368
   const CARD_GAP = 24
-  const SCROLL_SPEED = 0.15 // pixels per frame
+  const SCROLL_SPEED = 0.2 // pixels per frame
 
-  const setupAudienceCarousel = () => {
-    if (!audienceCarouselRef.current) return
+  const setupCarousel = () => {
+    if (!carouselRef.current) return
 
-    const container = audienceCarouselRef.current
-    const track = container.querySelector('.audience-carousel-track') as HTMLElement
+    const container = carouselRef.current
+    const track = container.querySelector('.carousel-track') as HTMLElement
     if (!track) return
 
-    const existingClones = track.querySelectorAll('.audience-card-clone')
+    // Check if clones already exist to prevent duplicates
+    const existingClones = track.querySelectorAll('.carousel-card-clone')
     if (existingClones.length > 0) return
 
-    const cards = track.querySelectorAll('.audience-carousel-card:not(.audience-card-clone)')
+    // Duplicate all cards for seamless infinite loop
+    const cards = track.querySelectorAll('.carousel-card:not(.carousel-card-clone)')
     
+    // Clone all cards and append to end for seamless loop
     cards.forEach((card) => {
       const clone = card.cloneNode(true) as HTMLElement
-      clone.classList.add('audience-card-clone')
+      clone.classList.add('carousel-card-clone')
       track.appendChild(clone)
     })
   }
 
-  const recycleAudienceCardWhenOutOfView = () => {
-    if (!audienceCarouselRef.current) return
+  const recycleCardWhenOutOfView = () => {
+    if (!carouselRef.current) return
 
-    const track = audienceCarouselRef.current.querySelector('.audience-carousel-track') as HTMLElement
+    const track = carouselRef.current.querySelector('.carousel-track') as HTMLElement
     if (!track) return
 
-    const cards = track.querySelectorAll('.audience-carousel-card:not(.audience-card-clone)')
+    const cards = track.querySelectorAll('.carousel-card:not(.carousel-card-clone)')
     const totalOriginalCards = cards.length
     const cardWidthWithGap = CARD_WIDTH + CARD_GAP
     const resetThreshold = -totalOriginalCards * cardWidthWithGap
 
-    if (audiencePositionRef.current <= resetThreshold) {
-      audiencePositionRef.current = 0
-      track.style.transform = `translateX(${audiencePositionRef.current}px)`
+    // When we've scrolled past all original cards, reset to start position
+    // Since cloned cards are identical to originals, this reset is visually seamless
+    if (positionRef.current <= resetThreshold) {
+      positionRef.current = 0
+      track.style.transform = `translateX(${positionRef.current}px)`
     }
   }
 
-  const updateAudienceFrame = (currentTime: number) => {
-    if (!audienceCarouselRef.current) return
+  const updateFrame = (currentTime: number) => {
+    if (!carouselRef.current) return
 
-    const track = audienceCarouselRef.current.querySelector('.audience-carousel-track') as HTMLElement
+    const track = carouselRef.current.querySelector('.carousel-track') as HTMLElement
     if (!track) return
 
-    if (audienceLastTimeRef.current === 0) {
-      audienceLastTimeRef.current = currentTime
+    if (lastTimeRef.current === 0) {
+      lastTimeRef.current = currentTime
     }
 
-    audiencePositionRef.current -= SCROLL_SPEED
-    track.style.transform = `translateX(${audiencePositionRef.current}px)`
+    // Constant speed scrolling
+    positionRef.current -= SCROLL_SPEED
+    track.style.transform = `translateX(${positionRef.current}px)`
 
-    recycleAudienceCardWhenOutOfView()
+    // Recycle cards for infinite loop
+    recycleCardWhenOutOfView()
 
-    audienceLastTimeRef.current = currentTime
-    audienceAnimationFrameRef.current = requestAnimationFrame(updateAudienceFrame)
+    lastTimeRef.current = currentTime
+    animationFrameRef.current = requestAnimationFrame(updateFrame)
   }
 
   useEffect(() => {
-    setupAudienceCarousel()
-    audienceLastTimeRef.current = 0
-    audienceAnimationFrameRef.current = requestAnimationFrame(updateAudienceFrame)
+    setupCarousel()
+    lastTimeRef.current = 0
+    animationFrameRef.current = requestAnimationFrame(updateFrame)
 
     return () => {
-      if (audienceAnimationFrameRef.current) {
-        cancelAnimationFrame(audienceAnimationFrameRef.current)
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current)
       }
     }
   }, [])
@@ -203,46 +239,54 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Garden Image Card Section with Target Audience Cards */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      {/* Testimonials Section */}
+      <section className="w-full pt-8 pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-12">
-            Kenelle palvelu sopii
-          </h2>
-          <div className="relative bg-white rounded-3xl overflow-hidden">
-            <img 
-              src="/garden.png" 
-              alt="Garden" 
-              className="w-full h-[200px] md:h-[300px] object-cover"
-            />
-            
-            {/* Target Audience Cards Overlay */}
-            <div className="absolute inset-0 flex items-center justify-center py-8 md:py-12">
-              <div className="relative z-10 w-full overflow-hidden px-0">
-                <div 
-                  ref={audienceCarouselRef}
-                  className="relative overflow-hidden w-full"
-                >
-                  <div className="audience-carousel-track flex" style={{ gap: `${CARD_GAP}px` }}>
-                    {targetAudienceCards.map((card) => (
-                      <div
-                        key={card.id}
-                        className="audience-carousel-card flex-shrink-0"
-                        style={{
-                          width: `${CARD_WIDTH}px`,
-                          height: '80px'
-                        }}
-                      >
-                        <div className="flex items-center gap-3 p-5 bg-white rounded-2xl border border-gray-200 h-full">
-                          <svg className="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                          </svg>
-                          <span className="text-black font-light">{card.text}</span>
-                        </div>
-                      </div>
-                    ))}
+          {/* Testimonial Cards Container with Gradient Background */}
+          <div 
+            className="relative rounded-3xl py-12 overflow-hidden"
+            style={{
+              background: 'linear-gradient(to bottom, white 15%, rgba(22, 163, 74, 0.1) 30%, rgba(22, 163, 74, 0.4) 40%, rgb(22, 163, 74, 0.9) 60%, rgb(15, 118, 53) 80%, rgb(13, 76, 37) 100%)'
+            }}
+          >
+            {/* Heading Section */}
+            <div className="text-center mb-6 relative z-10 px-12 md:px-16">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                Asiakkaidemme kokemuksia
+              </h2>
+              <p className="text-lg text-black font-light max-w-2xl mx-auto mb-20">
+                Lue, mitä asiakkaat sanovat viheralan suurimmasta markkinapaikasta,<br></br>josta voit tilata kaikki viherpalvelut koko Suomen alueella
+              </p>
+            </div>
+
+            {/* Infinite Scrolling Carousel */}
+            <div 
+              ref={carouselRef}
+              className="relative z-10 overflow-hidden w-full"
+              style={{ 
+                maskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 2%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0.4) 98%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 2%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0.4) 98%, transparent 100%)'
+              }}
+            >
+              <div className="carousel-track flex" style={{ gap: `${CARD_GAP}px` }}>
+                {testimonials.map((testimonial) => (
+                  <div
+                    key={testimonial.id}
+                    className="carousel-card flex-shrink-0"
+                    style={{
+                      width: `${CARD_WIDTH}px`,
+                      height: '245px'
+                    }}
+                  >
+                    <div className="bg-white/25 backdrop-blur-lg rounded-2xl p-6 border border-white/30 h-full flex flex-col transition-colors duration-300 hover:bg-white/30">
+                      <div className="text-6xl text-white/70 leading-none -mb-4">〞</div>
+                      <p className="text-white mb-6 leading-relaxed italic flex-grow">
+                        {testimonial.text}
+                      </p>
+                      <p className="text-white leading-relaxed">– {testimonial.name}</p>
+                    </div>
                   </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
@@ -255,7 +299,7 @@ export default function Home() {
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
             Miksi me
           </h2>
-          <p className="text-xl text-black font-light mx-auto mb-6">
+          <p className="text-lg text-black font-light mx-auto mb-6">
             Olemme rakentaneet alustan, joka yksinkertaistaa viheralan tarjousprosessin. Sen<br></br>sijaan, että käyttäisit aikaa useiden toimittajien etsimiseen ja hintojen vertailuun,
             <br></br>TerraTender tekee kaiken tämän puolestasi vain yhdellä tarjouspyynnöllä.
           </p>

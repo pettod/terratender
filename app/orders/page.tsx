@@ -34,10 +34,10 @@ export default function Orders() {
       
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold text-black mb-6 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 text-center">
             Tilaukset
           </h1>
-          <p className="text-lg text-black font-light mb-12 text-center max-w-3xl mx-auto">
+          <p className="text-xl text-black font-light text-center max-w-2xl mx-auto mb-12">
             Näet kaikki tilauksesi ja niiden tilan täältä
           </p>
 

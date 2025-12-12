@@ -25,7 +25,7 @@ export default function Help() {
       
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 text-center">
             FAQ
           </h1>
           <p className="text-xl text-black font-light text-center mx-auto mb-12">
