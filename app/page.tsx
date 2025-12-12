@@ -154,7 +154,7 @@ export default function Home() {
           </div>
           
           {/* Right: Login Button */}
-          <button className="px-6 py-2 bg-green-600 text-white hover:bg-green-700 rounded-full font-medium text-sm transition-colors duration-200">
+          <button className="px-6 py-2 bg-black text-white hover:bg-gray-700 rounded-full font-medium text-sm transition-colors duration-200">
             Kirjaudu
           </button>
         </div>
