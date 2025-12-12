@@ -159,7 +159,7 @@ export default function Home() {
               </p>
               <Link
                 href="/new-tender"
-                className="inline-block bg-black hover:bg-gray-800 text-white px-10 py-3 rounded-full font-semibold text-lg transition-colors duration-200"
+                className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-3 rounded-full font-semibold text-lg transition-colors duration-200"
               >
                 Tee tarjouspyyntö
               </Link>
@@ -305,7 +305,7 @@ export default function Home() {
           </p>
           <Link
             href="/new-tender"
-            className="inline-block bg-black hover:bg-gray-800 text-white px-10 py-3 rounded-full font-semibold text-lg transition-colors duration-200"
+            className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-3 rounded-full font-semibold text-lg transition-colors duration-200"
           >
             Aloita nyt – tee ensimmäinen tarjouspyyntö
           </Link>
