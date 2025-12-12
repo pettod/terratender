@@ -32,7 +32,7 @@ export default function Help() {
             Tässä vastauksia yleisimpiin kysymyksiin
           </p>
 
-          <div className="bg-white rounded-2xl border border-gray-200 mb-12">
+          <div className="bg-white rounded-2xl mb-12">
             {faqItems.map((item, index) => (
               <div key={index}>
                 <div className="p-6 md:p-8">
@@ -45,14 +45,14 @@ export default function Help() {
                 </div>
                 {index !== faqItems.length - 1 && (
                   <div className="flex justify-center">
-                    <div className="w-1/2 border-b border-gray-200"></div>
+                    <div className="w-1/2 border-b border-green-600"></div>
                   </div>
                 )}
               </div>
             ))}
           </div>
 
-          <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12 text-center">
+          <div className="bg-white rounded-2xl p-8 md:p-12 text-center">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">
               Tarvitsetko lisää apua?
             </h2>
