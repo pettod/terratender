@@ -120,9 +120,9 @@ export default function NewTender() {
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
                 Tarjouspyyntösi on lähetetty!
               </h2>
-              <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
+              <p className="text-lg text-black font-light mb-8 max-w-2xl mx-auto">
                 Tarjouspyyntösi lähetetään nyt paikallisille yrityksille tarjouksia varten. 
-                Seuraa kilpailutuksen etenemistä <Link href="/tenders" className="text-green-600 hover:text-green-700 underline font-medium">täältä</Link>.
+                Seuraa kilpailutuksen etenemistä <Link href="/tenders" className="text-green-600 hover:text-green-700 underline font-light">täältä</Link>.
               </p>
             </div>
           ) : (
