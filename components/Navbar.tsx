@@ -1,11 +1,17 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const pathname = usePathname()
+  const [activeNavWidth, setActiveNavWidth] = useState(0)
+  const [activeNavLeft, setActiveNavLeft] = useState(0)
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const navContainerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -14,6 +20,61 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  const getActiveItemIndex = () => {
+    if (pathname === '/demo' || pathname === '/') return 0
+    if (pathname?.startsWith('/tenders')) return 1
+    if (pathname?.startsWith('/orders')) return 2
+    if (pathname === '/pricing') return 3
+    if (pathname === '/faq') return 4
+    return -1
+  }
+
+  const updateNavPosition = (index: number) => {
+    if (index < 0 || !navContainerRef.current) {
+      setActiveNavWidth(0)
+      setActiveNavLeft(0)
+      return
+    }
+
+    const navLinks = navContainerRef.current.querySelectorAll('a')
+    if (navLinks[index]) {
+      const link = navLinks[index] as HTMLElement
+      const containerRect = navContainerRef.current.getBoundingClientRect()
+      const linkRect = link.getBoundingClientRect()
+      const parentRect = navContainerRef.current.parentElement?.getBoundingClientRect()
+      
+      if (parentRect) {
+        const width = linkRect.width
+        const left = linkRect.left - parentRect.left
+        
+        setActiveNavWidth(width)
+        setActiveNavLeft(left)
+      }
+    }
+  }
+
+  useEffect(() => {
+    const index = hoveredIndex !== null ? hoveredIndex : getActiveItemIndex()
+    updateNavPosition(index)
+    
+    const handleResize = () => {
+      const currentIndex = hoveredIndex !== null ? hoveredIndex : getActiveItemIndex()
+      updateNavPosition(currentIndex)
+    }
+    
+    window.addEventListener('resize', handleResize)
+    
+    // Small delay to ensure DOM is ready
+    const timeout = setTimeout(() => {
+      updateNavPosition(index)
+    }, 100)
+    
+    return () => {
+      window.removeEventListener('resize', handleResize)
+      clearTimeout(timeout)
+    }
+  }, [pathname, hoveredIndex])
 
   return (
     <nav
@@ -33,43 +94,72 @@ export default function Navbar() {
           </div>
 
           {/* Navigation Links - Centered */}
-          <div className="hidden md:flex space-x-8 absolute left-1/2 transform -translate-x-1/2">
+          <div 
+            ref={navContainerRef}
+            className="hidden md:flex space-x-8 absolute left-1/2 transform -translate-x-1/2"
+          >
             <Link
               href="/demo"
-              className="text-black font-normal text-base relative group"
+              onMouseEnter={() => setHoveredIndex(0)}
+              onMouseLeave={() => setHoveredIndex(null)}
+              className={`font-normal text-base transition-colors duration-200 ${
+                pathname === '/demo' || pathname === '/' || hoveredIndex === 0 ? 'text-green-700' : 'text-black'
+              }`}
             >
               Etusivu
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/tenders"
-              className="text-black font-normal text-base relative group"
+              onMouseEnter={() => setHoveredIndex(1)}
+              onMouseLeave={() => setHoveredIndex(null)}
+              className={`font-normal text-base transition-colors duration-200 ${
+                pathname?.startsWith('/tenders') || hoveredIndex === 1 ? 'text-green-700' : 'text-black'
+              }`}
             >
               Kilpailutukset
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/orders"
-              className="text-black font-normal text-base relative group"
+              onMouseEnter={() => setHoveredIndex(2)}
+              onMouseLeave={() => setHoveredIndex(null)}
+              className={`font-normal text-base transition-colors duration-200 ${
+                pathname?.startsWith('/orders') || hoveredIndex === 2 ? 'text-green-700' : 'text-black'
+              }`}
             >
               Tilaukset
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/pricing"
-              className="text-black font-normal text-base relative group"
+              onMouseEnter={() => setHoveredIndex(3)}
+              onMouseLeave={() => setHoveredIndex(null)}
+              className={`font-normal text-base transition-colors duration-200 ${
+                pathname === '/pricing' || hoveredIndex === 3 ? 'text-green-700' : 'text-black'
+              }`}
             >
               Hinnasto
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
             <Link
               href="/faq"
-              className="text-black font-normal text-base relative group"
+              onMouseEnter={() => setHoveredIndex(4)}
+              onMouseLeave={() => setHoveredIndex(null)}
+              className={`font-normal text-base transition-colors duration-200 ${
+                pathname === '/faq' || hoveredIndex === 4 ? 'text-green-700' : 'text-black'
+              }`}
             >
               FAQ
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gray-900 group-hover:w-full transition-all duration-300 ease-out"></span>
             </Link>
           </div>
+
+          {/* Green border segment for active or hovered item */}
+          {activeNavWidth > 0 && (hoveredIndex !== null || getActiveItemIndex() >= 0) && (
+            <div 
+              className="hidden md:block absolute bottom-0 h-0.5 bg-green-600 transition-all duration-300"
+              style={{
+                width: `${activeNavWidth}px`,
+                left: `${activeNavLeft}px`
+              }}
+            />
+          )}
 
           {/* Right side: New Tender button and User logged in indicator */}
           <div className="hidden md:flex items-center gap-4 flex-shrink-0">
@@ -169,35 +259,45 @@ export default function Navbar() {
               <Link
                 href="/demo"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-black rounded-md font-normal text-base"
+                className={`block px-3 py-2 rounded-md font-normal text-base ${
+                  pathname === '/demo' || pathname === '/' ? 'text-green-700' : 'text-black'
+                }`}
               >
                 Etusivu
               </Link>
               <Link
                 href="/tenders"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-black rounded-md font-normal text-base"
+                className={`block px-3 py-2 rounded-md font-normal text-base ${
+                  pathname?.startsWith('/tenders') ? 'text-green-700' : 'text-black'
+                }`}
               >
                 Kilpailutukset
               </Link>
               <Link
                 href="/orders"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-black rounded-md font-normal text-base"
+                className={`block px-3 py-2 rounded-md font-normal text-base ${
+                  pathname?.startsWith('/orders') ? 'text-green-700' : 'text-black'
+                }`}
               >
                 Tilaukset
               </Link>
               <Link
                 href="/pricing"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-black rounded-md font-normal text-base"
+                className={`block px-3 py-2 rounded-md font-normal text-base ${
+                  pathname === '/pricing' ? 'text-green-700' : 'text-black'
+                }`}
               >
                 Hinnasto
               </Link>
               <Link
                 href="/faq"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 text-black rounded-md font-normal text-base"
+                className={`block px-3 py-2 rounded-md font-normal text-base ${
+                  pathname === '/faq' ? 'text-green-700' : 'text-black'
+                }`}
               >
                 FAQ
               </Link>
