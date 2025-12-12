@@ -11,7 +11,7 @@ export default function Pricing() {
       
       {/* Pricing Cards Section */}
       <section className="pt-32 pb-12 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
               Hinnasto
@@ -20,7 +20,61 @@ export default function Pricing() {
               TerraTender veloittaa liittymismaksun alustalla myyviltä toimijoilta
             </p>
           </div>
-          <div className="max-w-lg mx-auto mb-16">
+          <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto mb-16">
+            {/* Buyer Pricing Card */}
+            <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 flex flex-col">
+              <div className="text-center mb-8">
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
+                  Free
+                </h2>
+                <div className="mb-6">
+                  <span className="text-5xl md:text-6xl font-bold text-gray-900">0€</span>
+                </div>
+                <p className="text-black font-light">
+                  Liity alustaan ja aloita tarjouksien vastaanotto
+                </p>
+              </div>
+
+              <ul className="space-y-4 mb-8 flex-grow">
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-black font-light">Pääsy laajaan asiakasverkostoon</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-black font-light">Keskitetty myyntikanava viheralan tarpeisiin</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-black font-light">Yksi tilausjärjestelmä</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-black font-light">6% alustamaksu</span>
+                </li>
+              </ul>
+
+              <Link
+                href="/pricing"
+                className="block w-full bg-black hover:bg-gray-800 text-white text-center py-3 rounded-full font-semibold text-lg transition-colors duration-200 mt-auto"
+              >
+                Liity nyt
+              </Link>
+              
+              <p className="text-gray-600 text-xs text-center mt-4">
+                *Kaikkiin tilauksiin lisätään 6%:n alustamaksu. 
+                Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta alustamaksun suuruisen transaktiomarginaalin.
+              </p>
+            </div>
+
             {/* Supplier/Contractor Pricing Card */}
             <div className="bg-gradient-to-br from-green-800 via-green-700 to-green-600 border-2 rounded-2xl p-8 flex flex-col relative overflow-hidden" style={{ borderColor: '#22c55e' }}>
               {/* Bright green diagonal line from bottom left to top right */}
@@ -33,14 +87,14 @@ export default function Pricing() {
               
               <div className="text-center mb-8 relative z-10">
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                  Toimittajat ja urakoitsijat
+                  Standard
                 </h2>
                 <div className="mb-6">
                   <span className="text-5xl md:text-6xl font-bold text-white">200€</span>
                   <span className="text-xl text-green-100 ml-2">/vuosi</span>
                 </div>
                 <p className="text-white font-light">
-                  Liity alustaan ja aloita tarjouksien vastaanotto
+                  Standard-hinnoittelu
                 </p>
               </div>
               
@@ -67,19 +121,13 @@ export default function Pricing() {
                   <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-white font-light">Pääsy laajaan asiakasverkostoon</span>
+                  <span className="text-white font-light">Kaikki Free-paketin edut</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-white font-light">Keskitetty myyntikanava viheralan tarpeisiin</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-white font-light">Yksi tilausjärjestelmä</span>
+                  <span className="text-white font-light">2,5%:n alustamaksu</span>
                 </li>
               </ul>
 
@@ -92,8 +140,60 @@ export default function Pricing() {
               
               <p className="text-white/70 text-xs text-center mt-4 relative z-10">
                 *Kaikkiin tilauksiin lisätään 2,5%:n alustamaksu. 
-                Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta transaktiomarginaalin.
+                Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta alustamaksun suuruisen transaktiomarginaalin.
               </p>
+            </div>
+
+            {/* Premium Pricing Card */}
+            <div className="bg-gradient-to-br from-purple-800 via-purple-700 to-purple-600 border-2 rounded-2xl p-8 flex flex-col relative overflow-hidden" style={{ borderColor: '#a855f7' }}>
+              {/* Bright purple diagonal line from bottom left to top right */}
+              <div 
+                className="absolute inset-0 pointer-events-none rounded-2xl"
+                style={{
+                  background: 'linear-gradient(135deg, transparent 25%, rgba(221, 160, 221, 0.3) 45%, rgba(221, 160, 221, 0.4) 50%, rgba(221, 160, 221, 0.3) 55%, transparent 75%)'
+                }}
+              ></div>
+              
+              <div className="text-center mb-8 relative z-10">
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+                  Premium
+                </h2>
+                <div className="mb-6">
+                  <span className="text-5xl md:text-6xl font-bold text-white">5000€</span>
+                  <span className="text-xl text-purple-100 ml-2">/vuosi</span>
+                </div>
+                <p className="text-white font-light">
+                  Premium-hinnoittelu ja etuudet
+                </p>
+              </div>
+
+              <ul className="space-y-4 mb-8 flex-grow relative z-10">
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-white font-light">Kaikki Standard-paketin edut</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-white font-light">Etusijoitettu näkyvyys</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-white font-light">0%:n alustamaksu</span>
+                </li>
+              </ul>
+
+              <Link
+                href="/pricing"
+                className="block w-full bg-white text-purple-700 text-center py-3 rounded-full font-semibold text-lg transition-all duration-200 mt-auto relative z-10 hover:shadow-[0_0_12px_rgba(255,255,255,0.4)]"
+              >
+                Liity nyt
+              </Link>
             </div>
           </div>
         </div>
