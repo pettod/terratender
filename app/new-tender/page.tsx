@@ -167,7 +167,7 @@ export default function NewTender() {
                               setIsDropdownOpen(false)
                               clearError('category')
                             }}
-                            className="w-full px-4 py-3 text-left text-gray-900 hover:bg-green-50 transition-colors duration-200"
+                            className="w-full px-4 py-3 text-left text-gray-900 hover:bg-gray-100 transition-colors duration-200"
                           >
                             {category}
                           </button>
