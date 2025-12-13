@@ -69,7 +69,7 @@ export default function Pricing() {
                 Liity nyt
               </Link>
               
-              <p className="text-gray-400 text-xs text-center mt-4">
+              <p className="text-gray-600/60 text-xs text-center mt-4">
                 *Kaikkiin tilauksiin lisätään 6%:n alustamaksu. 
                 Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta alustamaksun suuruisen transaktiomarginaalin.
               </p>
@@ -143,7 +143,7 @@ export default function Pricing() {
                 Liity nyt
               </Link>
               
-              <p className="text-white/70 text-xs text-center mt-4 relative z-10">
+              <p className="text-white/60 text-xs text-center mt-4 relative z-10">
                 *Kaikkiin tilauksiin lisätään 2,5%:n alustamaksu. 
                 Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta alustamaksun suuruisen transaktiomarginaalin.
               </p>
@@ -200,7 +200,7 @@ export default function Pricing() {
                 Liity nyt
               </Link>
 
-              <p className="text-purple-400 text-xs text-center mt-4">
+              <p className="text-purple-600/50 text-xs text-center mt-4">
                 *Yhteenkään tilaukseen ei lisätä alustamaksua.
                 Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta suoraan myyjän pyytämän summan ilman alustamaksua.
               </p>
