@@ -165,7 +165,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-4 flex-shrink-0">
             <Link
               href="/new-tender"
-              className="border border-green-600 text-green-600 bg-white hover:bg-green-600 hover:text-white px-6 py-2 rounded-full font-medium text-sm transition-colors duration-200"
+              className="border border-green-600 text-green-600 bg-white hover:bg-green-50 px-6 py-2 rounded-full font-medium text-sm transition-colors duration-200"
             >
               Tee tarjouspyyntö
             </Link>
@@ -305,7 +305,7 @@ export default function Navbar() {
                 <Link
                   href="/new-tender"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full text-center border border-green-600 text-green-600 bg-white hover:bg-green-600 hover:text-white px-6 py-2 rounded-full font-medium text-sm transition-colors duration-200"
+                  className="block w-full text-center border border-green-600 text-green-600 bg-white hover:bg-green-50 px-6 py-2 rounded-full font-medium text-sm transition-colors duration-200"
                 >
                   Tee tarjouspyyntö
                 </Link>
