@@ -150,57 +150,57 @@ export default function Pricing() {
             </div>
 
             {/* Premium Pricing Card */}
-            <div className="bg-white border-2 border-purple-600 rounded-2xl p-8 flex flex-col relative overflow-hidden opacity-0 animate-fade-up" style={{ animationDelay: '0.4s' }}>
-              {/* Bright purple gradient at top left and bottom right, white diagonal from bottom left to top right */}
+            <div className="bg-gradient-to-br from-purple-800 via-purple-700 to-purple-600 border-2 rounded-2xl p-8 flex flex-col relative overflow-hidden opacity-0 animate-fade-up" style={{ borderColor: '#a855f7', animationDelay: '0.4s' }}>
+              {/* Bright purple diagonal line from bottom left to top right */}
               <div 
                 className="absolute inset-0 pointer-events-none rounded-2xl"
                 style={{
-                  background: 'linear-gradient(315deg, rgba(221, 160, 221, 0.3) 0%, rgba(221, 160, 221, 0.2) 20%, transparent 40%, transparent 60%, rgba(221, 160, 221, 0.2) 80%, rgba(221, 160, 221, 0.3) 100%)'
+                  background: 'linear-gradient(135deg, transparent 25%, rgba(221, 160, 221, 0.3) 45%, rgba(221, 160, 221, 0.4) 50%, rgba(221, 160, 221, 0.3) 55%, transparent 75%)'
                 }}
               ></div>
               
               <div className="text-center mb-8 relative z-10">
-                <h2 className="text-2xl md:text-3xl font-bold text-purple-700 mb-4">
+                <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
                   Premium
                 </h2>
                 <div className="mb-6">
-                  <span className="text-5xl md:text-6xl font-bold text-purple-700">5000€</span>
-                  <span className="text-xl text-purple-600 ml-2">/vuosi</span>
+                  <span className="text-5xl md:text-6xl font-bold text-white">5000€</span>
+                  <span className="text-xl text-purple-100 ml-2">/vuosi</span>
                 </div>
-                <p className="text-purple-700 font-light">
+                <p className="text-white font-light">
                   Premium-hinnoittelu ja etuudet
                 </p>
               </div>
 
               <ul className="space-y-4 mb-8 flex-grow relative z-10">
                 <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-purple-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-purple-700 font-light">Kaikki Standard-paketin edut</span>
+                  <span className="text-white font-light">Kaikki Standard-paketin edut</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-purple-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-purple-700 font-light">Etusijoitettu näkyvyys</span>
+                  <span className="text-white font-light">Tehostettu näkyvyys algoritmeissa</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-purple-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
-                  <span className="text-purple-700 font-light">0%:n alustamaksu</span>
+                  <span className="text-white font-light">0%:n alustamaksu</span>
                 </li>
               </ul>
 
               <Link
                 href="/pricing"
-                className="block w-full bg-purple-600 hover:bg-purple-700 text-white text-center py-3 rounded-full font-semibold text-lg transition-colors duration-200 mt-auto relative z-10"
+                className="block w-full bg-white text-purple-700 text-center py-3 rounded-full font-semibold text-lg transition-all duration-200 mt-auto relative z-10 hover:shadow-[0_0_12px_rgba(255,255,255,0.4)]"
               >
                 Liity nyt
               </Link>
 
-              <p className="text-purple-600/50 text-xs text-center mt-4">
+              <p className="text-white/50 text-xs text-center mt-4 relative z-10">
                 *Yhteenkään tilaukseen ei lisätä alustamaksua.
                 Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta suoraan myyjän pyytämän summan ilman alustamaksua.
               </p>
