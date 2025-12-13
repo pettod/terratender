@@ -22,7 +22,7 @@ export default function Pricing() {
           </div>
           <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto mb-16">
             {/* Buyer Pricing Card */}
-            <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 flex flex-col">
+            <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 flex flex-col opacity-0 animate-fade-up" style={{ animationDelay: '0s' }}>
               <div className="text-center mb-8">
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
                   Free
@@ -76,7 +76,7 @@ export default function Pricing() {
             </div>
 
             {/* Supplier/Contractor Pricing Card */}
-            <div className="bg-gradient-to-br from-green-800 via-green-700 to-green-600 border-2 rounded-2xl p-8 flex flex-col relative overflow-hidden" style={{ borderColor: '#22c55e' }}>
+            <div className="bg-gradient-to-br from-green-800 via-green-700 to-green-600 border-2 rounded-2xl p-8 flex flex-col relative overflow-hidden opacity-0 animate-fade-up" style={{ borderColor: '#22c55e', animationDelay: '0.2s' }}>
               {/* Suosituin Badge */}
               <div className="absolute top-0 right-0 bg-gradient-to-r from-yellow-400 to-orange-400 text-white font-bold text-sm px-4 py-2 rounded-bl-2xl rounded-tr-2xl z-20 shadow-lg">
                 Suosituin
@@ -150,7 +150,7 @@ export default function Pricing() {
             </div>
 
             {/* Premium Pricing Card */}
-            <div className="bg-white border-2 border-purple-600 rounded-2xl p-8 flex flex-col relative overflow-hidden">
+            <div className="bg-white border-2 border-purple-600 rounded-2xl p-8 flex flex-col relative overflow-hidden opacity-0 animate-fade-up" style={{ animationDelay: '0.4s' }}>
               {/* Bright purple gradient at top left and bottom right, white diagonal from bottom left to top right */}
               <div 
                 className="absolute inset-0 pointer-events-none rounded-2xl"
