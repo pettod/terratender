@@ -31,7 +31,7 @@ export default function Pricing() {
                   <span className="text-5xl md:text-6xl font-bold text-gray-900">0€</span>
                 </div>
                 <p className="text-black font-light">
-                  Liity alustaan ja aloita tarjouksien vastaanotto
+                  Liity alustaan ja vastaanota tarjouspyyntöjä
                 </p>
               </div>
 
