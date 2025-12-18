@@ -1,10 +1,16 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { pricingTranslations } from '@/translations/pricing'
+import { getLanguageFromPath, getLocalizedPath } from '@/translations/common'
 
 export default function Pricing() {
+  const pathname = usePathname()
+  const language = getLanguageFromPath(pathname)
+  const t = pricingTranslations[language]
   return (
     <main className="min-h-screen bg-white">
       <Navbar />
@@ -14,10 +20,10 @@ export default function Pricing() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Hinnasto
+              {t.title}
             </h1>
             <p className="text-xl text-black font-light max-w-2xl mx-auto mb-6">
-              TerraTender veloittaa liittymismaksun alustalla myyviltä osapuolilta
+              {t.subtitle}
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto mb-16">
@@ -25,53 +31,36 @@ export default function Pricing() {
             <div className="bg-white border-2 border-gray-200 rounded-2xl p-8 flex flex-col opacity-0 animate-fade-up" style={{ animationDelay: '0s' }}>
               <div className="text-center mb-8">
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">
-                  Free
+                  {t.plans.free.name}
                 </h2>
                 <div className="mb-6">
                   <span className="text-5xl md:text-6xl font-bold text-gray-900">0€</span>
                 </div>
                 <p className="text-black font-light">
-                  Liity alustaan ja vastaanota tarjouspyyntöjä
+                  {t.plans.free.description}
                 </p>
               </div>
 
               <ul className="space-y-4 mb-8 flex-grow">
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-black flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-black font-light">Pääsy laajaan asiakasverkostoon</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-black flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-black font-light">Keskitetty myyntikanava viheralan tarpeisiin</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-black flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-black font-light">Yksi tilausjärjestelmä</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-black flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-black font-light">6%:n alustamaksu</span>
-                </li>
+                {t.plans.free.features.map((feature, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <svg className="w-6 h-6 text-black flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span className="text-black font-light">{feature}</span>
+                  </li>
+                ))}
               </ul>
 
               <Link
-                href="/pricing"
+                href={getLocalizedPath('/pricing', language)}
                 className="block w-full bg-black hover:bg-gray-800 text-white text-center py-3 rounded-full font-semibold text-lg transition-colors duration-200 mt-auto"
               >
-                Liity nyt
+                {t.plans.free.button}
               </Link>
               
               <p className="text-gray-600/60 text-xs text-center mt-4">
-                *Kaikkiin tilauksiin lisätään 6%:n alustamaksu. 
-                Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta alustamaksun suuruisen transaktiomarginaalin.
+                {t.plans.free.disclaimer}
               </p>
             </div>
 
@@ -79,7 +68,7 @@ export default function Pricing() {
             <div className="bg-gradient-to-br from-green-800 via-green-700 to-green-600 border-2 rounded-2xl p-8 flex flex-col relative overflow-hidden opacity-0 animate-fade-up" style={{ borderColor: '#22c55e', animationDelay: '0.2s' }}>
               {/* Suosituin Badge */}
               <div className="absolute top-0 right-0 bg-gradient-to-r from-yellow-400 to-orange-400 text-white font-bold text-sm px-4 py-2 rounded-bl-2xl rounded-tr-2xl z-20 shadow-lg">
-                Suosituin
+                {t.plans.standard.badge}
               </div>
               
               {/* Bright green diagonal line from bottom left to top right */}
@@ -92,14 +81,14 @@ export default function Pricing() {
               
               <div className="text-center mb-8 relative z-10">
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                  Standard
+                  {t.plans.standard.name}
                 </h2>
                 <div className="mb-6">
                   <span className="text-5xl md:text-6xl font-bold text-white">200€</span>
                   <span className="text-xl text-green-100 ml-2">/vuosi</span>
                 </div>
                 <p className="text-white font-light">
-                  Standard-hinnoittelu
+                  {t.plans.standard.description}
                 </p>
               </div>
               
@@ -110,42 +99,37 @@ export default function Pricing() {
                     <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span className="text-white font-bold text-lg">Early bird -tarjous</span>
+                    <span className="text-white font-bold text-lg">{t.plans.standard.earlyBird.title}</span>
                   </div>
                   <p className="text-white font-semibold text-xl mb-2">
-                    <span className="text-2xl">200€</span> ensimmäiset 5 vuotta
+                    <span className="text-xl">{t.plans.standard.earlyBird.price}</span>
                   </p>
                   <p className="text-white/80 text-xs mt-2">
-                    Tarjous voimassa 31.1.2026 asti
+                    {t.plans.standard.earlyBird.valid}
                   </p>
                 </div>
               </div>
 
               <ul className="space-y-4 mb-8 flex-grow relative z-10">
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-white font-light">Kaikki Free-paketin edut</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-white font-light">2,5%:n alustamaksu</span>
-                </li>
+                {t.plans.standard.features.map((feature, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span className="text-white font-light">{feature}</span>
+                  </li>
+                ))}
               </ul>
 
               <Link
-                href="/pricing"
+                href={getLocalizedPath('/pricing', language)}
                 className="block w-full bg-white text-green-700 text-center py-3 rounded-full font-semibold text-lg transition-all duration-200 mt-auto relative z-10 hover:shadow-[0_0_12px_rgba(255,255,255,0.4)]"
               >
-                Liity nyt
+                {t.plans.standard.button}
               </Link>
               
               <p className="text-white/60 text-xs text-center mt-4 relative z-10">
-                *Kaikkiin tilauksiin lisätään 2,5%:n alustamaksu. 
-                Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta alustamaksun suuruisen transaktiomarginaalin.
+                {t.plans.standard.disclaimer}
               </p>
             </div>
 
@@ -161,48 +145,37 @@ export default function Pricing() {
               
               <div className="text-center mb-8 relative z-10">
                 <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                  Premium
+                  {t.plans.premium.name}
                 </h2>
                 <div className="mb-6">
                   <span className="text-5xl md:text-6xl font-bold text-white">5000€</span>
                   <span className="text-xl text-purple-100 ml-2">/vuosi</span>
                 </div>
                 <p className="text-white font-light">
-                  Premium-hinnoittelu ja etuudet
+                  {t.plans.premium.description}
                 </p>
               </div>
 
               <ul className="space-y-4 mb-8 flex-grow relative z-10">
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-white font-light">Kaikki Standard-paketin edut</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-white font-light">Tehostettu näkyvyys algoritmeissa</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                  <span className="text-white font-light">0%:n alustamaksu</span>
-                </li>
+                {t.plans.premium.features.map((feature, index) => (
+                  <li key={index} className="flex items-start gap-3">
+                    <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span className="text-white font-light">{feature}</span>
+                  </li>
+                ))}
               </ul>
 
               <Link
-                href="/pricing"
+                href={getLocalizedPath('/pricing', language)}
                 className="block w-full bg-white text-purple-700 text-center py-3 rounded-full font-semibold text-lg transition-all duration-200 mt-auto relative z-10 hover:shadow-[0_0_12px_rgba(255,255,255,0.4)]"
               >
-                Liity nyt
+                {t.plans.premium.button}
               </Link>
 
               <p className="text-white/50 text-xs text-center mt-4 relative z-10">
-                *Yhteenkään tilaukseen ei lisätä alustamaksua.
-                Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta suoraan myyjän pyytämän summan ilman alustamaksua.
+                {t.plans.premium.disclaimer}
               </p>
             </div>
           </div>

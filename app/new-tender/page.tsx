@@ -2,11 +2,18 @@
 
 import Link from 'next/link'
 import { useRef, useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import TextareaWithAttachment from '@/components/TextareaWithAttachment'
+import { newTenderTranslations } from '@/translations/new-tender'
+import { getLanguageFromPath, getLocalizedPath } from '@/translations/common'
 
 export default function NewTender() {
+  const pathname = usePathname()
+  const language = getLanguageFromPath(pathname)
+  const t = newTenderTranslations[language]
+  
   const messageRef = useRef<HTMLTextAreaElement>(null)
   const nimiRef = useRef<HTMLInputElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
@@ -20,12 +27,6 @@ export default function NewTender() {
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState<string>('')
-
-  const categories = [
-    'Piha- tai maisemasuunnittelu',
-    'Tuotteiden osto',
-    'Urakointi'
-  ]
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -54,28 +55,28 @@ export default function NewTender() {
     const newErrors: Record<string, string> = {}
 
     if (!selectedCategory) {
-      newErrors.category = 'Tämä kenttä on pakollinen'
+      newErrors.category = t.form.required
     }
     if (!messageRef.current?.value.trim()) {
-      newErrors.message = 'Tämä kenttä on pakollinen'
+      newErrors.message = t.form.required
     }
     if (!nimiRef.current?.value.trim()) {
-      newErrors.nimi = 'Tämä kenttä on pakollinen'
+      newErrors.nimi = t.form.required
     }
     if (!emailRef.current?.value.trim()) {
-      newErrors.email = 'Tämä kenttä on pakollinen'
+      newErrors.email = t.form.required
     }
     if (!phoneRef.current?.value.trim()) {
-      newErrors.phone = 'Tämä kenttä on pakollinen'
+      newErrors.phone = t.form.required
     }
     if (!addressRef.current?.value.trim()) {
-      newErrors.address = 'Tämä kenttä on pakollinen'
+      newErrors.address = t.form.required
     }
     if (!postalCodeRef.current?.value.trim()) {
-      newErrors.postalCode = 'Tämä kenttä on pakollinen'
+      newErrors.postalCode = t.form.required
     }
     if (!cityRef.current?.value.trim()) {
-      newErrors.city = 'Tämä kenttä on pakollinen'
+      newErrors.city = t.form.required
     }
 
     setErrors(newErrors)
@@ -93,10 +94,10 @@ export default function NewTender() {
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 text-center">
-            Tarjouspyyntökilpailutus
+            {t.title}
           </h1>
           <p className="text-xl text-black font-light max-w-xl text-center mx-auto mb-12">
-          Täytä vain alla oleva lomake ja me hoidamme puolestasi paikallisten yritysten etsimisen ja kilpailuttamisen
+            {t.description}
           </p>
 
           <div className="max-w-4xl mx-auto">
@@ -118,11 +119,13 @@ export default function NewTender() {
                 </svg>
               </div>
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Tarjouspyyntösi on lähetetty!
+                {t.success.title}
               </h2>
               <p className="text-lg text-black font-light mb-8 max-w-2xl mx-auto">
-                Tarjouspyyntösi lähetetään nyt paikallisille yrityksille tarjouksia varten. 
-                Seuraa kilpailutuksen etenemistä <Link href="/tenders" className="text-green-600 hover:text-green-700 underline font-light">täältä</Link>.
+                {t.success.message}{' '}
+                <Link href={getLocalizedPath('/tenders', language)} className="text-green-600 hover:text-green-700 underline font-light">
+                  {t.success.linkText}
+                </Link>.
               </p>
             </div>
           ) : (
@@ -130,7 +133,7 @@ export default function NewTender() {
               <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12">
                 <div className="mb-6" ref={dropdownRef}>
                   <label className="block text-gray-900 font-medium mb-2">
-                    Kategoria *
+                    {t.form.category} *
                   </label>
                   <div className="relative">
                     <button
@@ -143,7 +146,7 @@ export default function NewTender() {
                       } focus:outline-none focus:ring-0 focus:shadow-none transition-colors duration-300`}
                     >
                       <span className={selectedCategory ? 'text-gray-900' : 'text-gray-400'}>
-                        {selectedCategory || 'Valitse kategoria'}
+                        {selectedCategory || t.form.categoryPlaceholder}
                       </span>
                       <svg
                         className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${
@@ -158,7 +161,7 @@ export default function NewTender() {
                     </button>
                     {isDropdownOpen && (
                       <div className="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden">
-                        {categories.map((category) => (
+                        {t.categories.map((category) => (
                           <button
                             key={category}
                             type="button"
@@ -182,7 +185,7 @@ export default function NewTender() {
 
                 <div className="mb-6">
                   <label className="block text-gray-900 font-medium mb-2">
-                    Pyydän tarjouksen seuraavista tuotteista tai palveluista *
+                    {t.form.productServices} *
                   </label>
                   <TextareaWithAttachment
                     ref={messageRef}
@@ -196,7 +199,7 @@ export default function NewTender() {
                 
                 <div className="mb-6">
                   <label className="block text-gray-900 font-medium mb-2">
-                    Nimi *
+                    {t.form.name} *
                   </label>
                   <input
                     ref={nimiRef}
@@ -216,7 +219,7 @@ export default function NewTender() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                   <div>
                     <label className="block text-gray-900 font-medium mb-2">
-                      Sähköpostiosoite *
+                      {t.form.email} *
                     </label>
                     <input
                       ref={emailRef}
@@ -235,7 +238,7 @@ export default function NewTender() {
 
                   <div>
                     <label className="block text-gray-900 font-medium mb-2">
-                      Puhelinnumero *
+                      {t.form.phone} *
                     </label>
                     <input
                       ref={phoneRef}
@@ -255,7 +258,7 @@ export default function NewTender() {
 
                 <div className="mb-6">
                   <label className="block text-gray-900 font-medium mb-2">
-                    Toimitusosoite *
+                    {t.form.deliveryAddress} *
                   </label>
                   <input
                     ref={addressRef}
@@ -275,7 +278,7 @@ export default function NewTender() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                   <div>
                     <label className="block text-gray-900 font-medium mb-2">
-                      Postinumero *
+                      {t.form.postalCode} *
                     </label>
                     <input
                       ref={postalCodeRef}
@@ -294,7 +297,7 @@ export default function NewTender() {
 
                   <div>
                     <label className="block text-gray-900 font-medium mb-2">
-                      Postitoimipaikka *
+                      {t.form.city} *
                     </label>
                     <input
                       ref={cityRef}
@@ -317,7 +320,7 @@ export default function NewTender() {
                     onClick={handleSubmit}
                     className="bg-green-600 text-white hover:bg-green-700 px-8 py-3 rounded-full font-semibold transition-colors duration-200"
                   >
-                    Kilpailuta
+                    {t.form.submit}
                   </button>
                 </div>
               </div>

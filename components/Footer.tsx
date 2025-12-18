@@ -1,8 +1,13 @@
 'use client'
 
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { commonTranslations, getLanguageFromPath, getLocalizedPath } from '@/translations/common'
 
 export default function Footer() {
+  const pathname = usePathname()
+  const language = getLanguageFromPath(pathname)
+  const t = commonTranslations[language]
   return (
     <footer className="bg-gradient-to-br from-green-600 via-green-700 to-green-800 text-white py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
@@ -14,7 +19,7 @@ export default function Footer() {
               <span>TerraTender</span>
             </div>
             <p className="text-green-100 text-sm mb-4">
-              Yhteydenottopalvelu maanrakennus- ja maisemointiprojekteihin. Kilpailuta projektisi kymmenien paikallisten yritysten kesken.
+              {t.footer.description}
             </p>
             <div className="space-y-2 text-sm">
               <div className="flex items-center gap-2 text-green-100">
@@ -28,36 +33,36 @@ export default function Footer() {
 
           {/* Navigation Links */}
           <div>
-            <h3 className="text-white font-semibold mb-4">Navigointi</h3>
+            <h3 className="text-white font-semibold mb-4">{t.footer.navigation}</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/demo" className="text-green-100 hover:text-white transition-colors text-sm">
-                  Etusivu
+                <Link href={getLocalizedPath('/demo', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                  {t.navbar.home}
                 </Link>
               </li>
               <li>
-                <Link href="/tenders" className="text-green-100 hover:text-white transition-colors text-sm">
-                  Kilpailutukset
+                <Link href={getLocalizedPath('/tenders', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                  {t.navbar.tenders}
                 </Link>
               </li>
               <li>
-                <Link href="/orders" className="text-green-100 hover:text-white transition-colors text-sm">
-                  Tilaukset
+                <Link href={getLocalizedPath('/orders', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                  {t.navbar.orders}
                 </Link>
               </li>
               <li>
-                <Link href="/new-tender" className="text-green-100 hover:text-white transition-colors text-sm">
-                  Uusi kilpailutus
+                <Link href={getLocalizedPath('/new-tender', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                  {t.footer.newTender}
                 </Link>
               </li>
               <li>
-                <Link href="/pricing" className="text-green-100 hover:text-white transition-colors text-sm">
-                  Hinnasto
+                <Link href={getLocalizedPath('/pricing', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                  {t.navbar.pricing}
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="text-green-100 hover:text-white transition-colors text-sm">
-                  FAQ
+                <Link href={getLocalizedPath('/faq', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                  {t.navbar.faq}
                 </Link>
               </li>
             </ul>
@@ -65,26 +70,26 @@ export default function Footer() {
 
           {/* Legal & Support */}
           <div>
-            <h3 className="text-white font-semibold mb-4">Tuki</h3>
+            <h3 className="text-white font-semibold mb-4">{t.footer.support}</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/faq" className="text-green-100 hover:text-white transition-colors text-sm">
-                  FAQ
+                <Link href={getLocalizedPath('/faq', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                  {t.navbar.faq}
                 </Link>
               </li>
               <li>
-                <Link href="/yhteystiedot" className="text-green-100 hover:text-white transition-colors text-sm">
-                  Yhteystiedot
+                <Link href={getLocalizedPath('/yhteystiedot', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                  {t.footer.contact}
                 </Link>
               </li>
               <li>
-                <Link href="/tietosuoja" className="text-green-100 hover:text-white transition-colors text-sm">
-                  Tietosuojakäytäntö
+                <Link href={getLocalizedPath('/tietosuoja', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                  {t.footer.privacy}
                 </Link>
               </li>
               <li>
-                <Link href="/kayttöehdot" className="text-green-100 hover:text-white transition-colors text-sm">
-                  Käyttöehdot
+                <Link href={getLocalizedPath('/kayttöehdot', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                  {t.footer.terms}
                 </Link>
               </li>
             </ul>
@@ -92,7 +97,7 @@ export default function Footer() {
 
           {/* Address */}
           <div>
-            <h3 className="text-white font-semibold mb-4">Yritys</h3>
+            <h3 className="text-white font-semibold mb-4">{t.footer.company}</h3>
             <div className="space-y-2 text-green-100 text-sm">
               <p>TerraTender Oy</p>
               <p>Otaranta 4</p>
@@ -106,7 +111,7 @@ export default function Footer() {
         <div className="border-t border-green-500/30 pt-8 mt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-green-100 text-sm text-center md:text-left">
-              © {new Date().getFullYear()} TerraTender Oy. Kaikki oikeudet pidätetään.
+              © {new Date().getFullYear()} TerraTender Oy. {t.footer.copyright}
             </p>
             <div className="flex gap-6">
               <a href="#" className="text-green-100 hover:text-white transition-colors" aria-label="Facebook">

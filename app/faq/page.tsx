@@ -1,23 +1,15 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { faqTranslations } from '@/translations/faq'
+import { getLanguageFromPath } from '@/translations/common'
 
 export default function Help() {
-  const faqItems = [
-    {
-      question: 'Saavatko muut yritykset nähdä toisten yritysten tarjoukset?',
-      answer: 'Eivät missään tapauksessa. Kaikki tarjoukset ovat luottamuksellisia, ja kilpailutus toteutetaan täysin anonyymisti. Myös tilaaja näkee tarjoavat yritykset vasta tilausvahvistuksen jälkeen.'
-    },
-    {
-      question: 'Kuinka kauan kestää saada tarjouksia?',
-      answer: 'Yritykset lähettävät yleensä tarjouksia 1-3 päivän kuluessa. Voit seurata kilpailutuksen etenemistä kilpailutukset-sivulta.'
-    },
-    {
-      question: 'Olenko sitoutunut ostamaan tarjouspyynnön tehtyäni?',
-      answer: 'Et. Tarjouspyyntö on sitova vasta, kun teet tilausvahvistuksen.'
-    }
-  ]
+  const pathname = usePathname()
+  const language = getLanguageFromPath(pathname)
+  const t = faqTranslations[language]
 
   return (
     <main className="min-h-screen bg-white">
@@ -26,14 +18,14 @@ export default function Help() {
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 text-center">
-            FAQ
+            {t.title}
           </h1>
           <p className="text-xl text-black font-light text-center mx-auto mb-12">
-            Tässä vastauksia yleisimpiin kysymyksiin
+            {t.subtitle}
           </p>
 
           <div className="bg-white rounded-2xl mb-12">
-            {faqItems.map((item, index) => (
+            {t.items.map((item, index) => (
               <div key={index}>
                 <div className="p-6 md:p-8">
                   <h2 className="text-xl font-semibold text-gray-900 mb-3">
@@ -43,7 +35,7 @@ export default function Help() {
                     {item.answer}
                   </p>
                 </div>
-                {index !== faqItems.length - 1 && (
+                {index !== t.items.length - 1 && (
                   <div className="flex justify-center">
                     <div className="w-1/2 border-b border-green-600"></div>
                   </div>
@@ -54,10 +46,10 @@ export default function Help() {
 
           <div className="bg-white rounded-2xl p-8 md:p-12 text-center">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-              Tarvitsetko lisää apua?
+              {t.needHelp.title}
             </h2>
             <p className="text-black font-light mb-6">
-              Ota meihin yhteyttä, autamme mielellämme.
+              {t.needHelp.description}
             </p>
             <div className="space-y-3">
               <a

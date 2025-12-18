@@ -2,47 +2,16 @@
 
 import Link from 'next/link'
 import { useRef, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { demoTranslations, type Language } from '@/translations/demo'
+import { getLocalizedPath } from '@/translations/common'
 
 export default function Home() {
-  const testimonials = [
-    {
-      id: 1,
-      text: "TerraTenderillä löysimme viheralan urakoitsijan helposti. Aiemmin urakoitsijan löytäminen on ollut iso työ.",
-      name: "Kesämökin rakentaja"
-    },
-    {
-      id: 2,
-      text: "TerraTender automatisoi hinnanoptimoinnin täysin. Se vapautti minulta 60 tuntia kuukaudessa muuhun kuin rutiinityöhön.",
-      name: "Urakoitsija"
-    },
-    {
-      id: 3,
-      text: "Olemme pieni peluri alalla, mutta tämä alusta on lisännyt näkyvyyttämme huomattavasti! Suosittelen lämpimästi.",
-      name: "Taimitarhan omistaja"
-    },
-    {
-      id: 4,
-      text: "TerraTenderillä löysimme kaikki viheralan tuotteet vaivatta – asia, johon ennen kului tuhottoman paljon aikaa nettisivuja selailemalla.",
-      name: "Kuluttaja"
-    },
-    {
-      id: 5,
-      text: "Markkinapaikka on mullistanut työtapamme. Löydämme oikeat yhteistyökumppanit nyt moninkertaisesti nopeammin kuin ennen.",
-      name: "Urakoitsija"
-    },
-    {
-      id: 6,
-      text: "Olen valmis maksamaan lähes mitä vain erikoiskasveista, joita Suomesta ei löydy. Tältä alustalta löysin oikeat myyjät ulkomailta silmänräpäyksessä!",
-      name: "Intohimoinen harrastaja"
-    },
-    {
-      id: 7,
-      text: "Ennen yhteistyökumppanimme veloittivat 20 – 30%:n välityspalkkiot meidän suosittelemisesta. Nyt asiakkaat löytävät meidät suoraan ja edullisesti!",
-      name: "Urakoitsija"
-    },
-  ]
+  const pathname = usePathname()
+  const language: Language = pathname?.startsWith('/en') ? 'en' : 'fi'
+  const t = demoTranslations[language]
 
   const carouselRef = useRef<HTMLDivElement>(null)
   const animationFrameRef = useRef<number>()
@@ -152,16 +121,16 @@ export default function Home() {
             {/* Heading Section */}
             <div className="text-center mb-6 relative z-10 px-12 pt-[8rem]">
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                Viherkilpailutus yhdellä klikkauksella
+                {t.hero.title}
               </h2>
               <p className="text-xl text-black font-light max-w-2xl mx-auto mb-6">
-                Työkalullamme tilaat viheralan tuotteet ja tarvikkeet edullisimpaan hintaan vain yhdellä tarjouspyynnöllä
+                {t.hero.description}
               </p>
               <Link
-                href="/new-tender"
+                href={getLocalizedPath('/new-tender', language)}
                 className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-3 rounded-full font-semibold text-lg transition-colors duration-200"
               >
-                Tee tarjouspyyntö
+                {t.hero.cta}
               </Link>
             </div>
           </div>
@@ -172,7 +141,7 @@ export default function Home() {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-16">
-            Miten palvelu toimii
+            {t.howItWorks.title}
           </h2>
           <div className="space-y-12 md:space-y-24">
             {/* Steps 1-3 in a row */}
@@ -182,9 +151,9 @@ export default function Home() {
                 <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
                   <span className="text-3xl font-bold text-white">1</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Yksi tarjouspyyntö</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step1.title}</h3>
                 <p className="text-black font-light">
-                  Kerrot mitä tuotteita tai materiaaleja tarvitset (esim. mullat, kasvit, kiveykset, rakenteet).
+                  {t.howItWorks.step1.description}
                 </p>
               </div>
 
@@ -193,9 +162,9 @@ export default function Home() {
                 <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
                   <span className="text-3xl font-bold text-white">2</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Markkinakartoitus</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step2.title}</h3>
                 <p className="text-black font-light">
-                  Alustamme etsii kaikki relevantit tavarantoimittajat ja valmistajat. Mukana on satoja yrityksiä – niin isoja kuin pieniäkin.
+                  {t.howItWorks.step2.description}
                 </p>
               </div>
 
@@ -204,9 +173,9 @@ export default function Home() {
                 <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
                   <span className="text-3xl font-bold text-white">3</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Automaattinen kilpailutus</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step3.title}</h3>
                 <p className="text-black font-light">
-                  Järjestelmä kilpailuttaa tuotteet eri toimijoiden kesken, pyytää tarjoukset ja optimoi todelliset kokonaishinnat (tuote + kuljetus).
+                  {t.howItWorks.step3.description}
                 </p>
               </div>
             </div>
@@ -218,9 +187,9 @@ export default function Home() {
                 <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
                   <span className="text-3xl font-bold text-white">4</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Vertailuraportti</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step4.title}</h3>
                 <p className="text-black font-light">
-                  Lopputuloksena saat yhden koonnin, jossa näkyvät parhaat hinnat, toimitusajat ja ehdot.
+                  {t.howItWorks.step4.description}
                 </p>
               </div>
 
@@ -229,9 +198,9 @@ export default function Home() {
                 <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
                   <span className="text-3xl font-bold text-white">5</span>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">Yksi maksu</h3>
+                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step5.title}</h3>
                 <p className="text-black font-light">
-                  Teet maksun helposti palvelun kautta. Me hoidamme toimittajien välisen koordinoinnin ja viestinnän.
+                  {t.howItWorks.step5.description}
                 </p>
               </div>
             </div>
@@ -252,10 +221,10 @@ export default function Home() {
             {/* Heading Section */}
             <div className="text-center mb-6 relative z-10 px-12 md:px-16">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-                Asiakkaidemme kokemuksia
+                {t.testimonials.title}
               </h2>
               <p className="text-lg text-black font-light max-w-2xl mx-auto mb-20">
-                Lue, mitä asiakkaat sanovat viheralan suurimmasta markkinapaikasta,<br></br>josta voit tilata kaikki viherpalvelut koko Suomen alueella
+                {t.testimonials.description}
               </p>
             </div>
 
@@ -269,7 +238,7 @@ export default function Home() {
               }}
             >
               <div className="carousel-track flex" style={{ gap: `${CARD_GAP}px` }}>
-                {testimonials.map((testimonial) => (
+                {t.testimonials.items.map((testimonial) => (
                   <div
                     key={testimonial.id}
                     className="carousel-card flex-shrink-0"
@@ -297,17 +266,16 @@ export default function Home() {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
-            Miksi me
+            {t.whyUs.title}
           </h2>
           <p className="text-lg text-black font-light mx-auto mb-6">
-            Olemme rakentaneet alustan, joka yksinkertaistaa viheralan tarjousprosessin. Sen<br></br>sijaan, että käyttäisit aikaa useiden toimittajien etsimiseen ja hintojen vertailuun,
-            <br></br>TerraTender tekee kaiken tämän puolestasi vain yhdellä tarjouspyynnöllä.
+            {t.whyUs.description}
           </p>
           <Link
-            href="/new-tender"
+            href={getLocalizedPath('/new-tender', language)}
             className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-3 rounded-full font-semibold text-lg transition-colors duration-200"
           >
-            Aloita nyt – tee ensimmäinen tarjouspyyntö
+            {t.whyUs.cta}
           </Link>
         </div>
       </section>
