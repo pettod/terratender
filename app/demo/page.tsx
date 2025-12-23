@@ -192,29 +192,34 @@ export default function Home() {
               setTimeout(() => {
                 // Animate title and text field to the left
                 setHideToLeft(true)
-                // After slide-out animation, reset and restart the loop
+                // After slide-out animation completes, wait half a second
                 setTimeout(() => {
-                  // Reset all states
-                  setHideToLeft(false)
-                  setShowTitle(false)
-                  setShowInputField(false)
-                  setShowButton(false)
-                  setTypedText('')
-                  // Restart the sequence after a brief pause
+                  // Wait 500ms after slide-out completes
                   setTimeout(() => {
-                    setShowTitle(true)
+                    // Reset hideToLeft first - this moves transform from left back towards center
+                    setHideToLeft(false)
+                    // Then reset visibility - this sets transform to top position
+                    setShowTitle(false)
+                    setShowInputField(false)
+                    setShowButton(false)
+                    setTypedText('')
+                    // Wait for transform to complete reset to top position
                     setTimeout(() => {
-                      setShowInputField(true)
+                      // Restart the sequence - title will appear from top
+                      setShowTitle(true)
                       setTimeout(() => {
-                        setShowButton(true)
-                        // Restart typing animation after button appears
+                        setShowInputField(true)
                         setTimeout(() => {
-                          // Trigger typing by resetting and starting the effect
-                          // The typing will start automatically when showButton is true
-                        }, 500)
-                      }, 300)
-                    }, 1000)
-                  }, 500)
+                          setShowButton(true)
+                          // Restart typing animation after button appears
+                          setTimeout(() => {
+                            // Trigger typing by resetting and starting the effect
+                            // The typing will start automatically when showButton is true
+                          }, 500)
+                        }, 300)
+                      }, 1000)
+                    }, 550) // Wait for transition to complete (500ms) plus buffer
+                  }, 500) // Wait half a second after slide-out completes
                 }, 600) // Wait for slide-out animation to complete
               }, 600) // Wait for button click animation (200ms) plus additional delay before hiding
             }, 200) // Small delay after border disappears
@@ -372,10 +377,10 @@ export default function Home() {
               className={`absolute top-20 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showTitle && !hideToLeft ? 'opacity-100' : 'opacity-0'}`}
               style={{
                 transform: hideToLeft 
-                  ? 'translate(-50%, -150%)' 
-                  : showTitle 
-                    ? 'translate(-50%, 0)' 
-                    : 'translate(-50%, -100px)'
+                  ? 'translate(-150%, 0)' 
+                  : !showTitle
+                    ? 'translate(-50%, -100px)'
+                    : 'translate(-50%, 0)'
               }}
             >
               <h3 className="text-white text-4xl md:text-5xl font-bold text-center">
