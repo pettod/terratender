@@ -308,7 +308,7 @@ export default function Home() {
                 readOnly
                 tabIndex={-1}
                 rows={4}
-                className="w-full px-8 py-6 text-lg rounded-2xl text-gray-900 placeholder-gray-700 font-medium focus:outline-none cursor-default pointer-events-none transition-all duration-300 resize-none"
+                className="w-full px-8 py-6 text-lg rounded-2xl text-white placeholder-gray-300 font-medium focus:outline-none cursor-default pointer-events-none transition-all duration-300 resize-none"
                 style={{
                   backgroundColor: 'rgba(255, 255, 255, 0.3)',
                   backdropFilter: 'blur(8px) saturate(180%)',
