@@ -254,37 +254,46 @@ export default function Navbar() {
           <div className="md:hidden">
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-gray-700 hover:text-gray-900 transition-colors duration-200"
+              className="text-gray-700 hover:text-gray-900 transition-colors duration-200 relative w-6 h-6"
             >
-              {mobileMenuOpen ? (
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              ) : (
-                <svg
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                </svg>
-              )}
+              <svg
+                className="h-6 w-6 overflow-visible"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                {/* Top line - rotates to form top-left to bottom-right of X */}
+                <line
+                  x1="4"
+                  y1="8"
+                  x2="20"
+                  y2="8"
+                  strokeLinecap="round"
+                  className="transition-all duration-300"
+                  style={{
+                    transform: mobileMenuOpen 
+                      ? 'rotate(45deg) translate(0px, 4px)' 
+                      : 'rotate(0deg) translate(0px, 0px)',
+                    transformOrigin: '12px 12px'
+                  }}
+                />
+                {/* Bottom line - rotates to form bottom-left to top-right of X */}
+                <line
+                  x1="4"
+                  y1="16"
+                  x2="20"
+                  y2="16"
+                  strokeLinecap="round"
+                  className="transition-all duration-300"
+                  style={{
+                    transform: mobileMenuOpen 
+                      ? 'rotate(-45deg) translate(0px, -4px)' 
+                      : 'rotate(0deg) translate(0px, 0px)',
+                    transformOrigin: '12px 12px'
+                  }}
+                />
+              </svg>
             </button>
           </div>
         </div>
