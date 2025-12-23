@@ -19,6 +19,9 @@ export default function Home() {
   const [showBorderAnimation, setShowBorderAnimation] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const [buttonSize, setButtonSize] = useState({ width: 0, height: 0 })
+  const [showTitle, setShowTitle] = useState(false)
+  const [showInputField, setShowInputField] = useState(false)
+  const [showButton, setShowButton] = useState(false)
   
   // Button click handler
   const handleButtonClick = () => {
@@ -121,6 +124,20 @@ export default function Home() {
       setButtonSize({ width: rect.width, height: rect.height })
     }
   }, [showBorderAnimation])
+
+  // Title and input field animation sequence
+  useEffect(() => {
+    // Show title immediately
+    setShowTitle(true)
+    // Show input field after 1 second delay
+    setTimeout(() => {
+      setShowInputField(true)
+      // Show button shortly after input field
+      setTimeout(() => {
+        setShowButton(true)
+      }, 300)
+    }, 1000)
+  }, [])
 
   // Typing animation effect
   useEffect(() => {
@@ -296,13 +313,20 @@ export default function Home() {
               className="w-full h-auto rounded-3xl max-h-[700px] object-cover"
             />
             {/* Title at top of card */}
-            <div className="absolute top-20 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4 z-10">
+            <div className={`absolute top-20 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4 z-10 transition-opacity duration-500 ${showTitle ? 'opacity-100' : 'opacity-0'}`}>
               <h3 className="text-white text-4xl md:text-5xl font-bold text-center">
                 1. Tee tarjouspyyntö
               </h3>
             </div>
             {/* Glassmorphic Text Input Field */}
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl px-4 z-10">
+            <div 
+              className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showInputField ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: showInputField 
+                  ? 'translate(-50%, -50%)' 
+                  : 'translate(-50%, 200px)'
+              }}
+            >
               <textarea
                 value={typedText}
                 readOnly
@@ -318,7 +342,14 @@ export default function Home() {
                 }}
               />
               {/* Submit Button */}
-              <div className="mt-4 flex justify-end">
+              <div 
+                className={`mt-4 flex justify-end transition-all duration-500 ${showButton ? 'opacity-100' : 'opacity-0'}`}
+                style={{
+                  transform: showButton 
+                    ? 'translateY(0)' 
+                    : 'translateY(50px)'
+                }}
+              >
                 <div className="relative inline-block">
                   {showBorderAnimation && buttonSize.width > 0 && buttonSize.height > 0 && (() => {
                     const borderOffset = 6 // Distance outside the button
