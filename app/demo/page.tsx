@@ -295,6 +295,12 @@ export default function Home() {
               alt="Windows 11 Wallpaper" 
               className="w-full h-auto rounded-3xl max-h-[700px] object-cover"
             />
+            {/* Title at top of card */}
+            <div className="absolute top-20 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4 z-10">
+              <h3 className="text-white text-4xl md:text-5xl font-bold text-center">
+                1. Tee tarjouspyyntö
+              </h3>
+            </div>
             {/* Glassmorphic Text Input Field */}
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl px-4 z-10">
               <textarea
