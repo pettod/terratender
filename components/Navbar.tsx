@@ -168,7 +168,7 @@ export default function Navbar() {
           {/* Right side: New Tender button and User logged in indicator */}
           <div className="hidden md:flex items-center gap-4 flex-shrink-0">
             <Link
-              href={getLocalizedPath('/new-tender', language)}
+              href={getLocalizedPath('/request-for-quote', language)}
               className="border border-green-600 text-green-600 bg-white hover:bg-green-50 px-6 py-2 rounded-full font-medium text-sm transition-colors duration-200"
             >
               {t.navbar.requestQuote}
@@ -385,7 +385,7 @@ export default function Navbar() {
                   </button>
                 </div>
                 <Link
-                  href={getLocalizedPath('/new-tender', language)}
+                  href={getLocalizedPath('/request-for-quote', language)}
                   onClick={() => setMobileMenuOpen(false)}
                   className="block w-full text-center border border-green-600 text-green-600 bg-white hover:bg-green-50 px-6 py-2 rounded-full font-medium text-sm transition-colors duration-200"
                 >

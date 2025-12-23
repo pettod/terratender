@@ -127,7 +127,7 @@ export default function Home() {
                 {t.hero.description}
               </p>
               <Link
-                href={getLocalizedPath('/new-tender', language)}
+                href={getLocalizedPath('/request-for-quote', language)}
                 className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-3 rounded-full font-semibold text-lg transition-colors duration-200"
               >
                 {t.hero.cta}
@@ -272,7 +272,7 @@ export default function Home() {
             {t.whyUs.description}
           </p>
           <Link
-            href={getLocalizedPath('/new-tender', language)}
+            href={getLocalizedPath('/request-for-quote', language)}
             className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-3 rounded-full font-semibold text-lg transition-colors duration-200"
           >
             {t.whyUs.cta}

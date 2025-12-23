@@ -51,7 +51,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href={getLocalizedPath('/new-tender', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                <Link href={getLocalizedPath('/request-for-quote', language)} className="text-green-100 hover:text-white transition-colors text-sm">
                   {t.footer.newTender}
                 </Link>
               </li>

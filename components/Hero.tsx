@@ -22,7 +22,7 @@ export default function Hero() {
         Tee vain yksi tarjouspyyntö – me kartoitamme puolestasi kaikki tarvittavat tavarantoimittajat ja löydämme edullisimmat hinnat. Kilpailutamme tuotteet kymmenien yritysten kesken ja toimitamme sinulle parhaat vaihtoehdot. Yksi pyyntö, yksi maksu.
         </p>
         <Link
-          href="/new-tender"
+          href="/request-for-quote"
           className="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full font-semibold transition-colors duration-200 mt-4"
         >
           Luo uusi kilpailutus

@@ -44,7 +44,7 @@ export default function Tenders() {
                     Kun luot ensimmäisen kilpailutuksesi, se näkyy tässä.
                   </p>
                   <Link
-                    href="/new-tender"
+                    href="/request-for-quote"
                     className="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-semibold transition-colors duration-200"
                   >
                     Luo uusi kilpailutus
