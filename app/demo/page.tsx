@@ -22,6 +22,7 @@ export default function Home() {
   const [showTitle, setShowTitle] = useState(false)
   const [showInputField, setShowInputField] = useState(false)
   const [showButton, setShowButton] = useState(false)
+  const [hideToLeft, setHideToLeft] = useState(false)
   const cardRef = useRef<HTMLDivElement>(null)
   
   // Button click handler
@@ -165,6 +166,8 @@ export default function Home() {
 
   // Typing animation effect
   useEffect(() => {
+    if (!showButton) return // Don't start typing until button is visible
+    
     const typingText = "Tarvitsen seuraavat materiaalit pihan kunnostukseen: 10 m³ multaa, 200 m² siirtonurmea, 50 kg lannoitetta ja 20 kpl kukkia."
     let currentIndex = 0
     let isDeleting = false
@@ -184,20 +187,43 @@ export default function Home() {
           setShowBorderAnimation(false)
           setTimeout(() => {
             handleButtonClickRef.current?.()
+            // Animate title and text field to the left
+            setHideToLeft(true)
+            // After slide-out animation, reset and restart the loop
+            setTimeout(() => {
+              // Reset all states
+              setHideToLeft(false)
+              setShowTitle(false)
+              setShowInputField(false)
+              setShowButton(false)
+              setTypedText('')
+              // Restart the sequence after a brief pause
+              setTimeout(() => {
+                setShowTitle(true)
+                setTimeout(() => {
+                  setShowInputField(true)
+                  setTimeout(() => {
+                    setShowButton(true)
+                    // Restart typing animation after button appears
+                    setTimeout(() => {
+                      // Trigger typing by resetting and starting the effect
+                      // The typing will start automatically when showButton is true
+                    }, 500)
+                  }, 300)
+                }, 1000)
+              }, 500)
+            }, 600) // Wait for slide-out animation to complete
           }, 200) // Small delay after border disappears
         }, 2000) // Border animation duration (1.8s animation + buffer)
-        // Pause at end before deleting
-        timeoutId = setTimeout(() => {
-          isDeleting = true
-          typeText()
-        }, 3000) // Wait 3 seconds before deleting
+        // Don't delete text, let the loop restart instead
+        return
       } else if (isDeleting && currentIndex > 0) {
         // Deleting backward
         currentIndex--
         setTypedText(typingText.slice(0, currentIndex))
         timeoutId = setTimeout(typeText, 30) // Deleting speed (faster)
       } else {
-        // Finished deleting, restart
+        // Finished deleting, restart typing
         isDeleting = false
         currentIndex = 0
         timeoutId = setTimeout(typeText, 500) // Brief pause before restart
@@ -212,7 +238,7 @@ export default function Home() {
         clearTimeout(timeoutId)
       }
     }
-  }, [])
+  }, [showButton])
 
   return (
     <main className="min-h-screen bg-white">
@@ -337,18 +363,29 @@ export default function Home() {
               className="w-full h-auto rounded-3xl max-h-[700px] object-cover"
             />
             {/* Title at top of card */}
-            <div className={`absolute top-20 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4 z-10 transition-opacity duration-500 ${showTitle ? 'opacity-100' : 'opacity-0'}`}>
+            <div 
+              className={`absolute top-20 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showTitle && !hideToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideToLeft 
+                  ? 'translate(-50%, -150%)' 
+                  : showTitle 
+                    ? 'translate(-50%, 0)' 
+                    : 'translate(-50%, -100px)'
+              }}
+            >
               <h3 className="text-white text-4xl md:text-5xl font-bold text-center">
                 1. Tee tarjouspyyntö
               </h3>
             </div>
             {/* Glassmorphic Text Input Field */}
             <div 
-              className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showInputField ? 'opacity-100' : 'opacity-0'}`}
+              className={`absolute top-1/2 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showInputField && !hideToLeft ? 'opacity-100' : 'opacity-0'}`}
               style={{
-                transform: showInputField 
-                  ? 'translate(-50%, -50%)' 
-                  : 'translate(-50%, 200px)'
+                transform: hideToLeft 
+                  ? 'translate(-150%, -50%)' 
+                  : showInputField 
+                    ? 'translate(-50%, -50%)' 
+                    : 'translate(-50%, 200px)'
               }}
             >
               <textarea
