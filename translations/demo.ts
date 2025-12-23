@@ -2,7 +2,7 @@ export const demoTranslations = {
   fi: {
     hero: {
       title: "Viherkilpailutus yhdellä klikkauksella",
-      description: "Työkalullamme tilaat viheralan tuotteet ja tarvikkeet edullisimpaan hintaan vain yhdellä tarjouspyynnöllä",
+      description: "Työkalullamme tilaat viheralan tuotteet ja palvelut edullisimpaan hintaan vain yhdellä tarjouspyynnöllä",
       cta: "Tee tarjouspyyntö"
     },
     howItWorks: {
@@ -78,7 +78,7 @@ export const demoTranslations = {
   en: {
     hero: {
       title: "Landscape procurement with one click",
-      description: "With our tool, you order landscaping products and supplies at the best price with just one request for quote",
+      description: "With our tool, you order landscaping products and services at the best price with just one request for quote",
       cta: "Request for quote"
     },
     howItWorks: {
