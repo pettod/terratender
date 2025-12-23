@@ -16,6 +16,9 @@ export default function Home() {
   // Typing animation state
   const [typedText, setTypedText] = useState('')
   const [buttonClicked, setButtonClicked] = useState(false)
+  const [showBorderAnimation, setShowBorderAnimation] = useState(false)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const [buttonSize, setButtonSize] = useState({ width: 0, height: 0 })
   
   // Button click handler
   const handleButtonClick = () => {
@@ -111,6 +114,14 @@ export default function Home() {
     }
   }, [])
 
+  // Measure button size for border animation
+  useEffect(() => {
+    if (buttonRef.current && showBorderAnimation) {
+      const rect = buttonRef.current.getBoundingClientRect()
+      setButtonSize({ width: rect.width, height: rect.height })
+    }
+  }, [showBorderAnimation])
+
   // Typing animation effect
   useEffect(() => {
     const typingText = "Tarvitsen seuraavat materiaalit pihan kunnostukseen: 10 m³ multaa, 200 m² siirtonurmea, 50 kg lannoitetta ja 20 kpl kukkia."
@@ -125,8 +136,15 @@ export default function Home() {
         currentIndex++
         timeoutId = setTimeout(typeText, 50) // Typing speed
       } else if (!isDeleting && currentIndex === typingText.length) {
-        // Text is complete, animate button click
-        handleButtonClickRef.current?.()
+        // Text is complete, start border animation
+        setShowBorderAnimation(true)
+        // After border animation completes, animate button click
+        setTimeout(() => {
+          setShowBorderAnimation(false)
+          setTimeout(() => {
+            handleButtonClickRef.current?.()
+          }, 200) // Small delay after border disappears
+        }, 2000) // Border animation duration (1.8s animation + buffer)
         // Pause at end before deleting
         timeoutId = setTimeout(() => {
           isDeleting = true
@@ -295,18 +313,79 @@ export default function Home() {
               />
               {/* Submit Button */}
               <div className="mt-4 flex justify-end">
-                <button
-                  disabled
-                  tabIndex={-1}
-                  className={`bg-white text-gray-900 px-6 py-2.5 rounded-full font-semibold text-base transition-all duration-200 cursor-default pointer-events-none ${
-                    buttonClicked ? 'scale-90' : 'scale-100'
-                  }`}
-                  style={{
-                    boxShadow: '0 4px 16px 0 rgba(0, 0, 0, 0.1)',
-                  }}
-                >
-                  Lähetä
-                </button>
+                <div className="relative inline-block">
+                  {showBorderAnimation && buttonSize.width > 0 && buttonSize.height > 0 && (() => {
+                    const borderOffset = 6 // Distance outside the button
+                    const outerWidth = buttonSize.width + (borderOffset * 2)
+                    const outerHeight = buttonSize.height + (borderOffset * 2)
+                    const perimeter = Math.ceil(2 * outerWidth + (Math.PI - 2) * outerHeight)
+                    const rx = outerHeight / 2
+                    const maxLineLength = 60 // Fixed maximum length of the line
+                    
+                    return (
+                      <svg
+                        className="absolute pointer-events-none"
+                        style={{ 
+                          width: outerWidth + 4,
+                          height: outerHeight + 4,
+                          top: -borderOffset - 2,
+                          left: -borderOffset - 2,
+                        } as React.CSSProperties}
+                        viewBox={`0 0 ${outerWidth + 4} ${outerHeight + 4}`}
+                      >
+                        <style>{`
+                          @keyframes borderCircle-${perimeter} {
+                            0% {
+                              stroke-dasharray: 0 ${perimeter + maxLineLength};
+                              stroke-dashoffset: 0;
+                            }
+                            10% {
+                              stroke-dasharray: ${maxLineLength} ${perimeter};
+                              stroke-dashoffset: 0;
+                            }
+                            80% {
+                              stroke-dasharray: ${maxLineLength} ${perimeter};
+                              stroke-dashoffset: -${perimeter};
+                            }
+                            100% {
+                              stroke-dasharray: 0 ${perimeter + maxLineLength};
+                              stroke-dashoffset: -${perimeter};
+                            }
+                          }
+                        `}</style>
+                        <rect
+                          x="2"
+                          y="2"
+                          width={outerWidth}
+                          height={outerHeight}
+                          rx={rx}
+                          ry={rx}
+                          fill="none"
+                          stroke="#10b981"
+                          strokeWidth="2.5"
+                          strokeDasharray={`0 ${perimeter + maxLineLength}`}
+                          strokeDashoffset={0}
+                          style={{
+                            animation: `borderCircle-${perimeter} 1.8s linear forwards`,
+                          }}
+                        />
+                      </svg>
+                    )
+                  })()}
+                  <button
+                    ref={buttonRef}
+                    disabled
+                    tabIndex={-1}
+                    className={`bg-white text-gray-900 px-6 py-2.5 rounded-full font-semibold text-base transition-all duration-200 cursor-default pointer-events-none relative ${
+                      buttonClicked ? 'scale-90' : 'scale-100'
+                    }`}
+                    style={{
+                      boxShadow: '0 4px 16px 0 rgba(0, 0, 0, 0.1)',
+                    }}
+                  >
+                    Lähetä
+                  </button>
+                </div>
               </div>
             </div>
           </div>
