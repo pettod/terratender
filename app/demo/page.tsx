@@ -180,41 +180,46 @@ export default function Home() {
         currentIndex++
         timeoutId = setTimeout(typeText, 50) // Typing speed
       } else if (!isDeleting && currentIndex === typingText.length) {
-        // Text is complete, start border animation
-        setShowBorderAnimation(true)
-        // After border animation completes, animate button click
+        // Text is complete, wait 500ms before starting border animation
         setTimeout(() => {
-          setShowBorderAnimation(false)
+          setShowBorderAnimation(true)
+          // After border animation completes, animate button click
           setTimeout(() => {
-            handleButtonClickRef.current?.()
-            // Animate title and text field to the left
-            setHideToLeft(true)
-            // After slide-out animation, reset and restart the loop
+            setShowBorderAnimation(false)
             setTimeout(() => {
-              // Reset all states
-              setHideToLeft(false)
-              setShowTitle(false)
-              setShowInputField(false)
-              setShowButton(false)
-              setTypedText('')
-              // Restart the sequence after a brief pause
+              handleButtonClickRef.current?.()
+              // Wait for button click animation to complete, then add a slight delay before hiding
               setTimeout(() => {
-                setShowTitle(true)
+                // Animate title and text field to the left
+                setHideToLeft(true)
+                // After slide-out animation, reset and restart the loop
                 setTimeout(() => {
-                  setShowInputField(true)
+                  // Reset all states
+                  setHideToLeft(false)
+                  setShowTitle(false)
+                  setShowInputField(false)
+                  setShowButton(false)
+                  setTypedText('')
+                  // Restart the sequence after a brief pause
                   setTimeout(() => {
-                    setShowButton(true)
-                    // Restart typing animation after button appears
+                    setShowTitle(true)
                     setTimeout(() => {
-                      // Trigger typing by resetting and starting the effect
-                      // The typing will start automatically when showButton is true
-                    }, 500)
-                  }, 300)
-                }, 1000)
-              }, 500)
-            }, 600) // Wait for slide-out animation to complete
-          }, 200) // Small delay after border disappears
-        }, 2000) // Border animation duration (1.8s animation + buffer)
+                      setShowInputField(true)
+                      setTimeout(() => {
+                        setShowButton(true)
+                        // Restart typing animation after button appears
+                        setTimeout(() => {
+                          // Trigger typing by resetting and starting the effect
+                          // The typing will start automatically when showButton is true
+                        }, 500)
+                      }, 300)
+                    }, 1000)
+                  }, 500)
+                }, 600) // Wait for slide-out animation to complete
+              }, 600) // Wait for button click animation (200ms) plus additional delay before hiding
+            }, 200) // Small delay after border disappears
+          }, 2000) // Border animation duration (1.8s animation + buffer)
+        }, 500) // Delay before starting border animation
         // Don't delete text, let the loop restart instead
         return
       } else if (isDeleting && currentIndex > 0) {
