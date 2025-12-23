@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -12,6 +12,22 @@ export default function Home() {
   const pathname = usePathname()
   const language: Language = pathname?.startsWith('/en') ? 'en' : 'fi'
   const t = demoTranslations[language]
+  
+  // Typing animation state
+  const [typedText, setTypedText] = useState('')
+  const [buttonClicked, setButtonClicked] = useState(false)
+  
+  // Button click handler
+  const handleButtonClick = () => {
+    setButtonClicked(true)
+    setTimeout(() => {
+      setButtonClicked(false)
+    }, 200) // Animation duration
+  }
+
+  // Ref to store the button click handler for use in useEffect
+  const handleButtonClickRef = useRef(handleButtonClick)
+  handleButtonClickRef.current = handleButtonClick
 
   const carouselRef = useRef<HTMLDivElement>(null)
   const animationFrameRef = useRef<number>()
@@ -91,6 +107,50 @@ export default function Home() {
     return () => {
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current)
+      }
+    }
+  }, [])
+
+  // Typing animation effect
+  useEffect(() => {
+    const typingText = "Tarvitsen seuraavat materiaalit pihan kunnostukseen: 10 m³ multaa, 200 m² siirtonurmea, 50 kg lannoitetta ja 20 kpl kukkia."
+    let currentIndex = 0
+    let isDeleting = false
+    let timeoutId: NodeJS.Timeout
+
+    const typeText = () => {
+      if (!isDeleting && currentIndex < typingText.length) {
+        // Typing forward
+        setTypedText(typingText.slice(0, currentIndex + 1))
+        currentIndex++
+        timeoutId = setTimeout(typeText, 50) // Typing speed
+      } else if (!isDeleting && currentIndex === typingText.length) {
+        // Text is complete, animate button click
+        handleButtonClickRef.current?.()
+        // Pause at end before deleting
+        timeoutId = setTimeout(() => {
+          isDeleting = true
+          typeText()
+        }, 3000) // Wait 3 seconds before deleting
+      } else if (isDeleting && currentIndex > 0) {
+        // Deleting backward
+        currentIndex--
+        setTypedText(typingText.slice(0, currentIndex))
+        timeoutId = setTimeout(typeText, 30) // Deleting speed (faster)
+      } else {
+        // Finished deleting, restart
+        isDeleting = false
+        currentIndex = 0
+        timeoutId = setTimeout(typeText, 500) // Brief pause before restart
+      }
+    }
+
+    // Start typing animation
+    timeoutId = setTimeout(typeText, 1000) // Initial delay
+
+    return () => {
+      if (timeoutId) {
+        clearTimeout(timeoutId)
       }
     }
   }, [])
@@ -219,10 +279,12 @@ export default function Home() {
             />
             {/* Glassmorphic Text Input Field */}
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl px-4 z-10">
-              <input
-                type="text"
-                placeholder="Search..."
-                className="w-full px-8 py-6 text-lg rounded-2xl text-gray-900 placeholder-gray-700 font-medium focus:outline-none transition-all duration-300"
+              <textarea
+                value={typedText}
+                readOnly
+                tabIndex={-1}
+                rows={4}
+                className="w-full px-8 py-6 text-lg rounded-2xl text-gray-900 placeholder-gray-700 font-medium focus:outline-none cursor-default pointer-events-none transition-all duration-300 resize-none"
                 style={{
                   backgroundColor: 'rgba(255, 255, 255, 0.3)',
                   backdropFilter: 'blur(8px) saturate(180%)',
@@ -231,6 +293,21 @@ export default function Home() {
                   boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.15)',
                 }}
               />
+              {/* Submit Button */}
+              <div className="mt-4 flex justify-end">
+                <button
+                  disabled
+                  tabIndex={-1}
+                  className={`bg-white text-gray-900 px-6 py-2.5 rounded-full font-semibold text-base transition-all duration-200 cursor-default pointer-events-none ${
+                    buttonClicked ? 'scale-90' : 'scale-100'
+                  }`}
+                  style={{
+                    boxShadow: '0 4px 16px 0 rgba(0, 0, 0, 0.1)',
+                  }}
+                >
+                  Lähetä
+                </button>
+              </div>
             </div>
           </div>
         </div>
