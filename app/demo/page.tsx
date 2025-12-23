@@ -361,7 +361,7 @@ export default function Home() {
                           rx={rx}
                           ry={rx}
                           fill="none"
-                          stroke="#10b981"
+                          stroke="white"
                           strokeWidth="2.5"
                           strokeDasharray={`0 ${perimeter + maxLineLength}`}
                           strokeDashoffset={0}
