@@ -22,6 +22,7 @@ export default function Home() {
   const [showTitle, setShowTitle] = useState(false)
   const [showInputField, setShowInputField] = useState(false)
   const [showButton, setShowButton] = useState(false)
+  const cardRef = useRef<HTMLDivElement>(null)
   
   // Button click handler
   const handleButtonClick = () => {
@@ -125,19 +126,42 @@ export default function Home() {
     }
   }, [showBorderAnimation])
 
-  // Title and input field animation sequence
+  // Title and input field animation sequence - triggered on scroll
   useEffect(() => {
-    // Show title immediately
-    setShowTitle(true)
-    // Show input field after 1 second delay
-    setTimeout(() => {
-      setShowInputField(true)
-      // Show button shortly after input field
-      setTimeout(() => {
-        setShowButton(true)
-      }, 300)
-    }, 1000)
-  }, [])
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !showTitle) {
+            // Show title immediately when card is visible
+            setShowTitle(true)
+            // Show input field after 1 second delay
+            setTimeout(() => {
+              setShowInputField(true)
+              // Show button shortly after input field
+              setTimeout(() => {
+                setShowButton(true)
+              }, 300)
+            }, 1000)
+            // Unobserve after triggering to prevent re-triggering
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      {
+        threshold: 0.3, // Trigger when 30% of the card is visible
+      }
+    )
+
+    if (cardRef.current) {
+      observer.observe(cardRef.current)
+    }
+
+    return () => {
+      if (cardRef.current) {
+        observer.unobserve(cardRef.current)
+      }
+    }
+  }, [showTitle])
 
   // Typing animation effect
   useEffect(() => {
@@ -306,7 +330,7 @@ export default function Home() {
       {/* Windows 11 Wallpaper Card Section */}
       <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div className="bg-white rounded-3xl relative">
+          <div ref={cardRef} className="bg-white rounded-3xl relative">
             <img 
               src="/windows11_wallpaper.jpg" 
               alt="Windows 11 Wallpaper" 
