@@ -208,6 +208,34 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Windows 11 Wallpaper Card Section */}
+      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="bg-white rounded-3xl relative">
+            <img 
+              src="/windows11_wallpaper.jpg" 
+              alt="Windows 11 Wallpaper" 
+              className="w-full h-auto rounded-3xl max-h-[700px] object-cover"
+            />
+            {/* Glassmorphic Text Input Field */}
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl px-4 z-10">
+              <input
+                type="text"
+                placeholder="Search..."
+                className="w-full px-8 py-6 text-lg rounded-2xl text-gray-900 placeholder-gray-700 font-medium focus:outline-none transition-all duration-300"
+                style={{
+                  backgroundColor: 'rgba(255, 255, 255, 0.3)',
+                  backdropFilter: 'blur(8px) saturate(180%)',
+                  WebkitBackdropFilter: 'blur(8px) saturate(180%)',
+                  border: '1px solid rgba(255, 255, 255, 0.5)',
+                  boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.15)',
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Testimonials Section */}
       <section className="w-full pt-8 pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
