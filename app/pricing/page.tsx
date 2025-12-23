@@ -44,9 +44,11 @@ export default function Pricing() {
               <ul className="space-y-4 mb-8 flex-grow">
                 {t.plans.free.features.map((feature, index) => (
                   <li key={index} className="flex items-start gap-3">
-                    <svg className="w-6 h-6 text-black flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
+                    <div className="w-6 h-6 rounded-full bg-black flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
                     <span className="text-black font-light">{feature}</span>
                   </li>
                 ))}
@@ -113,9 +115,11 @@ export default function Pricing() {
               <ul className="space-y-4 mb-8 flex-grow relative z-10">
                 {t.plans.standard.features.map((feature, index) => (
                   <li key={index} className="flex items-start gap-3">
-                    <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
+                    <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <svg className="w-4 h-4 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
                     <span className="text-white font-light">{feature}</span>
                   </li>
                 ))}
@@ -159,9 +163,11 @@ export default function Pricing() {
               <ul className="space-y-4 mb-8 flex-grow relative z-10">
                 {t.plans.premium.features.map((feature, index) => (
                   <li key={index} className="flex items-start gap-3">
-                    <svg className="w-6 h-6 text-white flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
+                    <div className="w-6 h-6 rounded-full bg-white flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <svg className="w-4 h-4 text-purple-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
                     <span className="text-white font-light">{feature}</span>
                   </li>
                 ))}
