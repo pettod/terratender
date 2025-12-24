@@ -26,7 +26,11 @@ export default function Home() {
   const [currentStep, setCurrentStep] = useState(1) // Track which step we're on
   const [showStep2Title, setShowStep2Title] = useState(false)
   const [showStep2Image, setShowStep2Image] = useState(false)
+  const [hideStep2ToLeft, setHideStep2ToLeft] = useState(false)
+  const [showStep3Title, setShowStep3Title] = useState(false)
+  const [hideStep3ToLeft, setHideStep3ToLeft] = useState(false)
   const cardRef = useRef<HTMLDivElement>(null)
+  const hasInitialAnimationRun = useRef(false)
   
   // Button click handler
   const handleButtonClick = () => {
@@ -130,12 +134,16 @@ export default function Home() {
     }
   }, [showBorderAnimation])
 
-  // Title and input field animation sequence - triggered on scroll
+  // Title and input field animation sequence - triggered on scroll (only for initial load)
   useEffect(() => {
+    // Only use observer for the first round, after that use manual restart logic
+    if (hasInitialAnimationRun.current) return
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && !showTitle) {
+          if (entry.isIntersecting && !showTitle && !hasInitialAnimationRun.current) {
+            hasInitialAnimationRun.current = true
             // Show title immediately when card is visible
             setShowTitle(true)
             // Show input field after 1 second delay
@@ -212,6 +220,59 @@ export default function Home() {
                     // Show step 2 image from below after a short delay
                     setTimeout(() => {
                       setShowStep2Image(true)
+                      // After step 2 is fully shown, wait a bit then transition to step 3
+                      setTimeout(() => {
+                        // Hide step 2 to the left
+                        setHideStep2ToLeft(true)
+                        // After slide-out animation completes, transition to step 3
+                        setTimeout(() => {
+                          // Reset step 2 elements
+                          setHideStep2ToLeft(false)
+                          setShowStep2Title(false)
+                          setShowStep2Image(false)
+                          // Transition to step 3
+                          setCurrentStep(3)
+                          // Wait for transform to complete reset
+                          setTimeout(() => {
+                            // Show step 3 title from top
+                            setShowStep3Title(true)
+                            // After step 3 title is shown, wait then slide left and restart loop
+                            setTimeout(() => {
+                              // Hide step 3 to the left
+                              setHideStep3ToLeft(true)
+                              // After slide-out animation completes, restart from step 1
+                              setTimeout(() => {
+                                // Reset all states
+                                setHideStep3ToLeft(false)
+                                setShowStep3Title(false)
+                                setCurrentStep(1)
+                                setShowTitle(false)
+                                setShowInputField(false)
+                                setShowButton(false)
+                                setTypedText('')
+                                setButtonClicked(false)
+                                setShowBorderAnimation(false)
+                                setHideToLeft(false)
+                                // Reset step 2 states
+                                setShowStep2Title(false)
+                                setShowStep2Image(false)
+                                setHideStep2ToLeft(false)
+                                // Wait for transform to complete reset
+                                setTimeout(() => {
+                                  // Restart the sequence - title will appear from top
+                                  setShowTitle(true)
+                                  setTimeout(() => {
+                                    setShowInputField(true)
+                                    setTimeout(() => {
+                                      setShowButton(true)
+                                    }, 300)
+                                  }, 1000)
+                                }, 550) // Wait for transition to complete (500ms) plus buffer
+                              }, 600) // Wait for slide-out animation to complete
+                            }, 2000) // Wait 2 seconds after step 3 title appears
+                          }, 550) // Wait for transition to complete (500ms) plus buffer
+                        }, 600) // Wait for slide-out animation to complete
+                      }, 3000) // Wait 3 seconds after step 2 image appears
                     }, 500)
                   }, 550) // Wait for transition to complete (500ms) plus buffer
                 }, 600) // Wait for slide-out animation to complete
@@ -498,11 +559,13 @@ export default function Home() {
             {/* Step 2: Title */}
             {currentStep === 2 && (
               <div 
-                className={`absolute top-20 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showStep2Title ? 'opacity-100' : 'opacity-0'}`}
+                className={`absolute top-20 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showStep2Title && !hideStep2ToLeft ? 'opacity-100' : 'opacity-0'}`}
                 style={{
-                  transform: showStep2Title 
-                    ? 'translate(-50%, 0)' 
-                    : 'translate(-50%, -100px)'
+                  transform: hideStep2ToLeft 
+                    ? 'translate(-150%, 0)' 
+                    : showStep2Title 
+                      ? 'translate(-50%, 0)' 
+                      : 'translate(-50%, -100px)'
                 }}
               >
                 <h3 className="text-white text-4xl md:text-5xl font-bold text-center">
@@ -514,11 +577,13 @@ export default function Home() {
             {/* Step 2: Map Image */}
             {currentStep === 2 && (
               <div 
-                className={`absolute top-3/4 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showStep2Image ? 'opacity-100' : 'opacity-0'}`}
+                className={`absolute top-3/4 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showStep2Image && !hideStep2ToLeft ? 'opacity-100' : 'opacity-0'}`}
                 style={{
-                  transform: showStep2Image 
-                    ? 'translate(-50%, -330px)' 
-                    : 'translate(-50%, 200px)'
+                  transform: hideStep2ToLeft 
+                    ? 'translate(-150%, -330px)' 
+                    : showStep2Image 
+                      ? 'translate(-50%, -330px)' 
+                      : 'translate(-50%, 200px)'
                 }}
               >
                 <div className="relative w-full mx-auto">
@@ -707,6 +772,24 @@ export default function Home() {
                     </>
                   )}
                 </div>
+              </div>
+            )}
+            
+            {/* Step 3: Title */}
+            {currentStep === 3 && (
+              <div 
+                className={`absolute top-20 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showStep3Title && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
+                style={{
+                  transform: hideStep3ToLeft 
+                    ? 'translate(-150%, 0)' 
+                    : showStep3Title 
+                      ? 'translate(-50%, 0)' 
+                      : 'translate(-50%, -100px)'
+                }}
+              >
+                <h3 className="text-white text-4xl md:text-5xl font-bold text-center whitespace-nowrap">
+                  3. Automaattinen kilpailutus
+                </h3>
               </div>
             )}
           </div>
