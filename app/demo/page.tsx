@@ -29,6 +29,7 @@ export default function Home() {
   const [hideStep2ToLeft, setHideStep2ToLeft] = useState(false)
   const [showStep3Title, setShowStep3Title] = useState(false)
   const [hideStep3ToLeft, setHideStep3ToLeft] = useState(false)
+  const [showStep3Images, setShowStep3Images] = useState(false)
   const cardRef = useRef<HTMLDivElement>(null)
   const hasInitialAnimationRun = useRef(false)
   
@@ -236,6 +237,10 @@ export default function Home() {
                           setTimeout(() => {
                             // Show step 3 title from top
                             setShowStep3Title(true)
+                            // Show seller images after title appears
+                            setTimeout(() => {
+                              setShowStep3Images(true)
+                            }, 500)
                             // After step 3 title is shown, wait then slide left and restart loop
                             setTimeout(() => {
                               // Hide step 3 to the left
@@ -245,6 +250,7 @@ export default function Home() {
                                 // Reset all states
                                 setHideStep3ToLeft(false)
                                 setShowStep3Title(false)
+                                setShowStep3Images(false)
                                 setCurrentStep(1)
                                 setShowTitle(false)
                                 setShowInputField(false)
@@ -790,6 +796,45 @@ export default function Home() {
                 <h3 className="text-white text-4xl md:text-5xl font-bold text-center whitespace-nowrap">
                   3. Automaattinen kilpailutus
                 </h3>
+              </div>
+            )}
+            
+            {/* Step 3: Seller Images */}
+            {currentStep === 3 && (
+              <div 
+                className={`absolute top-1/2 left-1/2 z-10 transition-all duration-500 ${showStep3Images && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
+                style={{
+                  transform: hideStep3ToLeft 
+                    ? 'translate(150%, -50%)' 
+                    : showStep3Images
+                      ? 'translate(20%, -50%)'
+                      : 'translate(20%, -50%) translateX(100px)'
+                }}
+              >
+                <div className="flex flex-col gap-4">
+                  {[
+                    { color: 'green', label: 'Seller A' },
+                    { color: 'yellow', label: 'Seller B' },
+                    { color: 'red', label: 'Seller C' }
+                  ].map((seller, index) => (
+                    <div
+                      key={index}
+                      className={`transition-all duration-500 ${showStep3Images ? 'opacity-100' : 'opacity-0'}`}
+                      style={{
+                        transform: showStep3Images 
+                          ? 'translateX(0) scale(1)' 
+                          : 'translateX(50px) scale(0.8)',
+                        transitionDelay: `${index * 150}ms`
+                      }}
+                    >
+                      <img 
+                        src={`/seller_${seller.color}_transparent.png`}
+                        alt={seller.label}
+                        className="w-40 h-40 object-contain"
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </div>
