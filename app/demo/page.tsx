@@ -178,9 +178,9 @@ export default function Home() {
         // Typing forward
         setTypedText(typingText.slice(0, currentIndex + 1))
         currentIndex++
-        timeoutId = setTimeout(typeText, 50) // Typing speed
+        timeoutId = setTimeout(typeText, 30) // Typing speed (faster)
       } else if (!isDeleting && currentIndex === typingText.length) {
-        // Text is complete, wait 500ms before starting border animation
+        // Text is complete, wait 800ms before starting border animation
         setTimeout(() => {
           setShowBorderAnimation(true)
           // After border animation completes, animate button click
@@ -224,7 +224,7 @@ export default function Home() {
               }, 600) // Wait for button click animation (200ms) plus additional delay before hiding
             }, 200) // Small delay after border disappears
           }, 2000) // Border animation duration (1.8s animation + buffer)
-        }, 500) // Delay before starting border animation
+        }, 800) // Delay before starting border animation
         // Don't delete text, let the loop restart instead
         return
       } else if (isDeleting && currentIndex > 0) {
@@ -403,7 +403,7 @@ export default function Home() {
                 readOnly
                 tabIndex={-1}
                 rows={4}
-                className="w-full px-8 py-6 text-lg rounded-2xl text-white placeholder-gray-300 font-medium focus:outline-none cursor-default pointer-events-none transition-all duration-300 resize-none"
+                className="w-full px-8 py-6 text-lg rounded-2xl text-white placeholder-gray-300 font-light focus:outline-none cursor-default pointer-events-none transition-all duration-300 resize-none"
                 style={{
                   backgroundColor: 'rgba(255, 255, 255, 0.3)',
                   backdropFilter: 'blur(8px) saturate(180%)',
