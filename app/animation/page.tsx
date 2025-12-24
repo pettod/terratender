@@ -20,6 +20,7 @@ export default function AnimationPage() {
   const [showStep3Title, setShowStep3Title] = useState(false)
   const [hideStep3ToLeft, setHideStep3ToLeft] = useState(false)
   const [showStep3Images, setShowStep3Images] = useState(false)
+  const [showStep3Document, setShowStep3Document] = useState(false)
   const cardRef = useRef<HTMLDivElement>(null)
   const hasInitialAnimationRun = useRef(false)
   
@@ -126,9 +127,13 @@ export default function AnimationPage() {
                           setTimeout(() => {
                             // Show step 3 title from top
                             setShowStep3Title(true)
-                            // Show seller images after title appears
+                            // Show document after title appears
                             setTimeout(() => {
-                              setShowStep3Images(true)
+                              setShowStep3Document(true)
+                              // Show seller images after document appears
+                              setTimeout(() => {
+                                setShowStep3Images(true)
+                              }, 300)
                             }, 500)
                             // After step 3 title is shown, wait then slide left and restart loop
                             setTimeout(() => {
@@ -139,6 +144,7 @@ export default function AnimationPage() {
                                 // Reset all states
                                 setHideStep3ToLeft(false)
                                 setShowStep3Title(false)
+                                setShowStep3Document(false)
                                 setShowStep3Images(false)
                                 setCurrentStep(1)
                                 setShowTitle(false)
@@ -572,6 +578,42 @@ export default function AnimationPage() {
               <h3 className="text-white text-4xl md:text-5xl font-bold text-center whitespace-nowrap">
                 3. Automaattinen kilpailutus
               </h3>
+            </div>
+          )}
+          
+          {/* Step 3: Document Box */}
+          {currentStep === 3 && (
+            <div 
+              className={`absolute top-1/2 left-1/2 z-10 transition-all duration-500 ${showStep3Document && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideStep3ToLeft 
+                  ? 'translate(-400%, -50%)' 
+                  : showStep3Document
+                    ? 'translate(-150%, -50%)'
+                    : 'translate(-150%, -50%) translateY(100px)'
+              }}
+            >
+              <div
+                className="w-48 px-6 py-8 rounded-2xl"
+                style={{
+                  backgroundColor: 'rgba(255, 255, 255, 0.3)',
+                  backdropFilter: 'blur(8px) saturate(180%)',
+                  WebkitBackdropFilter: 'blur(8px) saturate(180%)',
+                  border: '1px solid rgba(255, 255, 255, 0.5)',
+                  boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.15)',
+                }}
+              >
+                <h4 className="text-white text-xl font-semibold mb-6 text-center">Tarjouspyyntö</h4>
+                <div className="space-y-3">
+                  {[1, 2, 3].map((i) => (
+                    <div
+                      key={i}
+                      className="h-1 bg-white/40 rounded"
+                      style={{ width: '100%' }}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
           )}
           
