@@ -1,0 +1,621 @@
+'use client'
+
+import { useRef, useEffect, useState } from 'react'
+
+export default function AnimationPage() {
+  // Typing animation state
+  const [typedText, setTypedText] = useState('')
+  const [buttonClicked, setButtonClicked] = useState(false)
+  const [showBorderAnimation, setShowBorderAnimation] = useState(false)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const [buttonSize, setButtonSize] = useState({ width: 0, height: 0 })
+  const [showTitle, setShowTitle] = useState(false)
+  const [showInputField, setShowInputField] = useState(false)
+  const [showButton, setShowButton] = useState(false)
+  const [hideToLeft, setHideToLeft] = useState(false)
+  const [currentStep, setCurrentStep] = useState(1) // Track which step we're on
+  const [showStep2Title, setShowStep2Title] = useState(false)
+  const [showStep2Image, setShowStep2Image] = useState(false)
+  const [hideStep2ToLeft, setHideStep2ToLeft] = useState(false)
+  const [showStep3Title, setShowStep3Title] = useState(false)
+  const [hideStep3ToLeft, setHideStep3ToLeft] = useState(false)
+  const [showStep3Images, setShowStep3Images] = useState(false)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const hasInitialAnimationRun = useRef(false)
+  
+  // Button click handler
+  const handleButtonClick = () => {
+    setButtonClicked(true)
+    setTimeout(() => {
+      setButtonClicked(false)
+    }, 200) // Animation duration
+  }
+
+  // Ref to store the button click handler for use in useEffect
+  const handleButtonClickRef = useRef(handleButtonClick)
+  handleButtonClickRef.current = handleButtonClick
+
+  // Measure button size for border animation
+  useEffect(() => {
+    if (buttonRef.current && showBorderAnimation) {
+      const rect = buttonRef.current.getBoundingClientRect()
+      setButtonSize({ width: rect.width, height: rect.height })
+    }
+  }, [showBorderAnimation])
+
+  // Title and input field animation sequence - start immediately
+  useEffect(() => {
+    // Only use observer for the first round, after that use manual restart logic
+    if (hasInitialAnimationRun.current) return
+
+    // Start animation immediately when component mounts
+    const startAnimation = () => {
+      hasInitialAnimationRun.current = true
+      setShowTitle(true)
+      setTimeout(() => {
+        setShowInputField(true)
+        setTimeout(() => {
+          setShowButton(true)
+        }, 300)
+      }, 1000)
+    }
+
+    // Small delay to ensure component is mounted
+    const timer = setTimeout(startAnimation, 100)
+    return () => clearTimeout(timer)
+  }, [])
+
+  // Typing animation effect
+  useEffect(() => {
+    if (!showButton) return // Don't start typing until button is visible
+    
+    const typingText = "Tarvitsen seuraavat materiaalit pihan kunnostukseen: 10 m³ multaa, 200 m² siirtonurmea, 50 kg lannoitetta ja 20 kpl kukkia."
+    let currentIndex = 0
+    let isDeleting = false
+    let timeoutId: NodeJS.Timeout
+
+    const typeText = () => {
+      if (!isDeleting && currentIndex < typingText.length) {
+        // Typing forward
+        setTypedText(typingText.slice(0, currentIndex + 1))
+        currentIndex++
+        timeoutId = setTimeout(typeText, 30) // Typing speed (faster)
+      } else if (!isDeleting && currentIndex === typingText.length) {
+        // Text is complete, wait 800ms before starting border animation
+        setTimeout(() => {
+          setShowBorderAnimation(true)
+          // After border animation completes, animate button click
+          setTimeout(() => {
+            setShowBorderAnimation(false)
+            setTimeout(() => {
+              handleButtonClickRef.current?.()
+              // Wait for button click animation to complete, then add a slight delay before hiding
+              setTimeout(() => {
+                // Animate title and text field to the left
+                setHideToLeft(true)
+                // After slide-out animation completes, transition to step 2
+                setTimeout(() => {
+                  // Reset step 1 elements
+                  setHideToLeft(false)
+                  setShowTitle(false)
+                  setShowInputField(false)
+                  setShowButton(false)
+                  setTypedText('')
+                  // Transition to step 2
+                  setCurrentStep(2)
+                  // Wait for transform to complete reset
+                  setTimeout(() => {
+                    // Show step 2 title from top
+                    setShowStep2Title(true)
+                    // Show step 2 image from below after a longer delay
+                    setTimeout(() => {
+                      setShowStep2Image(true)
+                      // After step 2 is fully shown, wait longer then transition to step 3
+                      setTimeout(() => {
+                        // Hide step 2 to the left
+                        setHideStep2ToLeft(true)
+                        // After slide-out animation completes, transition to step 3
+                        setTimeout(() => {
+                          // Reset step 2 elements
+                          setHideStep2ToLeft(false)
+                          setShowStep2Title(false)
+                          setShowStep2Image(false)
+                          // Transition to step 3
+                          setCurrentStep(3)
+                          // Wait for transform to complete reset
+                          setTimeout(() => {
+                            // Show step 3 title from top
+                            setShowStep3Title(true)
+                            // Show seller images after title appears
+                            setTimeout(() => {
+                              setShowStep3Images(true)
+                            }, 500)
+                            // After step 3 title is shown, wait then slide left and restart loop
+                            setTimeout(() => {
+                              // Hide step 3 to the left
+                              setHideStep3ToLeft(true)
+                              // After slide-out animation completes, restart from step 1
+                              setTimeout(() => {
+                                // Reset all states
+                                setHideStep3ToLeft(false)
+                                setShowStep3Title(false)
+                                setShowStep3Images(false)
+                                setCurrentStep(1)
+                                setShowTitle(false)
+                                setShowInputField(false)
+                                setShowButton(false)
+                                setTypedText('')
+                                setButtonClicked(false)
+                                setShowBorderAnimation(false)
+                                setHideToLeft(false)
+                                // Reset step 2 states
+                                setShowStep2Title(false)
+                                setShowStep2Image(false)
+                                setHideStep2ToLeft(false)
+                                // Wait for transform to complete reset
+                                setTimeout(() => {
+                                  // Restart the sequence - title will appear from top
+                                  setShowTitle(true)
+                                  setTimeout(() => {
+                                    setShowInputField(true)
+                                    setTimeout(() => {
+                                      setShowButton(true)
+                                    }, 300)
+                                  }, 1000)
+                                }, 550) // Wait for transition to complete (500ms) plus buffer
+                              }, 600) // Wait for slide-out animation to complete
+                            }, 6000) // Wait 6 seconds after step 3 title appears (increased from 2 seconds)
+                          }, 550) // Wait for transition to complete (500ms) plus buffer
+                        }, 600) // Wait for slide-out animation to complete
+                      }, 4000) // Wait 4 seconds after step 2 image appears
+                    }, 1000) // Increased delay between title and map (from 500ms to 1500ms)
+                  }, 550) // Wait for transition to complete (500ms) plus buffer
+                }, 600) // Wait for slide-out animation to complete
+              }, 600) // Wait for button click animation (200ms) plus additional delay before hiding
+            }, 200) // Small delay after border disappears
+          }, 2000) // Border animation duration (1.8s animation + buffer)
+        }, 800) // Delay before starting border animation
+        // Don't delete text, let the loop restart instead
+        return
+      } else if (isDeleting && currentIndex > 0) {
+        // Deleting backward
+        currentIndex--
+        setTypedText(typingText.slice(0, currentIndex))
+        timeoutId = setTimeout(typeText, 30) // Deleting speed (faster)
+      } else {
+        // Finished deleting, restart typing
+        isDeleting = false
+        currentIndex = 0
+        timeoutId = setTimeout(typeText, 500) // Brief pause before restart
+      }
+    }
+
+    // Start typing animation
+    timeoutId = setTimeout(typeText, 1000) // Initial delay
+
+    return () => {
+      if (timeoutId) {
+        clearTimeout(timeoutId)
+      }
+    }
+  }, [showButton])
+
+  return (
+    <main className="min-h-screen bg-white flex items-center justify-center p-4">
+      <div className="w-full max-w-7xl">
+        <div ref={cardRef} className="bg-white rounded-3xl relative">
+          <img 
+            src="/windows11_wallpaper.jpg" 
+            alt="Windows 11 Wallpaper" 
+            className="w-full h-auto rounded-3xl max-h-[700px] object-cover"
+          />
+          {/* Step 1: Title at top of card */}
+          {currentStep === 1 && (
+            <div 
+              className={`absolute top-20 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showTitle && !hideToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideToLeft 
+                  ? 'translate(-150%, 0)' 
+                  : !showTitle
+                    ? 'translate(-50%, -100px)'
+                    : 'translate(-50%, 0)'
+              }}
+            >
+              <h3 className="text-white text-4xl md:text-5xl font-bold text-center">
+                1. Tee tarjouspyyntö
+              </h3>
+            </div>
+          )}
+          {/* Step 1: Glassmorphic Text Input Field */}
+          {currentStep === 1 && (
+            <div 
+              className={`absolute top-1/2 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showInputField && !hideToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideToLeft 
+                  ? 'translate(-150%, -50%)' 
+                  : showInputField 
+                    ? 'translate(-50%, -50%)' 
+                    : 'translate(-50%, 200px)'
+              }}
+            >
+            <textarea
+              value={typedText}
+              readOnly
+              tabIndex={-1}
+              rows={4}
+              className="w-full px-8 py-6 text-lg rounded-2xl text-white placeholder-gray-300 font-light focus:outline-none cursor-default pointer-events-none transition-all duration-300 resize-none"
+              style={{
+                backgroundColor: 'rgba(255, 255, 255, 0.3)',
+                backdropFilter: 'blur(8px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(8px) saturate(180%)',
+                border: '1px solid rgba(255, 255, 255, 0.5)',
+                boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.15)',
+              }}
+            />
+            {/* Submit Button */}
+            <div 
+              className={`mt-4 flex justify-end transition-all duration-500 ${showButton ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: showButton 
+                  ? 'translateY(0)' 
+                  : 'translateY(50px)'
+              }}
+            >
+              <div className="relative inline-block">
+                {showBorderAnimation && buttonSize.width > 0 && buttonSize.height > 0 && (() => {
+                  const borderOffset = 6 // Distance outside the button
+                  const outerWidth = buttonSize.width + (borderOffset * 2)
+                  const outerHeight = buttonSize.height + (borderOffset * 2)
+                  const perimeter = Math.ceil(2 * outerWidth + (Math.PI - 2) * outerHeight)
+                  const rx = outerHeight / 2
+                  const maxLineLength = 60 // Fixed maximum length of the line
+                  
+                  return (
+                    <svg
+                      className="absolute pointer-events-none"
+                      style={{ 
+                        width: outerWidth + 4,
+                        height: outerHeight + 4,
+                        top: -borderOffset - 2,
+                        left: -borderOffset - 2,
+                      } as React.CSSProperties}
+                      viewBox={`0 0 ${outerWidth + 4} ${outerHeight + 4}`}
+                    >
+                      <style>{`
+                        @keyframes borderCircle-${perimeter} {
+                          0% {
+                            stroke-dasharray: 0 ${perimeter + maxLineLength};
+                            stroke-dashoffset: 0;
+                          }
+                          10% {
+                            stroke-dasharray: ${maxLineLength} ${perimeter};
+                            stroke-dashoffset: 0;
+                          }
+                          80% {
+                            stroke-dasharray: ${maxLineLength} ${perimeter};
+                            stroke-dashoffset: -${perimeter};
+                          }
+                          100% {
+                            stroke-dasharray: 0 ${perimeter + maxLineLength};
+                            stroke-dashoffset: -${perimeter};
+                          }
+                        }
+                      `}</style>
+                      <rect
+                        x="2"
+                        y="2"
+                        width={outerWidth}
+                        height={outerHeight}
+                        rx={rx}
+                        ry={rx}
+                        fill="none"
+                        stroke="white"
+                        strokeWidth="2.5"
+                        strokeDasharray={`0 ${perimeter + maxLineLength}`}
+                        strokeDashoffset={0}
+                        style={{
+                          animation: `borderCircle-${perimeter} 1.8s linear forwards`,
+                        }}
+                      />
+                    </svg>
+                  )
+                })()}
+                <button
+                  ref={buttonRef}
+                  disabled
+                  tabIndex={-1}
+                  className={`bg-white text-gray-900 px-6 py-2.5 rounded-full font-semibold text-base transition-all duration-200 cursor-default pointer-events-none relative ${
+                    buttonClicked ? 'scale-90' : 'scale-100'
+                  }`}
+                  style={{
+                    boxShadow: '0 4px 16px 0 rgba(0, 0, 0, 0.1)',
+                  }}
+                >
+                  Lähetä
+                </button>
+              </div>
+            </div>
+            </div>
+          )}
+          
+          {/* Step 2: Title */}
+          {currentStep === 2 && (
+            <div 
+              className={`absolute top-20 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showStep2Title && !hideStep2ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideStep2ToLeft 
+                  ? 'translate(-150%, 0)' 
+                  : showStep2Title 
+                    ? 'translate(-50%, 0)' 
+                    : 'translate(-50%, -100px)'
+              }}
+            >
+              <h3 className="text-white text-4xl md:text-5xl font-bold text-center">
+                2. Markkinakartoitus
+              </h3>
+            </div>
+          )}
+          
+          {/* Step 2: Map Image */}
+          {currentStep === 2 && (
+            <div 
+              className={`absolute top-3/4 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showStep2Image && !hideStep2ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideStep2ToLeft 
+                  ? 'translate(-150%, -330px)' 
+                  : showStep2Image 
+                    ? 'translate(-50%, -330px)' 
+                    : 'translate(-50%, 200px)'
+              }}
+            >
+              <div className="relative w-full mx-auto">
+                <img 
+                  src="/map.png" 
+                  alt="Market Map" 
+                  className="w-full h-auto rounded-2xl"
+                />
+                {/* Map Pins */}
+                {showStep2Image && (
+                  <>
+                    {/* Pin 1 */}
+                    <div 
+                      className="absolute transition-all duration-500"
+                      style={{
+                        top: '28%',
+                        left: '20%',
+                        transform: 'translate(-50%, -100%)',
+                        animation: 'pinAppear 0.5s ease-out 0.7s both'
+                      }}
+                    >
+                      <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0C5.373 0 0 5.373 0 12C0 19.5 12 32 12 32C12 32 24 19.5 24 12C24 5.373 18.627 0 12 0Z" fill="#DC2626"/>
+                        <circle cx="12" cy="12" r="5" fill="#1F2937"/>
+                      </svg>
+                    </div>
+                    {/* Company Box 1 */}
+                    <div 
+                      className="absolute"
+                      style={{
+                        top: '28%',
+                        left: '20%',
+                        transform: 'translate(-50%, calc(-100% - 45px))',
+                        animation: 'priceBoxAppear 0.5s ease-out 0.9s both'
+                      }}
+                    >
+                      <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
+                        <span className="text-gray-900 font-semibold text-sm whitespace-nowrap">Viherpeikko</span>
+                      </div>
+                    </div>
+                    {/* Pin 2 */}
+                    <div 
+                      className="absolute transition-all duration-500"
+                      style={{
+                        top: '45%',
+                        left: '55%',
+                        transform: 'translate(-50%, -100%)',
+                        animation: 'pinAppear 0.5s ease-out 0.9s both'
+                      }}
+                    >
+                      <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0C5.373 0 0 5.373 0 12C0 19.5 12 32 12 32C12 32 24 19.5 24 12C24 5.373 18.627 0 12 0Z" fill="#DC2626"/>
+                        <circle cx="12" cy="12" r="5" fill="#1F2937"/>
+                      </svg>
+                    </div>
+                    {/* Company Box 2 */}
+                    <div 
+                      className="absolute"
+                      style={{
+                        top: '45%',
+                        left: '55%',
+                        transform: 'translate(-50%, calc(-100% - 45px))',
+                        animation: 'priceBoxAppear 0.5s ease-out 1.1s both'
+                      }}
+                    >
+                      <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
+                        <span className="text-gray-900 font-semibold text-sm whitespace-nowrap">Puutarharakennus Kivinen</span>
+                      </div>
+                    </div>
+                    {/* Pin 3 */}
+                    <div 
+                      className="absolute transition-all duration-500"
+                      style={{
+                        top: '60%',
+                        left: '25%',
+                        transform: 'translate(-50%, -100%)',
+                        animation: 'pinAppear 0.5s ease-out 1.1s both'
+                      }}
+                    >
+                      <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0C5.373 0 0 5.373 0 12C0 19.5 12 32 12 32C12 32 24 19.5 24 12C24 5.373 18.627 0 12 0Z" fill="#DC2626"/>
+                        <circle cx="12" cy="12" r="5" fill="#1F2937"/>
+                      </svg>
+                    </div>
+                    {/* Company Box 3 */}
+                    <div 
+                      className="absolute"
+                      style={{
+                        top: '60%',
+                        left: '25%',
+                        transform: 'translate(-50%, calc(-100% - 45px))',
+                        animation: 'priceBoxAppear 0.5s ease-out 1.3s both'
+                      }}
+                    >
+                      <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
+                        <span className="text-gray-900 font-semibold text-sm whitespace-nowrap">Kivikko & Kasvi</span>
+                      </div>
+                    </div>
+                    {/* Pin 4 */}
+                    <div 
+                      className="absolute transition-all duration-500"
+                      style={{
+                        top: '27%',
+                        left: '80%',
+                        transform: 'translate(-50%, -100%)',
+                        animation: 'pinAppear 0.5s ease-out 1.3s both'
+                      }}
+                    >
+                      <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0C5.373 0 0 5.373 0 12C0 19.5 12 32 12 32C12 32 24 19.5 24 12C24 5.373 18.627 0 12 0Z" fill="#DC2626"/>
+                        <circle cx="12" cy="12" r="5" fill="#1F2937"/>
+                      </svg>
+                    </div>
+                    {/* Company Box 4 */}
+                    <div 
+                      className="absolute"
+                      style={{
+                        top: '27%',
+                        left: '80%',
+                        transform: 'translate(-50%, calc(-100% - 45px))',
+                        animation: 'priceBoxAppear 0.5s ease-out 1.5s both'
+                      }}
+                    >
+                      <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
+                        <span className="text-gray-900 font-semibold text-sm whitespace-nowrap">Katrinkukka Helsinki</span>
+                      </div>
+                    </div>
+                    {/* Pin 5 */}
+                    <div 
+                      className="absolute transition-all duration-500"
+                      style={{
+                        top: '80%',
+                        left: '80%',
+                        transform: 'translate(-50%, -100%)',
+                        animation: 'pinAppear 0.5s ease-out 1.5s both'
+                      }}
+                    >
+                      <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0C5.373 0 0 5.373 0 12C0 19.5 12 32 12 32C12 32 24 19.5 24 12C24 5.373 18.627 0 12 0Z" fill="#DC2626"/>
+                        <circle cx="12" cy="12" r="5" fill="#1F2937"/>
+                      </svg>
+                    </div>
+                    {/* Company Box 5 */}
+                    <div 
+                      className="absolute"
+                      style={{
+                        top: '80%',
+                        left: '80%',
+                        transform: 'translate(-50%, calc(-100% - 45px))',
+                        animation: 'priceBoxAppear 0.5s ease-out 1.7s both'
+                      }}
+                    >
+                      <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
+                        <span className="text-gray-900 font-semibold text-sm whitespace-nowrap">Piharakennus Laakso</span>
+                      </div>
+                    </div>
+                    {/* Pin 6 */}
+                    <div 
+                      className="absolute transition-all duration-500"
+                      style={{
+                        top: '90%',
+                        left: '40%',
+                        transform: 'translate(-50%, -100%)',
+                        animation: 'pinAppear 0.5s ease-out 1.7s both'
+                      }}
+                    >
+                      <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 0C5.373 0 0 5.373 0 12C0 19.5 12 32 12 32C12 32 24 19.5 24 12C24 5.373 18.627 0 12 0Z" fill="#DC2626"/>
+                        <circle cx="12" cy="12" r="5" fill="#1F2937"/>
+                      </svg>
+                    </div>
+                    {/* Company Box 6 */}
+                    <div 
+                      className="absolute"
+                      style={{
+                        top: '90%',
+                        left: '40%',
+                        transform: 'translate(-50%, calc(-100% - 45px))',
+                        animation: 'priceBoxAppear 0.5s ease-out 1.9s both'
+                      }}
+                    >
+                      <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
+                        <span className="text-gray-900 font-semibold text-sm whitespace-nowrap">Vihertekniikka Suomi</span>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
+          
+          {/* Step 3: Title */}
+          {currentStep === 3 && (
+            <div 
+              className={`absolute top-20 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showStep3Title && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideStep3ToLeft 
+                  ? 'translate(-150%, 0)' 
+                  : showStep3Title 
+                    ? 'translate(-50%, 0)' 
+                    : 'translate(-50%, -100px)'
+              }}
+            >
+              <h3 className="text-white text-4xl md:text-5xl font-bold text-center whitespace-nowrap">
+                3. Automaattinen kilpailutus
+              </h3>
+            </div>
+          )}
+          
+          {/* Step 3: Seller Images */}
+          {currentStep === 3 && (
+            <div 
+              className={`absolute top-[60%] left-1/2 z-10 transition-all duration-500 ${showStep3Images && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideStep3ToLeft 
+                  ? 'translate(-150%, -55%)' 
+                  : showStep3Images
+                    ? 'translate(100%, -55%)'
+                    : 'translate(100%, -55%) translateX(100px)'
+              }}
+            >
+              <div className="flex flex-col gap-0">
+                {[
+                  { color: 'green', label: 'Seller A' },
+                  { color: 'yellow', label: 'Seller B' },
+                  { color: 'red', label: 'Seller C' }
+                ].map((seller, index) => (
+                  <div
+                    key={index}
+                    className={`transition-all duration-500 ${showStep3Images && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
+                    style={{
+                      transform: showStep3Images 
+                        ? 'translateX(0) scale(1)' 
+                        : 'translateX(50px) scale(0.8)',
+                      transitionDelay: `${index * 150}ms`
+                    }}
+                  >
+                    <img 
+                      src={`/seller_${seller.color}_transparent.png`}
+                      alt={seller.label}
+                      className="w-40 h-40 object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </main>
+  )
+}
+

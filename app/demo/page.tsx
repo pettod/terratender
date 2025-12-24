@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -12,7 +12,7 @@ export default function Home() {
   const pathname = usePathname()
   const language: Language = pathname?.startsWith('/en') ? 'en' : 'fi'
   const t = demoTranslations[language]
-
+  
   const carouselRef = useRef<HTMLDivElement>(null)
   const animationFrameRef = useRef<number>()
   const positionRef = useRef(0)
