@@ -21,7 +21,6 @@ export default function AnimationPage() {
   const [hideStep3ToLeft, setHideStep3ToLeft] = useState(false)
   const [showStep3Images, setShowStep3Images] = useState(false)
   const [showStep3Document, setShowStep3Document] = useState(false)
-  const [showStep3Cards, setShowStep3Cards] = useState(false)
   const cardRef = useRef<HTMLDivElement>(null)
   const hasInitialAnimationRun = useRef(false)
   
@@ -134,10 +133,6 @@ export default function AnimationPage() {
                               // Show seller images after document appears
                               setTimeout(() => {
                                 setShowStep3Images(true)
-                                // Show cards after all elements are visible
-                                setTimeout(() => {
-                                  setShowStep3Cards(true)
-                                }, 500)
                               }, 300)
                             }, 500)
                             // After step 3 title is shown, wait then slide left and restart loop
@@ -151,7 +146,6 @@ export default function AnimationPage() {
                                 setShowStep3Title(false)
                                 setShowStep3Document(false)
                                 setShowStep3Images(false)
-                                setShowStep3Cards(false)
                                 setCurrentStep(1)
                                 setShowTitle(false)
                                 setShowInputField(false)
@@ -590,17 +584,17 @@ export default function AnimationPage() {
           {/* Step 3: Document Box */}
           {currentStep === 3 && (
             <div 
-              className={`absolute top-1/2 left-1/2 z-10 transition-all duration-500 ${showStep3Document && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              className={`absolute top-40 left-1/2 z-10 transition-all duration-500 ${showStep3Document && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
               style={{
                 transform: hideStep3ToLeft 
-                  ? 'translate(-400%, -50%)' 
+                  ? 'translate(-300%, 0)' 
                   : showStep3Document
-                    ? 'translate(-150%, -50%)'
-                    : 'translate(-150%, -50%) translateY(100px)'
+                    ? 'translate(-50%, 0)'
+                    : 'translate(-50%, 100px)'
               }}
             >
               <div
-                className="w-48 px-6 py-8 rounded-2xl"
+                className="w-64 px-6 py-8 rounded-2xl"
                 style={{
                   backgroundColor: 'rgba(255, 255, 255, 0.3)',
                   backdropFilter: 'blur(8px) saturate(180%)',
@@ -622,60 +616,20 @@ export default function AnimationPage() {
               </div>
             </div>
           )}
-
-          {/* Step 3: Glassmorphic Cards - Right side of document */}
-          {currentStep === 3 && (
-            <div 
-              className="absolute top-1/2 left-1/2 z-10"
-              style={{
-                transform: 'translate(-50%, -50%)'
-              }}
-            >
-              {[0, 1, 2].map((index) => (
-                <div
-                  key={index}
-                  className="absolute transition-all duration-500"
-                    style={{
-                      opacity: showStep3Cards && !hideStep3ToLeft ? 1 : 0,
-                      transform: hideStep3ToLeft
-                        ? `translate(calc(-400% + 30px + ${index * 10}px), calc(-50% + ${index * 10}px)) scale(1)`
-                        : showStep3Cards && !hideStep3ToLeft
-                          ? `translate(calc(-150% + 30px + ${index * 10}px), calc(-50% + ${index * 10}px)) scale(1)`
-                          : `translate(calc(-150% + 30px), calc(-50% + ${index * 20}px)) scale(0.8)`,
-                      transitionDelay: showStep3Cards ? `${index * 100}ms` : '0ms',
-                      zIndex: 10 + index
-                    }}
-                >
-                  <div
-                    className="w-20 px-3 py-4 rounded-xl"
-                    style={{
-                      backgroundColor: 'rgba(255, 255, 255, 0.3)',
-                      backdropFilter: 'blur(8px) saturate(180%)',
-                      WebkitBackdropFilter: 'blur(8px) saturate(180%)',
-                      border: '1px solid rgba(255, 255, 255, 0.5)',
-                      boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.15)',
-                    }}
-                  >
-                    <p className="text-white text-sm font-medium text-center">Hinta?</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
           
           {/* Step 3: Seller Images */}
           {currentStep === 3 && (
             <div 
-              className={`absolute top-[60%] left-1/2 z-10 transition-all duration-500 ${showStep3Images && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              className={`absolute bottom-20 left-1/2 z-10 transition-all duration-500 ${showStep3Images && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
               style={{
                 transform: hideStep3ToLeft 
-                  ? 'translate(-150%, -55%)' 
+                  ? 'translate(-150%, 0)' 
                   : showStep3Images
-                    ? 'translate(100%, -55%)'
-                    : 'translate(100%, -55%) translateX(100px)'
+                    ? 'translate(-50%, 0)'
+                    : 'translate(-50%, 100px)'
               }}
             >
-              <div className="flex flex-col gap-0">
+              <div className="flex flex-row gap-8 items-center justify-center">
                 {[
                   { color: 'green', label: 'Seller A' },
                   { color: 'yellow', label: 'Seller B' },
@@ -686,8 +640,8 @@ export default function AnimationPage() {
                     className={`transition-all duration-500 ${showStep3Images && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
                     style={{
                       transform: showStep3Images 
-                        ? 'translateX(0) scale(1)' 
-                        : 'translateX(50px) scale(0.8)',
+                        ? 'translateY(0) scale(1)' 
+                        : 'translateY(50px) scale(0.8)',
                       transitionDelay: `${index * 150}ms`
                     }}
                   >
