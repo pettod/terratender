@@ -164,7 +164,7 @@ export default function AnimationPage() {
                                   }, 1000)
                                 }, 550) // Wait for transition to complete (500ms) plus buffer
                               }, 600) // Wait for slide-out animation to complete
-                            }, 2000) // Wait 2 seconds after step 3 title appears
+                            }, 6000) // Wait 6 seconds after step 3 title appears (increased from 2 seconds)
                           }, 550) // Wait for transition to complete (500ms) plus buffer
                         }, 600) // Wait for slide-out animation to complete
                       }, 4000) // Wait 4 seconds after step 2 image appears
@@ -578,16 +578,16 @@ export default function AnimationPage() {
           {/* Step 3: Seller Images */}
           {currentStep === 3 && (
             <div 
-              className={`absolute top-1/2 left-1/2 z-10 transition-all duration-500 ${showStep3Images && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              className={`absolute top-[60%] left-1/2 z-10 transition-all duration-500 ${showStep3Images && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
               style={{
                 transform: hideStep3ToLeft 
-                  ? 'translate(150%, -50%)' 
+                  ? 'translate(-150%, -55%)' 
                   : showStep3Images
-                    ? 'translate(20%, -50%)'
-                    : 'translate(20%, -50%) translateX(100px)'
+                    ? 'translate(100%, -55%)'
+                    : 'translate(100%, -55%) translateX(100px)'
               }}
             >
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-0">
                 {[
                   { color: 'green', label: 'Seller A' },
                   { color: 'yellow', label: 'Seller B' },
@@ -595,7 +595,7 @@ export default function AnimationPage() {
                 ].map((seller, index) => (
                   <div
                     key={index}
-                    className={`transition-all duration-500 ${showStep3Images ? 'opacity-100' : 'opacity-0'}`}
+                    className={`transition-all duration-500 ${showStep3Images && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
                     style={{
                       transform: showStep3Images 
                         ? 'translateX(0) scale(1)' 
