@@ -514,14 +514,14 @@ export default function Home() {
             {/* Step 2: Map Image */}
             {currentStep === 2 && (
               <div 
-                className={`absolute top-1/2 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showStep2Image ? 'opacity-100' : 'opacity-0'}`}
+                className={`absolute top-3/4 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showStep2Image ? 'opacity-100' : 'opacity-0'}`}
                 style={{
                   transform: showStep2Image 
-                    ? 'translate(-50%, -50%)' 
+                    ? 'translate(-50%, -330px)' 
                     : 'translate(-50%, 200px)'
                 }}
               >
-                <div className="relative w-4/5 mx-auto">
+                <div className="relative w-full mx-auto">
                   <img 
                     src="/map.png" 
                     alt="Market Map" 
