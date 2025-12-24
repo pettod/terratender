@@ -58,3 +58,28 @@
   z-index: 1;
 }
 
+@keyframes pinAppear {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -100%) scale(0);
+  }
+  50% {
+    transform: translate(-50%, -100%) scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+
+@keyframes priceBoxAppear {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 25px)) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, calc(-100% - 45px)) scale(1);
+  }
+}
+
