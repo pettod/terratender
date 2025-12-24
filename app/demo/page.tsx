@@ -217,10 +217,10 @@ export default function Home() {
                   setTimeout(() => {
                     // Show step 2 title from top
                     setShowStep2Title(true)
-                    // Show step 2 image from below after a short delay
+                    // Show step 2 image from below after a longer delay
                     setTimeout(() => {
                       setShowStep2Image(true)
-                      // After step 2 is fully shown, wait a bit then transition to step 3
+                      // After step 2 is fully shown, wait longer then transition to step 3
                       setTimeout(() => {
                         // Hide step 2 to the left
                         setHideStep2ToLeft(true)
@@ -272,8 +272,8 @@ export default function Home() {
                             }, 2000) // Wait 2 seconds after step 3 title appears
                           }, 550) // Wait for transition to complete (500ms) plus buffer
                         }, 600) // Wait for slide-out animation to complete
-                      }, 3000) // Wait 3 seconds after step 2 image appears
-                    }, 500)
+                      }, 4000) // Wait 4 seconds after step 2 image appears
+                    }, 1000) // Increased delay between title and map (from 500ms to 1500ms)
                   }, 550) // Wait for transition to complete (500ms) plus buffer
                 }, 600) // Wait for slide-out animation to complete
               }, 600) // Wait for button click animation (200ms) plus additional delay before hiding
@@ -602,7 +602,7 @@ export default function Home() {
                           top: '28%',
                           left: '20%',
                           transform: 'translate(-50%, -100%)',
-                          animation: 'pinAppear 0.5s ease-out 0.3s both'
+                          animation: 'pinAppear 0.5s ease-out 0.7s both'
                         }}
                       >
                         <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -617,7 +617,7 @@ export default function Home() {
                           top: '28%',
                           left: '20%',
                           transform: 'translate(-50%, calc(-100% - 45px))',
-                          animation: 'priceBoxAppear 0.5s ease-out 0.5s both'
+                          animation: 'priceBoxAppear 0.5s ease-out 0.9s both'
                         }}
                       >
                         <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
@@ -631,7 +631,7 @@ export default function Home() {
                           top: '45%',
                           left: '55%',
                           transform: 'translate(-50%, -100%)',
-                          animation: 'pinAppear 0.5s ease-out 0.5s both'
+                          animation: 'pinAppear 0.5s ease-out 0.9s both'
                         }}
                       >
                         <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -646,7 +646,7 @@ export default function Home() {
                           top: '45%',
                           left: '55%',
                           transform: 'translate(-50%, calc(-100% - 45px))',
-                          animation: 'priceBoxAppear 0.5s ease-out 0.7s both'
+                          animation: 'priceBoxAppear 0.5s ease-out 1.1s both'
                         }}
                       >
                         <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
@@ -660,7 +660,7 @@ export default function Home() {
                           top: '60%',
                           left: '25%',
                           transform: 'translate(-50%, -100%)',
-                          animation: 'pinAppear 0.5s ease-out 0.7s both'
+                          animation: 'pinAppear 0.5s ease-out 1.1s both'
                         }}
                       >
                         <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -675,7 +675,7 @@ export default function Home() {
                           top: '60%',
                           left: '25%',
                           transform: 'translate(-50%, calc(-100% - 45px))',
-                          animation: 'priceBoxAppear 0.5s ease-out 0.9s both'
+                          animation: 'priceBoxAppear 0.5s ease-out 1.3s both'
                         }}
                       >
                         <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
@@ -689,7 +689,7 @@ export default function Home() {
                           top: '27%',
                           left: '80%',
                           transform: 'translate(-50%, -100%)',
-                          animation: 'pinAppear 0.5s ease-out 0.9s both'
+                          animation: 'pinAppear 0.5s ease-out 1.3s both'
                         }}
                       >
                         <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -704,7 +704,7 @@ export default function Home() {
                           top: '27%',
                           left: '80%',
                           transform: 'translate(-50%, calc(-100% - 45px))',
-                          animation: 'priceBoxAppear 0.5s ease-out 1.1s both'
+                          animation: 'priceBoxAppear 0.5s ease-out 1.5s both'
                         }}
                       >
                         <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
@@ -718,7 +718,7 @@ export default function Home() {
                           top: '80%',
                           left: '80%',
                           transform: 'translate(-50%, -100%)',
-                          animation: 'pinAppear 0.5s ease-out 1.1s both'
+                          animation: 'pinAppear 0.5s ease-out 1.5s both'
                         }}
                       >
                         <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -733,7 +733,7 @@ export default function Home() {
                           top: '80%',
                           left: '80%',
                           transform: 'translate(-50%, calc(-100% - 45px))',
-                          animation: 'priceBoxAppear 0.5s ease-out 1.3s both'
+                          animation: 'priceBoxAppear 0.5s ease-out 1.7s both'
                         }}
                       >
                         <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
@@ -747,7 +747,7 @@ export default function Home() {
                           top: '90%',
                           left: '40%',
                           transform: 'translate(-50%, -100%)',
-                          animation: 'pinAppear 0.5s ease-out 1.5s both'
+                          animation: 'pinAppear 0.5s ease-out 1.7s both'
                         }}
                       >
                         <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -762,7 +762,7 @@ export default function Home() {
                           top: '90%',
                           left: '40%',
                           transform: 'translate(-50%, calc(-100% - 45px))',
-                          animation: 'priceBoxAppear 0.5s ease-out 1.7s both'
+                          animation: 'priceBoxAppear 0.5s ease-out 1.9s both'
                         }}
                       >
                         <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
