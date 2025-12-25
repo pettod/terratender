@@ -7,7 +7,7 @@ export const pricingTranslations = {
     plans: {
       free: {
         name: 'Free',
-        description: 'Liity alustaan ja aloita tarjouksien vastaanotto',
+        description: 'Liity alustaan ja vastaanota tarjouspyyntöjä',
         features: [
           'Pääsy laajaan asiakasverkostoon',
           'Keskitetty myyntikanava viheralan tarpeisiin',
@@ -52,7 +52,7 @@ export const pricingTranslations = {
     plans: {
       free: {
         name: 'Free',
-        description: 'Join the platform and start receiving quotes',
+        description: 'Join the platform and receive quote requests',
         features: [
           'Access to a wide customer network',
           'Centralized sales channel for landscaping needs',
