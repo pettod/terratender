@@ -3,7 +3,7 @@ import { type Language } from './demo'
 export const pricingTranslations = {
   fi: {
     title: 'Hinnasto',
-    subtitle: 'TerraTender veloittaa liittymismaksun alustalla myyviltä osapuolilta',
+    subtitle: 'TerraTender tarjoaa erilaisia etuja alustalla myyville osapuolille',
     plans: {
       free: {
         name: 'Free',
@@ -48,7 +48,7 @@ export const pricingTranslations = {
   },
   en: {
     title: 'Pricing',
-    subtitle: 'TerraTender charges a membership fee from sellers on the platform',
+    subtitle: 'TerraTender offers different benefits to sellers on the platform',
     plans: {
       free: {
         name: 'Free',
