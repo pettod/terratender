@@ -78,7 +78,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href={getLocalizedPath('/contact', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                <Link href={getLocalizedPath('/contact-us', language)} className="text-green-100 hover:text-white transition-colors text-sm">
                   {t.footer.contact}
                 </Link>
               </li>
