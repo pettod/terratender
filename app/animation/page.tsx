@@ -20,6 +20,10 @@ export default function AnimationPage() {
   const [showStep3Title, setShowStep3Title] = useState(false)
   const [hideStep3ToLeft, setHideStep3ToLeft] = useState(false)
   const [showStep3Images, setShowStep3Images] = useState(false)
+  const [showStep3Document, setShowStep3Document] = useState(false)
+  const [activePrices, setActivePrices] = useState<Array<{id: number, seller: 'green' | 'yellow' | 'red', price: number, y: number, opacity: number}>>([])
+  const [lowestPrice, setLowestPrice] = useState<number | null>(null)
+  const priceIdCounter = useRef(0)
   const cardRef = useRef<HTMLDivElement>(null)
   const hasInitialAnimationRun = useRef(false)
   
@@ -42,6 +46,88 @@ export default function AnimationPage() {
       setButtonSize({ width: rect.width, height: rect.height })
     }
   }, [showBorderAnimation])
+
+  // Price throwing animation for step 3
+  useEffect(() => {
+    if (!showStep3Images || currentStep !== 3) {
+      setActivePrices([])
+      setLowestPrice(null)
+      return
+    }
+
+    // Price sequence in order
+    const initialDelay = 1000 // Delay before first price is thrown
+    const priceSequence: Array<{seller: 'green' | 'yellow' | 'red', price: number, delay: number}> = [
+      { seller: 'green', price: 8100, delay: 800 },
+      { seller: 'yellow', price: 5700, delay: 3000 },
+      { seller: 'red', price: 6300, delay: 5200 },
+      { seller: 'green', price: 5500, delay: 7400 },
+      { seller: 'red', price: 5400, delay: 9600 },
+      { seller: 'yellow', price: 5400, delay: 11800 },
+      { seller: 'green', price: 5300, delay: 14000 },
+    ]
+
+    const timeouts: NodeJS.Timeout[] = []
+
+    priceSequence.forEach((item) => {
+      const timeout = setTimeout(() => {
+        const id = priceIdCounter.current++
+        const newPrice = {
+          id,
+          seller: item.seller,
+          price: item.price,
+          y: 0,
+          opacity: 1
+        }
+        
+        setActivePrices(prev => [...prev, newPrice])
+        
+        // Update lowest price
+        setLowestPrice(prev => prev === null ? item.price : Math.min(prev, item.price))
+        
+        // Animate price upward and fade out
+        requestAnimationFrame(() => {
+          const startTime = Date.now()
+          const duration = 2000 // 2 seconds
+          
+          const animate = () => {
+            const elapsed = Date.now() - startTime
+            const progress = Math.min(elapsed / duration, 1)
+            
+            // Quick fade in (0-10%), full opacity (10-90%), quick fade out (90-100%)
+            let opacity = 1
+            if (progress < 0.1) {
+              opacity = progress / 0.1 // Quick fade in
+            } else if (progress >= 0.9) {
+              opacity = 1 - ((progress - 0.9) / 0.1) // Quick fade out
+            }
+            // Otherwise opacity stays at 1 (full intensity period)
+            
+            setActivePrices(prev => prev.map(p => 
+              p.id === id 
+                ? { ...p, y: -progress * 200, opacity }
+                : p
+            ))
+            
+            if (progress < 1) {
+              requestAnimationFrame(animate)
+            } else {
+              // Remove price after animation
+              setActivePrices(prev => prev.filter(p => p.id !== id))
+            }
+          }
+          
+          animate()
+        })
+      }, initialDelay + item.delay)
+      
+      timeouts.push(timeout)
+    })
+
+    return () => {
+      timeouts.forEach(clearTimeout)
+    }
+  }, [showStep3Images, currentStep])
 
   // Title and input field animation sequence - start immediately
   useEffect(() => {
@@ -126,9 +212,13 @@ export default function AnimationPage() {
                           setTimeout(() => {
                             // Show step 3 title from top
                             setShowStep3Title(true)
-                            // Show seller images after title appears
+                            // Show document after title appears
                             setTimeout(() => {
-                              setShowStep3Images(true)
+                              setShowStep3Document(true)
+                              // Show seller images after document appears
+                              setTimeout(() => {
+                                setShowStep3Images(true)
+                              }, 300)
                             }, 500)
                             // After step 3 title is shown, wait then slide left and restart loop
                             setTimeout(() => {
@@ -139,7 +229,11 @@ export default function AnimationPage() {
                                 // Reset all states
                                 setHideStep3ToLeft(false)
                                 setShowStep3Title(false)
+                                setShowStep3Document(false)
                                 setShowStep3Images(false)
+                                setActivePrices([])
+                                setLowestPrice(null)
+                                priceIdCounter.current = 0
                                 setCurrentStep(1)
                                 setShowTitle(false)
                                 setShowInputField(false)
@@ -164,7 +258,7 @@ export default function AnimationPage() {
                                   }, 1000)
                                 }, 550) // Wait for transition to complete (500ms) plus buffer
                               }, 600) // Wait for slide-out animation to complete
-                            }, 6000) // Wait 6 seconds after step 3 title appears (increased from 2 seconds)
+                            }, 20000) // Wait 6 seconds after step 3 title appears (increased from 2 seconds)
                           }, 550) // Wait for transition to complete (500ms) plus buffer
                         }, 600) // Wait for slide-out animation to complete
                       }, 4000) // Wait 4 seconds after step 2 image appears
@@ -575,19 +669,58 @@ export default function AnimationPage() {
             </div>
           )}
           
+          {/* Step 3: Document Box */}
+          {currentStep === 3 && (
+            <div 
+              className={`absolute top-48 left-1/2 z-10 transition-all duration-500 ${showStep3Document && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideStep3ToLeft 
+                  ? 'translate(-200%, 0)' 
+                  : showStep3Document
+                    ? 'translate(-50%, 0)'
+                    : 'translate(-50%, 100px)'
+              }}
+            >
+              <div
+                className="w-[500px] px-6 py-8 rounded-2xl"
+                style={{
+                  backgroundColor: 'rgba(255, 255, 255, 0.3)',
+                  backdropFilter: 'blur(8px) saturate(180%)',
+                  WebkitBackdropFilter: 'blur(8px) saturate(180%)',
+                  border: '1px solid rgba(255, 255, 255, 0.5)',
+                  boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.15)',
+                }}
+              >
+                <p className="text-white text-sm font-medium mb-4 text-center">
+                  Edullisin hinta: {lowestPrice !== null ? `${lowestPrice}€` : 'N/A'}
+                </p>
+                <h4 className="text-white text-xl font-semibold mb-6 text-center">Tarjouspyyntö</h4>
+                <div className="space-y-3">
+                  {[1, 2, 3].map((i) => (
+                    <div
+                      key={i}
+                      className="h-1 bg-white/40 rounded"
+                      style={{ width: '100%' }}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+          
           {/* Step 3: Seller Images */}
           {currentStep === 3 && (
             <div 
-              className={`absolute top-[60%] left-1/2 z-10 transition-all duration-500 ${showStep3Images && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              className={`absolute bottom-20 left-1/2 z-10 transition-all duration-500 ${showStep3Images && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
               style={{
                 transform: hideStep3ToLeft 
-                  ? 'translate(-150%, -55%)' 
+                  ? 'translate(-150%, 0)' 
                   : showStep3Images
-                    ? 'translate(100%, -55%)'
-                    : 'translate(100%, -55%) translateX(100px)'
+                    ? 'translate(-50%, 0)'
+                    : 'translate(-50%, 100px)'
               }}
             >
-              <div className="flex flex-col gap-0">
+              <div className="flex flex-row gap-8 items-center justify-center">
                 {[
                   { color: 'green', label: 'Seller A' },
                   { color: 'yellow', label: 'Seller B' },
@@ -598,8 +731,8 @@ export default function AnimationPage() {
                     className={`transition-all duration-500 ${showStep3Images && !hideStep3ToLeft ? 'opacity-100' : 'opacity-0'}`}
                     style={{
                       transform: showStep3Images 
-                        ? 'translateX(0) scale(1)' 
-                        : 'translateX(50px) scale(0.8)',
+                        ? 'translateY(0) scale(1)' 
+                        : 'translateY(50px) scale(0.8)',
                       transitionDelay: `${index * 150}ms`
                     }}
                   >
@@ -610,6 +743,43 @@ export default function AnimationPage() {
                     />
                   </div>
                 ))}
+              </div>
+            </div>
+          )}
+
+          {/* Step 3: Price Animations */}
+          {currentStep === 3 && showStep3Images && (
+            <div className="absolute bottom-20 left-1/2 z-20 pointer-events-none" style={{ transform: 'translate(-50%, 0)' }}>
+              <div className="flex flex-row gap-8 items-center justify-center relative">
+                {[
+                  { color: 'green', index: 0 },
+                  { color: 'yellow', index: 1 },
+                  { color: 'red', index: 2 }
+                ].map((seller) => {
+                  const sellerPrices = activePrices.filter(p => p.seller === seller.color)
+                  return (
+                    <div key={seller.index} className="relative" style={{ width: '160px', height: '200px' }}>
+                      {sellerPrices.map((price) => (
+                        <div
+                          key={price.id}
+                          className="absolute left-1/2 bottom-0 text-white font-semibold text-lg px-3 py-1 rounded-lg"
+                          style={{
+                            transform: `translate(-50%, ${price.y}px)`,
+                            opacity: price.opacity,
+                            backgroundColor: 'rgba(255, 255, 255, 0.3)',
+                            backdropFilter: 'blur(8px) saturate(180%)',
+                            WebkitBackdropFilter: 'blur(8px) saturate(180%)',
+                            border: '1px solid rgba(255, 255, 255, 0.5)',
+                            boxShadow: '0 4px 16px 0 rgba(0, 0, 0, 0.15)',
+                            whiteSpace: 'nowrap'
+                          }}
+                        >
+                          {price.price}€
+                        </div>
+                      ))}
+                    </div>
+                  )
+                })}
               </div>
             </div>
           )}
