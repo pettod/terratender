@@ -11,11 +11,10 @@ export const pricingTranslations = {
         features: [
           'Pääsy laajaan asiakasverkostoon',
           'Keskitetty myyntikanava viheralan tarpeisiin',
-          'Yksi tilausjärjestelmä',
-          '6%:n alustamaksu'
+          'Yksi tilausjärjestelmä'
         ],
         button: 'Liity nyt',
-        disclaimer: '*Kaikkiin tilauksiin lisätään 6%:n alustamaksu. Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta alustamaksun suuruisen transaktiomarginaalin.'
+        disclaimer: '*Kaikkiin tilauksiin lisätään 2,5%:n alustamaksu. Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta alustamaksun suuruisen transaktiomarginaalin.'
       },
       standard: {
         name: 'Standard',
@@ -28,7 +27,7 @@ export const pricingTranslations = {
         },
         features: [
           'Kaikki Free-paketin edut',
-          '2,5%:n alustamaksu'
+          '1000€ bonus ensimmäisestä 100000€ myynnistä'
         ],
         button: 'Liity nyt',
         disclaimer: '*Kaikkiin tilauksiin lisätään 2,5%:n alustamaksu. Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta alustamaksun suuruisen transaktiomarginaalin.'
@@ -39,10 +38,11 @@ export const pricingTranslations = {
         features: [
           'Kaikki Standard-paketin edut',
           'Tehostettu näkyvyys algoritmeissa',
-          '0%:n alustamaksu'
+          'AI-pohjainen yrityshaku',
+          '1,5%:n myyntibonus'
         ],
         button: 'Liity nyt',
-        disclaimer: '*Yhteenkään tilaukseen ei lisätä alustamaksua. Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta suoraan myyjän pyytämän summan ilman alustamaksua.'
+        disclaimer: '*Kaikkiin tilauksiin lisätään 2,5%:n alustamaksu. Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta alustamaksun suuruisen transaktiomarginaalin.'
       }
     }
   },
@@ -56,11 +56,10 @@ export const pricingTranslations = {
         features: [
           'Access to a wide customer network',
           'Centralized sales channel for landscaping needs',
-          'One ordering system',
-          '6% platform fee'
+          'One ordering system'
         ],
         button: 'Join now',
-        disclaimer: '*A 6% platform fee is added to all orders. The seller always receives the full requested price, and we charge the buyer a transaction margin equal to the platform fee.'
+        disclaimer: '*A 2.5% platform fee is added to all orders. The seller always receives the full requested price, and we charge the buyer a transaction margin equal to the platform fee.'
       },
       standard: {
         name: 'Standard',
@@ -73,7 +72,7 @@ export const pricingTranslations = {
         },
         features: [
           'All Free plan benefits',
-          '2.5% platform fee'
+          '1000€ bonus from the first 100000€ in sales'
         ],
         button: 'Join now',
         disclaimer: '*A 2.5% platform fee is added to all orders. The seller always receives the full requested price, and we charge the buyer a transaction margin equal to the platform fee.'
@@ -84,10 +83,11 @@ export const pricingTranslations = {
         features: [
           'All Standard plan benefits',
           'Enhanced visibility in algorithms',
-          '0% platform fee'
+          'AI-based company search',
+          '1.5% sales bonus'
         ],
         button: 'Join now',
-        disclaimer: '*No platform fee is added to any order. The seller always receives the full requested price, and we charge the buyer directly the seller\'s requested amount without a platform fee.'
+        disclaimer: '*A 2.5% platform fee is added to all orders. The seller always receives the full requested price, and we charge the buyer a transaction margin equal to the platform fee.'
       }
     }
   }
