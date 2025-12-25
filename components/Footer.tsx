@@ -78,17 +78,17 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href={getLocalizedPath('/yhteystiedot', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                <Link href={getLocalizedPath('/contact', language)} className="text-green-100 hover:text-white transition-colors text-sm">
                   {t.footer.contact}
                 </Link>
               </li>
               <li>
-                <Link href={getLocalizedPath('/tietosuoja', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                <Link href={getLocalizedPath('/privacy-policy', language)} className="text-green-100 hover:text-white transition-colors text-sm">
                   {t.footer.privacy}
                 </Link>
               </li>
               <li>
-                <Link href={getLocalizedPath('/kayttöehdot', language)} className="text-green-100 hover:text-white transition-colors text-sm">
+                <Link href={getLocalizedPath('/terms-of-service', language)} className="text-green-100 hover:text-white transition-colors text-sm">
                   {t.footer.terms}
                 </Link>
               </li>
