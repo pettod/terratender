@@ -1021,7 +1021,7 @@ export default function AnimationPage() {
           {/* Step 4: Table */}
           {currentStep === 4 && (
             <div 
-              className={`absolute top-40 left-1/2 z-10 transition-all duration-500 ${showStep4Table && !hideStep4ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              className={`absolute top-52 left-1/2 z-10 transition-all duration-500 ${showStep4Table && !hideStep4ToLeft ? 'opacity-100' : 'opacity-0'}`}
               style={{
                 transform: hideStep4ToLeft 
                   ? 'translate(-150%, 0)' 
