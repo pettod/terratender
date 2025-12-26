@@ -1236,14 +1236,14 @@ export default function AnimationPage() {
               {showFireworks && (
                 <>
                   {/* Generate multiple firework particles */}
-                  {Array.from({ length: 30 }).map((_, i) => {
-                    const angle = (i / 30) * 360
-                    const distance = 150 + (i % 3) * 50
+                  {Array.from({ length: 120 }).map((_, i) => {
+                    const angle = (i / 80) * 360
+                    const distance = 150 + (i % 4) * 40
                     const x = Math.cos((angle * Math.PI) / 180) * distance
                     const y = Math.sin((angle * Math.PI) / 180) * distance
                     const colors = ['#FFD700', '#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F', '#BB8FCE']
                     const color = colors[i % colors.length]
-                    const delay = (i % 5) * 0.1
+                    const delay = (i % 5) * 0.2
                     
                     return (
                       <div
