@@ -370,8 +370,8 @@ export default function AnimationPage() {
                                             setTimeout(() => {
                                               setButtonClickScale(1)
                                             }, 200) // Shrink duration
-                                          }, 800) // Delay before click animation
-                                        }, 500) // Delay before button appears
+                                          }, 1100) // Delay before click animation
+                                        }, 1000) // Delay before button appears
                                         // After step 5, wait then slide left and go to step 6
                                         setTimeout(() => {
                                           // Hide step 5 to the left
