@@ -20,6 +20,8 @@ export default function AnimationPage() {
   const [showStep3Title, setShowStep3Title] = useState(false)
   const [hideStep3ToLeft, setHideStep3ToLeft] = useState(false)
   const [showStep3Images, setShowStep3Images] = useState(false)
+  const [showStep4Title, setShowStep4Title] = useState(false)
+  const [hideStep4ToLeft, setHideStep4ToLeft] = useState(false)
   const [showStep3Document, setShowStep3Document] = useState(false)
   const [activePrices, setActivePrices] = useState<Array<{id: number, seller: 'green' | 'yellow' | 'red', price: number, y: number, opacity: number}>>([])
   const [lowestPrice, setLowestPrice] = useState<number | null>(null)
@@ -220,13 +222,13 @@ export default function AnimationPage() {
                                 setShowStep3Images(true)
                               }, 300)
                             }, 500)
-                            // After step 3 title is shown, wait then slide left and restart loop
+                            // After step 3 title is shown, wait then slide left and go to step 4
                             setTimeout(() => {
                               // Hide step 3 to the left
                               setHideStep3ToLeft(true)
-                              // After slide-out animation completes, restart from step 1
+                              // After slide-out animation completes, transition to step 4
                               setTimeout(() => {
-                                // Reset all states
+                                // Reset step 3 states
                                 setHideStep3ToLeft(false)
                                 setShowStep3Title(false)
                                 setShowStep3Document(false)
@@ -234,31 +236,49 @@ export default function AnimationPage() {
                                 setActivePrices([])
                                 setLowestPrice(null)
                                 priceIdCounter.current = 0
-                                setCurrentStep(1)
-                                setShowTitle(false)
-                                setShowInputField(false)
-                                setShowButton(false)
-                                setTypedText('')
-                                setButtonClicked(false)
-                                setShowBorderAnimation(false)
-                                setHideToLeft(false)
-                                // Reset step 2 states
-                                setShowStep2Title(false)
-                                setShowStep2Image(false)
-                                setHideStep2ToLeft(false)
+                                // Transition to step 4
+                                setCurrentStep(4)
                                 // Wait for transform to complete reset
                                 setTimeout(() => {
-                                  // Restart the sequence - title will appear from top
-                                  setShowTitle(true)
+                                  // Show step 4 title from top
+                                  setShowStep4Title(true)
+                                  // After step 4 title is shown, wait then slide left and restart loop
                                   setTimeout(() => {
-                                    setShowInputField(true)
+                                    // Hide step 4 to the left
+                                    setHideStep4ToLeft(true)
+                                    // After slide-out animation completes, restart from step 1
                                     setTimeout(() => {
-                                      setShowButton(true)
-                                    }, 300)
-                                  }, 1000)
+                                      // Reset all states
+                                      setHideStep4ToLeft(false)
+                                      setShowStep4Title(false)
+                                      setCurrentStep(1)
+                                      setShowTitle(false)
+                                      setShowInputField(false)
+                                      setShowButton(false)
+                                      setTypedText('')
+                                      setButtonClicked(false)
+                                      setShowBorderAnimation(false)
+                                      setHideToLeft(false)
+                                      // Reset step 2 states
+                                      setShowStep2Title(false)
+                                      setShowStep2Image(false)
+                                      setHideStep2ToLeft(false)
+                                      // Wait for transform to complete reset
+                                      setTimeout(() => {
+                                        // Restart the sequence - title will appear from top
+                                        setShowTitle(true)
+                                        setTimeout(() => {
+                                          setShowInputField(true)
+                                          setTimeout(() => {
+                                            setShowButton(true)
+                                          }, 300)
+                                        }, 1000)
+                                      }, 550) // Wait for transition to complete (500ms) plus buffer
+                                    }, 600) // Wait for slide-out animation to complete
+                                  }, 4000) // Wait 4 seconds after step 4 title appears
                                 }, 550) // Wait for transition to complete (500ms) plus buffer
                               }, 600) // Wait for slide-out animation to complete
-                            }, 20000) // Wait 6 seconds after step 3 title appears (increased from 2 seconds)
+                            }, 20000) // Wait 20 seconds after step 3 title appears
                           }, 550) // Wait for transition to complete (500ms) plus buffer
                         }, 600) // Wait for slide-out animation to complete
                       }, 4000) // Wait 4 seconds after step 2 image appears
@@ -299,8 +319,8 @@ export default function AnimationPage() {
       <div className="w-full max-w-7xl">
         <div ref={cardRef} className="bg-white rounded-3xl relative">
           <img 
-            src="/windows11_wallpaper.jpg" 
-            alt="Windows 11 Wallpaper" 
+            src="/wallpaper_green.png"
+            alt="Wallpaper" 
             className="w-full h-auto rounded-3xl max-h-[700px] object-cover"
           />
           {/* Step 1: Title at top of card */}
@@ -781,6 +801,24 @@ export default function AnimationPage() {
                   )
                 })}
               </div>
+            </div>
+          )}
+
+          {/* Step 4: Title */}
+          {currentStep === 4 && (
+            <div 
+              className={`absolute top-20 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showStep4Title && !hideStep4ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideStep4ToLeft 
+                  ? 'translate(-150%, 0)' 
+                  : showStep4Title 
+                    ? 'translate(-50%, 0)' 
+                    : 'translate(-50%, -100px)'
+              }}
+            >
+              <h3 className="text-white text-4xl md:text-5xl font-bold text-center whitespace-nowrap">
+                4. Vertailuraportti
+              </h3>
             </div>
           )}
         </div>
