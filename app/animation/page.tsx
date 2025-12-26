@@ -72,7 +72,7 @@ export default function AnimationPage() {
             setTimeout(() => {
               setShowButton(true)
             }, 300)
-          }, 5000) // Delay before showing input field
+          }, 3500) // Delay before showing input field
         }, 550)
       }, 600)
     }, 7000) // Show welcome slide
@@ -429,7 +429,7 @@ export default function AnimationPage() {
                                                     startWelcomeSequence()
                                                   }, 550) // Wait for transition to complete (500ms) plus buffer
                                                 }, 600) // Wait for slide-out animation to complete
-                                              }, 10000) // Wait on ending slide
+                                              }, 12000) // Wait on ending slide
                                             }, 550) // Wait for transition to complete (500ms) plus buffer
                                           }, 600) // Wait for slide-out animation to complete
                                         }, 15000) // Wait in step 5
@@ -448,7 +448,7 @@ export default function AnimationPage() {
               }, 600) // Wait for button click animation (200ms) plus additional delay before hiding
             }, 200) // Small delay after border disappears
           }, 2000) // Border animation duration (1.8s animation + buffer)
-        }, 4500) // Delay before starting border animation
+        }, 2500) // Delay before starting border animation
         // Don't delete text, let the loop restart instead
         return
       } else if (isDeleting && currentIndex > 0) {
