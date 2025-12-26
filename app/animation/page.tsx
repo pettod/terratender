@@ -25,6 +25,10 @@ export default function AnimationPage() {
   const [showStep4Table, setShowStep4Table] = useState(false)
   const [visibleRows, setVisibleRows] = useState<boolean[]>([false, false, false, false, false]) // 4 rows + footer
   const [rowScales, setRowScales] = useState<number[]>([1, 1, 1, 1, 1]) // Scale for each row
+  const [showStep5Title, setShowStep5Title] = useState(false)
+  const [hideStep5ToLeft, setHideStep5ToLeft] = useState(false)
+  const [showStep5Button, setShowStep5Button] = useState(false)
+  const [buttonClickScale, setButtonClickScale] = useState(1)
   const [priceAnimationScale, setPriceAnimationScale] = useState(1)
   const [showStep3Document, setShowStep3Document] = useState(false)
   const [activePrices, setActivePrices] = useState<Array<{id: number, seller: 'green' | 'yellow' | 'red', price: number, y: number, opacity: number}>>([])
@@ -319,40 +323,73 @@ export default function AnimationPage() {
                                   setTimeout(() => {
                                     setShowStep4Table(true)
                                   }, 500)
-                                  // After step 4 title is shown, wait then slide left and restart loop
+                                  // After step 4 title is shown, wait then slide left and go to step 5
                                   setTimeout(() => {
                                     // Hide step 4 to the left
                                     setHideStep4ToLeft(true)
-                                    // After slide-out animation completes, restart from step 1
+                                    // After slide-out animation completes, transition to step 5
                                     setTimeout(() => {
-                                      // Reset all states
+                                      // Reset step 4 states
                                       setHideStep4ToLeft(false)
                                       setShowStep4Title(false)
                                       setShowStep4Table(false)
                                       setVisibleRows([false, false, false, false, false])
                                       setRowScales([1, 1, 1, 1, 1])
-                                      setCurrentStep(1)
-                                      setShowTitle(false)
-                                      setShowInputField(false)
-                                      setShowButton(false)
-                                      setTypedText('')
-                                      setButtonClicked(false)
-                                      setShowBorderAnimation(false)
-                                      setHideToLeft(false)
-                                      // Reset step 2 states
-                                      setShowStep2Title(false)
-                                      setShowStep2Image(false)
-                                      setHideStep2ToLeft(false)
+                                      // Transition to step 5
+                                      setCurrentStep(5)
                                       // Wait for transform to complete reset
                                       setTimeout(() => {
-                                        // Restart the sequence - title will appear from top
-                                        setShowTitle(true)
+                                        // Show step 5 title from top
+                                        setShowStep5Title(true)
+                                        // Show button after title appears
                                         setTimeout(() => {
-                                          setShowInputField(true)
+                                          setShowStep5Button(true)
+                                          // Animate button click after button appears
                                           setTimeout(() => {
-                                            setShowButton(true)
-                                          }, 300)
-                                        }, 1000)
+                                            // Shrink button
+                                            setButtonClickScale(0.9)
+                                            // Expand back
+                                            setTimeout(() => {
+                                              setButtonClickScale(1)
+                                            }, 200) // Shrink duration
+                                          }, 800) // Delay before click animation
+                                        }, 500) // Delay before button appears
+                                        // After step 5, wait then slide left and restart loop
+                                        setTimeout(() => {
+                                          // Hide step 5 to the left
+                                          setHideStep5ToLeft(true)
+                                          // After slide-out animation completes, restart from step 1
+                                          setTimeout(() => {
+                                            // Reset all states
+                                            setHideStep5ToLeft(false)
+                                            setShowStep5Title(false)
+                                            setShowStep5Button(false)
+                                            setButtonClickScale(1)
+                                            setCurrentStep(1)
+                                            setShowTitle(false)
+                                            setShowInputField(false)
+                                            setShowButton(false)
+                                            setTypedText('')
+                                            setButtonClicked(false)
+                                            setShowBorderAnimation(false)
+                                            setHideToLeft(false)
+                                            // Reset step 2 states
+                                            setShowStep2Title(false)
+                                            setShowStep2Image(false)
+                                            setHideStep2ToLeft(false)
+                                            // Wait for transform to complete reset
+                                            setTimeout(() => {
+                                              // Restart the sequence - title will appear from top
+                                              setShowTitle(true)
+                                              setTimeout(() => {
+                                                setShowInputField(true)
+                                                setTimeout(() => {
+                                                  setShowButton(true)
+                                                }, 300)
+                                              }, 1000)
+                                            }, 550) // Wait for transition to complete (500ms) plus buffer
+                                          }, 600) // Wait for slide-out animation to complete
+                                        }, 4000) // Wait 4 seconds after button click animation
                                       }, 550) // Wait for transition to complete (500ms) plus buffer
                                     }, 600) // Wait for slide-out animation to complete
                                   }, 10000) // Wait 10 seconds after step 4 title appears
@@ -1041,6 +1078,48 @@ export default function AnimationPage() {
                   </table>
                 </div>
               </div>
+            </div>
+          )}
+
+          {/* Step 5: Title */}
+          {currentStep === 5 && (
+            <div 
+              className={`absolute top-20 left-1/2 w-full max-w-2xl px-4 z-10 transition-all duration-500 ${showStep5Title && !hideStep5ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideStep5ToLeft 
+                  ? 'translate(-150%, 0)' 
+                  : showStep5Title 
+                    ? 'translate(-50%, 0)' 
+                    : 'translate(-50%, -100px)'
+              }}
+            >
+              <h3 className="text-white text-4xl md:text-5xl font-bold text-center whitespace-nowrap">
+                5. Yksi maksu
+              </h3>
+            </div>
+          )}
+
+          {/* Step 5: Button */}
+          {currentStep === 5 && (
+            <div 
+              className={`absolute top-1/2 left-1/2 z-10 transition-all duration-500 ${showStep5Button && !hideStep5ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideStep5ToLeft 
+                  ? 'translate(-300%, -50%)' 
+                  : showStep5Button
+                    ? 'translate(-50%, -50%)'
+                    : 'translate(-50%, 100px)'
+              }}
+            >
+              <button
+                className="px-12 py-6 bg-white text-black font-semibold text-xl rounded-full hover:bg-green-50 transition-all duration-200 shadow-lg"
+                style={{
+                  transform: `scale(${buttonClickScale})`,
+                  transition: 'transform 0.2s ease-out'
+                }}
+              >
+                Osta tämä tarjous
+              </button>
             </div>
           )}
         </div>
