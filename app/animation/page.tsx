@@ -481,7 +481,7 @@ export default function AnimationPage() {
           <img 
             src="/wallpaper_green.png"
             alt="Wallpaper" 
-            className="w-full h-auto rounded-3xl max-h-[700px] object-cover"
+            className="w-full h-auto max-h-[700px] object-cover"
           />
           {/* Welcome Step */}
           {currentStep === 0 && (
