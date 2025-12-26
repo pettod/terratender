@@ -31,6 +31,9 @@ export default function AnimationPage() {
   const [hideStep5ToLeft, setHideStep5ToLeft] = useState(false)
   const [showStep5Button, setShowStep5Button] = useState(false)
   const [buttonClickScale, setButtonClickScale] = useState(1)
+  const [showStep6, setShowStep6] = useState(false)
+  const [hideStep6ToLeft, setHideStep6ToLeft] = useState(false)
+  const [showFireworks, setShowFireworks] = useState(false)
   const [priceAnimationScale, setPriceAnimationScale] = useState(1)
   const [showStep3Document, setShowStep3Document] = useState(false)
   const [activePrices, setActivePrices] = useState<Array<{id: number, seller: 'green' | 'yellow' | 'red', price: number, y: number, opacity: number}>>([])
@@ -369,51 +372,74 @@ export default function AnimationPage() {
                                             }, 200) // Shrink duration
                                           }, 800) // Delay before click animation
                                         }, 500) // Delay before button appears
-                                        // After step 5, wait then slide left and restart loop
+                                        // After step 5, wait then slide left and go to step 6
                                         setTimeout(() => {
                                           // Hide step 5 to the left
                                           setHideStep5ToLeft(true)
-                                          // After slide-out animation completes, restart from step 1
+                                          // After slide-out animation completes, transition to step 6
                                           setTimeout(() => {
-                                            // Reset all states
+                                            // Reset step 5 states
                                             setHideStep5ToLeft(false)
                                             setShowStep5Title(false)
                                             setShowStep5Button(false)
                                             setButtonClickScale(1)
-                                            // Restart from welcome step
-                                            setCurrentStep(0)
-                                            setShowTitle(false)
-                                            setShowInputField(false)
-                                            setShowButton(false)
-                                            setTypedText('')
-                                            setButtonClicked(false)
-                                            setShowBorderAnimation(false)
-                                            setHideToLeft(false)
-                                            // Reset step 2 states
-                                            setShowStep2Title(false)
-                                            setShowStep2Image(false)
-                                            setHideStep2ToLeft(false)
+                                            // Transition to step 6
+                                            setCurrentStep(6)
                                             // Wait for transform to complete reset
                                             setTimeout(() => {
-                                              // Restart the sequence - show welcome first
-                                              setShowWelcome(true)
+                                              // Show step 6 with fireworks
+                                              setShowStep6(true)
+                                              // Start fireworks animation
                                               setTimeout(() => {
-                                                setHideWelcomeToLeft(true)
+                                                setShowFireworks(true)
+                                              }, 300)
+                                              // After step 6, wait then slide left and restart loop
+                                              setTimeout(() => {
+                                                // Hide step 6 to the left
+                                                setHideStep6ToLeft(true)
+                                                // After slide-out animation completes, restart from welcome
                                                 setTimeout(() => {
-                                                  setHideWelcomeToLeft(false)
-                                                  setShowWelcome(false)
-                                                  setCurrentStep(1)
+                                                  // Reset all states
+                                                  setHideStep6ToLeft(false)
+                                                  setShowStep6(false)
+                                                  setShowFireworks(false)
+                                                  // Restart from welcome step
+                                                  setCurrentStep(0)
+                                                  setShowTitle(false)
+                                                  setShowInputField(false)
+                                                  setShowButton(false)
+                                                  setTypedText('')
+                                                  setButtonClicked(false)
+                                                  setShowBorderAnimation(false)
+                                                  setHideToLeft(false)
+                                                  // Reset step 2 states
+                                                  setShowStep2Title(false)
+                                                  setShowStep2Image(false)
+                                                  setHideStep2ToLeft(false)
+                                                  // Wait for transform to complete reset
                                                   setTimeout(() => {
-                                                    setShowTitle(true)
+                                                    // Restart the sequence - show welcome first
+                                                    setShowWelcome(true)
                                                     setTimeout(() => {
-                                                      setShowInputField(true)
+                                                      setHideWelcomeToLeft(true)
                                                       setTimeout(() => {
-                                                        setShowButton(true)
-                                                      }, 300)
-                                                    }, 1000)
-                                                  }, 550)
-                                                }, 600)
-                                              }, 3000) // Show welcome for 3 seconds
+                                                        setHideWelcomeToLeft(false)
+                                                        setShowWelcome(false)
+                                                        setCurrentStep(1)
+                                                        setTimeout(() => {
+                                                          setShowTitle(true)
+                                                          setTimeout(() => {
+                                                            setShowInputField(true)
+                                                            setTimeout(() => {
+                                                              setShowButton(true)
+                                                            }, 300)
+                                                          }, 1000)
+                                                        }, 550)
+                                                      }, 600)
+                                                    }, 3000) // Show welcome for 3 seconds
+                                                  }, 550) // Wait for transition to complete (500ms) plus buffer
+                                                }, 600) // Wait for slide-out animation to complete
+                                              }, 5000) // Wait 5 seconds after fireworks start
                                             }, 550) // Wait for transition to complete (500ms) plus buffer
                                           }, 600) // Wait for slide-out animation to complete
                                         }, 4000) // Wait 4 seconds after button click animation
@@ -1166,6 +1192,79 @@ export default function AnimationPage() {
                 Osta tämä tarjous
               </button>
             </div>
+          )}
+
+          {/* Step 6: Text and Fireworks Animation */}
+          {currentStep === 6 && (
+            <>
+              {/* Step 6: Text */}
+              <div 
+                className={`absolute top-1/2 left-1/2 z-30 transition-all duration-500 ${showStep6 && !hideStep6ToLeft ? 'opacity-100' : 'opacity-0'}`}
+                style={{
+                  transform: hideStep6ToLeft 
+                    ? 'translate(-150%, -50%)' 
+                    : showStep6
+                      ? 'translate(-50%, -50%)'
+                      : 'translate(-50%, 0)',
+                  pointerEvents: 'none'
+                }}
+              >
+                <div className="text-center">
+                  <h2 className="text-white text-5xl md:text-6xl lg:text-7xl font-bold mb-4">
+                    TerraTender
+                  </h2>
+                  <p className="text-white text-2xl md:text-3xl font-light">
+                    Tee viheralan hankinnat fiksummin
+                  </p>
+                </div>
+              </div>
+
+              {/* Step 6: Fireworks */}
+              <div 
+                className={`absolute top-1/2 left-1/2 z-20 transition-all duration-500 ${showStep6 && !hideStep6ToLeft ? 'opacity-100' : 'opacity-0'}`}
+                style={{
+                  transform: hideStep6ToLeft 
+                    ? 'translate(-150%, -50%)' 
+                    : showStep6
+                      ? 'translate(-50%, -50%)'
+                      : 'translate(-50%, 0)',
+                  width: '100%',
+                  height: '100%',
+                  pointerEvents: 'none'
+                }}
+              >
+              {showFireworks && (
+                <>
+                  {/* Generate multiple firework particles */}
+                  {Array.from({ length: 30 }).map((_, i) => {
+                    const angle = (i / 30) * 360
+                    const distance = 150 + (i % 3) * 50
+                    const x = Math.cos((angle * Math.PI) / 180) * distance
+                    const y = Math.sin((angle * Math.PI) / 180) * distance
+                    const colors = ['#FFD700', '#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F', '#BB8FCE']
+                    const color = colors[i % colors.length]
+                    const delay = (i % 5) * 0.1
+                    
+                    return (
+                      <div
+                        key={i}
+                        className="firework-particle"
+                        style={{
+                          '--x': `${x}px`,
+                          '--y': `${y}px`,
+                          backgroundColor: color,
+                          left: '50%',
+                          top: '50%',
+                          animationDelay: `${delay}s`,
+                          boxShadow: `0 0 10px ${color}, 0 0 20px ${color}`
+                        } as React.CSSProperties & { '--x': string; '--y': string }}
+                      />
+                    )
+                  })}
+                </>
+              )}
+              </div>
+            </>
           )}
         </div>
       </div>
