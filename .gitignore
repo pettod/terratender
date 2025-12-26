@@ -42,5 +42,8 @@ next-env.d.ts
 *.svg
 *.ico
 
+# videos
+*.mp4
+
 # data
 /data
