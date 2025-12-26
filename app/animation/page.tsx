@@ -54,6 +54,30 @@ export default function AnimationPage() {
   const handleButtonClickRef = useRef(handleButtonClick)
   handleButtonClickRef.current = handleButtonClick
 
+  // Helper function to start welcome -> step 1 sequence
+  const startWelcomeSequence = () => {
+    setCurrentStep(0)
+    setShowWelcome(true)
+    // After welcome is shown, transition to step 1
+    setTimeout(() => {
+      setHideWelcomeToLeft(true)
+      setTimeout(() => {
+        setHideWelcomeToLeft(false)
+        setShowWelcome(false)
+        setCurrentStep(1)
+        setTimeout(() => {
+          setShowTitle(true)
+          setTimeout(() => {
+            setShowInputField(true)
+            setTimeout(() => {
+              setShowButton(true)
+            }, 300)
+          }, 1000)
+        }, 550)
+      }, 600)
+    }, 5000) // Show welcome for 5 seconds
+  }
+
   // Measure button size for border animation
   useEffect(() => {
     if (buttonRef.current && showBorderAnimation) {
@@ -223,26 +247,7 @@ export default function AnimationPage() {
     // Start animation immediately when component mounts
     const startAnimation = () => {
       hasInitialAnimationRun.current = true
-      setCurrentStep(0)
-      setShowWelcome(true)
-      // After welcome is shown, transition to step 1
-      setTimeout(() => {
-        setHideWelcomeToLeft(true)
-        setTimeout(() => {
-          setHideWelcomeToLeft(false)
-          setShowWelcome(false)
-          setCurrentStep(1)
-          setTimeout(() => {
-            setShowTitle(true)
-            setTimeout(() => {
-              setShowInputField(true)
-              setTimeout(() => {
-                setShowButton(true)
-              }, 300)
-            }, 1000)
-          }, 550)
-        }, 600)
-      }, 3000) // Show welcome for 3 seconds
+      startWelcomeSequence()
     }
 
     // Small delay to ensure component is mounted
@@ -422,24 +427,7 @@ export default function AnimationPage() {
                                                   // Wait for transform to complete reset
                                                   setTimeout(() => {
                                                     // Restart the sequence - show welcome first
-                                                    setShowWelcome(true)
-                                                    setTimeout(() => {
-                                                      setHideWelcomeToLeft(true)
-                                                      setTimeout(() => {
-                                                        setHideWelcomeToLeft(false)
-                                                        setShowWelcome(false)
-                                                        setCurrentStep(1)
-                                                        setTimeout(() => {
-                                                          setShowTitle(true)
-                                                          setTimeout(() => {
-                                                            setShowInputField(true)
-                                                            setTimeout(() => {
-                                                              setShowButton(true)
-                                                            }, 300)
-                                                          }, 1000)
-                                                        }, 550)
-                                                      }, 600)
-                                                    }, 3000) // Show welcome for 3 seconds
+                                                    startWelcomeSequence()
                                                   }, 550) // Wait for transition to complete (500ms) plus buffer
                                                 }, 600) // Wait for slide-out animation to complete
                                               }, 5000) // Wait 5 seconds after fireworks start
