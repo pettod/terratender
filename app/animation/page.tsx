@@ -22,6 +22,7 @@ export default function AnimationPage() {
   const [showStep3Images, setShowStep3Images] = useState(false)
   const [showStep4Title, setShowStep4Title] = useState(false)
   const [hideStep4ToLeft, setHideStep4ToLeft] = useState(false)
+  const [showStep4Table, setShowStep4Table] = useState(false)
   const [priceAnimationScale, setPriceAnimationScale] = useState(1)
   const [showStep3Document, setShowStep3Document] = useState(false)
   const [activePrices, setActivePrices] = useState<Array<{id: number, seller: 'green' | 'yellow' | 'red', price: number, y: number, opacity: number}>>([])
@@ -176,7 +177,7 @@ export default function AnimationPage() {
   useEffect(() => {
     if (!showButton) return // Don't start typing until button is visible
     
-    const typingText = "Tarvitsen seuraavat materiaalit pihan kunnostukseen: 10 m³ multaa, 200 m² siirtonurmea, 50 kg lannoitetta ja 20 kpl kukkia."
+    const typingText = "Tarvitsen seuraavat materiaalit pihan kunnostukseen: 15 m³ multaa, 300 m² siirtonurmea, 400 noppakiveä ja 200 kpl perennoja."
     let currentIndex = 0
     let isDeleting = false
     let timeoutId: NodeJS.Timeout
@@ -262,6 +263,10 @@ export default function AnimationPage() {
                                 setTimeout(() => {
                                   // Show step 4 title from top
                                   setShowStep4Title(true)
+                                  // Show table after title appears
+                                  setTimeout(() => {
+                                    setShowStep4Table(true)
+                                  }, 500)
                                   // After step 4 title is shown, wait then slide left and restart loop
                                   setTimeout(() => {
                                     // Hide step 4 to the left
@@ -271,6 +276,7 @@ export default function AnimationPage() {
                                       // Reset all states
                                       setHideStep4ToLeft(false)
                                       setShowStep4Title(false)
+                                      setShowStep4Table(false)
                                       setCurrentStep(1)
                                       setShowTitle(false)
                                       setShowInputField(false)
@@ -295,7 +301,7 @@ export default function AnimationPage() {
                                         }, 1000)
                                       }, 550) // Wait for transition to complete (500ms) plus buffer
                                     }, 600) // Wait for slide-out animation to complete
-                                  }, 4000) // Wait 4 seconds after step 4 title appears
+                                  }, 10000) // Wait 10 seconds after step 4 title appears
                                 }, 550) // Wait for transition to complete (500ms) plus buffer
                               }, 600) // Wait for slide-out animation to complete
                             }, 20000) // Wait 20 seconds after step 3 title appears
@@ -847,6 +853,95 @@ export default function AnimationPage() {
               <h3 className="text-white text-4xl md:text-5xl font-bold text-center whitespace-nowrap">
                 4. Vertailuraportti
               </h3>
+            </div>
+          )}
+
+          {/* Step 4: Table */}
+          {currentStep === 4 && (
+            <div 
+              className={`absolute top-40 left-1/2 z-10 transition-all duration-500 ${showStep4Table && !hideStep4ToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideStep4ToLeft 
+                  ? 'translate(-150%, 0)' 
+                  : showStep4Table
+                    ? 'translate(-50%, 0)'
+                    : 'translate(-50%, 100px)'
+              }}
+            >
+              <div
+                className="px-6 py-8 rounded-2xl"
+                style={{
+                  width: '57vw',
+                  maxWidth: '1000px',
+                  backgroundColor: 'rgba(255, 255, 255, 0.3)',
+                  backdropFilter: 'blur(8px) saturate(180%)',
+                  WebkitBackdropFilter: 'blur(8px) saturate(180%)',
+                  border: '1px solid rgba(255, 255, 255, 0.5)',
+                  boxShadow: '0 8px 32px 0 rgba(0, 0, 0, 0.15)',
+                }}
+              >
+                <h4 className="text-white text-2xl font-semibold mb-2 text-center">Optimoitu tarjous</h4>
+                
+                <div className="overflow-x-auto">
+                  <table className="w-full text-white text-sm">
+                    <thead>
+                      <tr className="border-b border-white/30">
+                        <th className="text-left py-3 px-4 font-semibold">TUOTE</th>
+                        <th className="text-left py-3 px-4 font-semibold">MÄÄRÄ</th>
+                        <th className="text-left py-3 px-4 font-semibold">YRITYS</th>
+                        <th className="text-right py-3 px-4 font-semibold">HINTA/YKSIKKÖ</th>
+                        <th className="text-right py-3 px-4 font-semibold">TOIMITUS</th>
+                        <th className="text-left py-3 px-4 font-semibold">TOIMITUSPÄIVÄ</th>
+                        <th className="text-right py-3 px-4 font-semibold">YHTEENSÄ</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr className="border-b border-white/20">
+                        <td className="py-3 px-4">Multa</td>
+                        <td className="py-3 px-4">15 m³</td>
+                        <td className="py-3 px-4">Yritys A</td>
+                        <td className="py-3 px-4 text-right">48,00 €</td>
+                        <td className="py-3 px-4 text-right">45,00 €</td>
+                        <td className="py-3 px-4">17.2.2026</td>
+                        <td className="py-3 px-4 text-right font-semibold">765,00 €</td>
+                      </tr>
+                      <tr className="border-b border-white/20">
+                        <td className="py-3 px-4">Siirtonurmi</td>
+                        <td className="py-3 px-4">300 m²</td>
+                        <td className="py-3 px-4">Yritys A</td>
+                        <td className="py-3 px-4 text-right">5,00 €</td>
+                        <td className="py-3 px-4 text-right">450,00 €</td>
+                        <td className="py-3 px-4">21.2.2026</td>
+                        <td className="py-3 px-4 text-right font-semibold">1 950,00 €</td>
+                      </tr>
+                      <tr className="border-b border-white/20">
+                        <td className="py-3 px-4">Noppakivet</td>
+                        <td className="py-3 px-4">400 kpl</td>
+                        <td className="py-3 px-4">Yritys B</td>
+                        <td className="py-3 px-4 text-right">3,50 €</td>
+                        <td className="py-3 px-4 text-right">45,00 €</td>
+                        <td className="py-3 px-4">14.2.2026</td>
+                        <td className="py-3 px-4 text-right font-semibold">1 445,00 €</td>
+                      </tr>
+                      <tr className="border-b border-white/20">
+                        <td className="py-3 px-4">Perennat</td>
+                        <td className="py-3 px-4">200 kpl</td>
+                        <td className="py-3 px-4">Yritys C</td>
+                        <td className="py-3 px-4 text-right">6,00 €</td>
+                        <td className="py-3 px-4 text-right">60,00 €</td>
+                        <td className="py-3 px-4">22.2.2026</td>
+                        <td className="py-3 px-4 text-right font-semibold">1 260,00 €</td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr className="border-t-2 border-white/40">
+                        <td colSpan={6} className="py-4 px-4 text-right font-bold text-lg">Loppusumma:</td>
+                        <td className="py-4 px-4 text-right font-bold text-xl">5 420,00 €</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </div>
             </div>
           )}
         </div>
