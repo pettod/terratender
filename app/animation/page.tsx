@@ -23,6 +23,8 @@ export default function AnimationPage() {
   const [showStep4Title, setShowStep4Title] = useState(false)
   const [hideStep4ToLeft, setHideStep4ToLeft] = useState(false)
   const [showStep4Table, setShowStep4Table] = useState(false)
+  const [visibleRows, setVisibleRows] = useState<boolean[]>([false, false, false, false, false]) // 4 rows + footer
+  const [rowScales, setRowScales] = useState<number[]>([1, 1, 1, 1, 1]) // Scale for each row
   const [priceAnimationScale, setPriceAnimationScale] = useState(1)
   const [showStep3Document, setShowStep3Document] = useState(false)
   const [activePrices, setActivePrices] = useState<Array<{id: number, seller: 'green' | 'yellow' | 'red', price: number, y: number, opacity: number}>>([])
@@ -151,6 +153,56 @@ export default function AnimationPage() {
     }
   }, [lowestPrice, currentStep])
 
+  // Wave animation for step 4 table rows
+  useEffect(() => {
+    if (!showStep4Table || currentStep !== 4) {
+      setVisibleRows([false, false, false, false, false])
+      setRowScales([1, 1, 1, 1, 1])
+      return
+    }
+
+    // Animate rows appearing one by one with staggered delays
+    const timeouts: NodeJS.Timeout[] = []
+    const initialDelay = 1000 // Delay before first row appears (after glassmorphic background)
+    
+    for (let i = 0; i < 5; i++) {
+      const baseDelay = initialDelay + (i * 200)
+      
+      // Show row from top
+      const showTimeout = setTimeout(() => {
+        setVisibleRows(prev => {
+          const newRows = [...prev]
+          newRows[i] = true
+          return newRows
+        })
+        
+        // Scale up
+        setTimeout(() => {
+          setRowScales(prev => {
+            const newScales = [...prev]
+            newScales[i] = 1.2 // Scale up to 120%
+            return newScales
+          })
+          
+          // Scale back down to normal
+          setTimeout(() => {
+            setRowScales(prev => {
+              const newScales = [...prev]
+              newScales[i] = 1 // Back to normal
+              return newScales
+            })
+          }, 300) // Scale down after 300ms
+        }, 100) // Start scaling after row appears
+      }, baseDelay)
+      
+      timeouts.push(showTimeout)
+    }
+
+    return () => {
+      timeouts.forEach(clearTimeout)
+    }
+  }, [showStep4Table, currentStep])
+
   // Title and input field animation sequence - start immediately
   useEffect(() => {
     // Only use observer for the first round, after that use manual restart logic
@@ -277,6 +329,8 @@ export default function AnimationPage() {
                                       setHideStep4ToLeft(false)
                                       setShowStep4Title(false)
                                       setShowStep4Table(false)
+                                      setVisibleRows([false, false, false, false, false])
+                                      setRowScales([1, 1, 1, 1, 1])
                                       setCurrentStep(1)
                                       setShowTitle(false)
                                       setShowInputField(false)
@@ -882,7 +936,7 @@ export default function AnimationPage() {
               >
                 <h4 className="text-white text-2xl font-semibold mb-2 text-center">Optimoitu tarjous</h4>
                 
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto overflow-y-auto hide-scrollbar">
                   <table className="w-full text-white text-sm">
                     <thead>
                       <tr className="border-b border-white/30">
@@ -896,7 +950,16 @@ export default function AnimationPage() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr className="border-b border-white/20">
+                      <tr 
+                        className="border-b border-white/20 transition-all duration-500"
+                        style={{
+                          opacity: visibleRows[0] ? 1 : 0,
+                          transform: visibleRows[0] 
+                            ? `translateY(0) scale(${rowScales[0]})` 
+                            : 'translateY(-50px) scale(1)',
+                          transformOrigin: 'center'
+                        }}
+                      >
                         <td className="py-3 px-4">Multa</td>
                         <td className="py-3 px-4">15 m³</td>
                         <td className="py-3 px-4">Yritys A</td>
@@ -905,7 +968,16 @@ export default function AnimationPage() {
                         <td className="py-3 px-4">17.2.2026</td>
                         <td className="py-3 px-4 text-right font-semibold">765,00 €</td>
                       </tr>
-                      <tr className="border-b border-white/20">
+                      <tr 
+                        className="border-b border-white/20 transition-all duration-500"
+                        style={{
+                          opacity: visibleRows[1] ? 1 : 0,
+                          transform: visibleRows[1] 
+                            ? `translateY(0) scale(${rowScales[1]})` 
+                            : 'translateY(-50px) scale(1)',
+                          transformOrigin: 'center'
+                        }}
+                      >
                         <td className="py-3 px-4">Siirtonurmi</td>
                         <td className="py-3 px-4">300 m²</td>
                         <td className="py-3 px-4">Yritys A</td>
@@ -914,7 +986,16 @@ export default function AnimationPage() {
                         <td className="py-3 px-4">21.2.2026</td>
                         <td className="py-3 px-4 text-right font-semibold">1 950,00 €</td>
                       </tr>
-                      <tr className="border-b border-white/20">
+                      <tr 
+                        className="border-b border-white/20 transition-all duration-500"
+                        style={{
+                          opacity: visibleRows[2] ? 1 : 0,
+                          transform: visibleRows[2] 
+                            ? `translateY(0) scale(${rowScales[2]})` 
+                            : 'translateY(-50px) scale(1)',
+                          transformOrigin: 'center'
+                        }}
+                      >
                         <td className="py-3 px-4">Noppakivet</td>
                         <td className="py-3 px-4">400 kpl</td>
                         <td className="py-3 px-4">Yritys B</td>
@@ -923,7 +1004,16 @@ export default function AnimationPage() {
                         <td className="py-3 px-4">14.2.2026</td>
                         <td className="py-3 px-4 text-right font-semibold">1 445,00 €</td>
                       </tr>
-                      <tr className="border-b border-white/20">
+                      <tr 
+                        className="border-b border-white/20 transition-all duration-500"
+                        style={{
+                          opacity: visibleRows[3] ? 1 : 0,
+                          transform: visibleRows[3] 
+                            ? `translateY(0) scale(${rowScales[3]})` 
+                            : 'translateY(-50px) scale(1)',
+                          transformOrigin: 'center'
+                        }}
+                      >
                         <td className="py-3 px-4">Perennat</td>
                         <td className="py-3 px-4">200 kpl</td>
                         <td className="py-3 px-4">Yritys C</td>
@@ -934,7 +1024,16 @@ export default function AnimationPage() {
                       </tr>
                     </tbody>
                     <tfoot>
-                      <tr className="border-t-2 border-white/40">
+                      <tr 
+                        className="border-t-2 border-white/40 transition-all duration-500"
+                        style={{
+                          opacity: visibleRows[4] ? 1 : 0,
+                          transform: visibleRows[4] 
+                            ? `translateY(0) scale(${rowScales[4]})` 
+                            : 'translateY(-50px) scale(1)',
+                          transformOrigin: 'center'
+                        }}
+                      >
                         <td colSpan={6} className="py-4 px-4 text-right font-bold text-lg">Loppusumma:</td>
                         <td className="py-4 px-4 text-right font-bold text-xl">5 420,00 €</td>
                       </tr>
