@@ -22,6 +22,7 @@ export default function AnimationPage() {
   const [showStep3Images, setShowStep3Images] = useState(false)
   const [showStep4Title, setShowStep4Title] = useState(false)
   const [hideStep4ToLeft, setHideStep4ToLeft] = useState(false)
+  const [priceAnimationScale, setPriceAnimationScale] = useState(1)
   const [showStep3Document, setShowStep3Document] = useState(false)
   const [activePrices, setActivePrices] = useState<Array<{id: number, seller: 'green' | 'yellow' | 'red', price: number, y: number, opacity: number}>>([])
   const [lowestPrice, setLowestPrice] = useState<number | null>(null)
@@ -131,6 +132,24 @@ export default function AnimationPage() {
     }
   }, [showStep3Images, currentStep])
 
+  // Animate price when it updates
+  useEffect(() => {
+    if (lowestPrice === null || currentStep !== 3) {
+      setPriceAnimationScale(1)
+      return
+    }
+
+    // Animate scale: increase then decrease
+    setPriceAnimationScale(1.5) // Increase to 1.5x
+    const timeout = setTimeout(() => {
+      setPriceAnimationScale(1) // Decrease back to normal
+    }, 400) // Animation duration
+
+    return () => {
+      clearTimeout(timeout)
+    }
+  }, [lowestPrice, currentStep])
+
   // Title and input field animation sequence - start immediately
   useEffect(() => {
     // Only use observer for the first round, after that use manual restart logic
@@ -235,6 +254,7 @@ export default function AnimationPage() {
                                 setShowStep3Images(false)
                                 setActivePrices([])
                                 setLowestPrice(null)
+                                setPriceAnimationScale(1)
                                 priceIdCounter.current = 0
                                 // Transition to step 4
                                 setCurrentStep(4)
@@ -712,7 +732,15 @@ export default function AnimationPage() {
                 }}
               >
                 <p className="text-white text-sm font-medium mb-4 text-center">
-                  Edullisin hinta: {lowestPrice !== null ? `${lowestPrice}€` : 'N/A'}
+                  Edullisin hinta: <span 
+                    style={{
+                      display: 'inline-block',
+                      transform: `scale(${priceAnimationScale})`,
+                      transition: 'transform 0.3s ease-out'
+                    }}
+                  >
+                    {lowestPrice !== null ? `${lowestPrice}€` : 'N/A'}
+                  </span>
                 </p>
                 <h4 className="text-white text-xl font-semibold mb-6 text-center">Tarjouspyyntö</h4>
                 <div className="space-y-3">
