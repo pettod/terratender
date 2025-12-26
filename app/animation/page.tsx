@@ -72,10 +72,10 @@ export default function AnimationPage() {
             setTimeout(() => {
               setShowButton(true)
             }, 300)
-          }, 1000)
+          }, 5000) // Delay before showing input field
         }, 550)
       }, 600)
-    }, 5000) // Show welcome for 5 seconds
+    }, 7000) // Show welcome slide
   }
 
   // Measure button size for border animation
@@ -271,7 +271,6 @@ export default function AnimationPage() {
         currentIndex++
         timeoutId = setTimeout(typeText, 30) // Typing speed (faster)
       } else if (!isDeleting && currentIndex === typingText.length) {
-        // Text is complete, wait 800ms before starting border animation
         setTimeout(() => {
           setShowBorderAnimation(true)
           // After border animation completes, animate button click
@@ -323,7 +322,7 @@ export default function AnimationPage() {
                               setTimeout(() => {
                                 setShowStep3Images(true)
                               }, 300)
-                            }, 500)
+                            }, 5000) // Wait after step 3 title appears
                             // After step 3 title is shown, wait then slide left and go to step 4
                             setTimeout(() => {
                               // Hide step 3 to the left
@@ -348,7 +347,7 @@ export default function AnimationPage() {
                                   // Show table after title appears
                                   setTimeout(() => {
                                     setShowStep4Table(true)
-                                  }, 500)
+                                  }, 4000) // Wait after step 4 title appears
                                   // After step 4 title is shown, wait then slide left and go to step 5
                                   setTimeout(() => {
                                     // Hide step 4 to the left
@@ -379,7 +378,7 @@ export default function AnimationPage() {
                                               setButtonClickScale(1)
                                             }, 200) // Shrink duration
                                           }, 1100) // Delay before click animation
-                                        }, 1000) // Delay before button appears
+                                        }, 5000) // Delay before button appears
                                         // After step 5, wait then slide left and go to step 6
                                         setTimeout(() => {
                                           // Hide step 5 to the left
@@ -430,26 +429,26 @@ export default function AnimationPage() {
                                                     startWelcomeSequence()
                                                   }, 550) // Wait for transition to complete (500ms) plus buffer
                                                 }, 600) // Wait for slide-out animation to complete
-                                              }, 5000) // Wait 5 seconds after fireworks start
+                                              }, 10000) // Wait on ending slide
                                             }, 550) // Wait for transition to complete (500ms) plus buffer
                                           }, 600) // Wait for slide-out animation to complete
-                                        }, 4000) // Wait 4 seconds after button click animation
+                                        }, 15000) // Wait in step 5
                                       }, 550) // Wait for transition to complete (500ms) plus buffer
                                     }, 600) // Wait for slide-out animation to complete
-                                  }, 10000) // Wait 10 seconds after step 4 title appears
+                                  }, 19000) // Wait after step 4 title appears
                                 }, 550) // Wait for transition to complete (500ms) plus buffer
                               }, 600) // Wait for slide-out animation to complete
-                            }, 20000) // Wait 20 seconds after step 3 title appears
+                            }, 24000) // Step 3 waiting time
                           }, 550) // Wait for transition to complete (500ms) plus buffer
                         }, 600) // Wait for slide-out animation to complete
-                      }, 4000) // Wait 4 seconds after step 2 image appears
-                    }, 1000) // Increased delay between title and map (from 500ms to 1500ms)
+                      }, 15000) // Wait on 2nd step
+                    }, 4000) // Delay between title and map
                   }, 550) // Wait for transition to complete (500ms) plus buffer
                 }, 600) // Wait for slide-out animation to complete
               }, 600) // Wait for button click animation (200ms) plus additional delay before hiding
             }, 200) // Small delay after border disappears
           }, 2000) // Border animation duration (1.8s animation + buffer)
-        }, 800) // Delay before starting border animation
+        }, 4500) // Delay before starting border animation
         // Don't delete text, let the loop restart instead
         return
       } else if (isDeleting && currentIndex > 0) {
@@ -677,7 +676,7 @@ export default function AnimationPage() {
                         top: '28%',
                         left: '20%',
                         transform: 'translate(-50%, -100%)',
-                        animation: 'pinAppear 0.5s ease-out 0.7s both'
+                        animation: 'pinAppear 0.5s ease-out 3.3s both'
                       }}
                     >
                       <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -692,7 +691,7 @@ export default function AnimationPage() {
                         top: '28%',
                         left: '20%',
                         transform: 'translate(-50%, calc(-100% - 45px))',
-                        animation: 'priceBoxAppear 0.5s ease-out 0.9s both'
+                        animation: 'priceBoxAppear 0.5s ease-out 3.5s both'
                       }}
                     >
                       <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
@@ -706,7 +705,7 @@ export default function AnimationPage() {
                         top: '45%',
                         left: '55%',
                         transform: 'translate(-50%, -100%)',
-                        animation: 'pinAppear 0.5s ease-out 0.9s both'
+                        animation: 'pinAppear 0.5s ease-out 3.5s both'
                       }}
                     >
                       <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -721,7 +720,7 @@ export default function AnimationPage() {
                         top: '45%',
                         left: '55%',
                         transform: 'translate(-50%, calc(-100% - 45px))',
-                        animation: 'priceBoxAppear 0.5s ease-out 1.1s both'
+                        animation: 'priceBoxAppear 0.5s ease-out 3.7s both'
                       }}
                     >
                       <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
@@ -735,7 +734,7 @@ export default function AnimationPage() {
                         top: '60%',
                         left: '25%',
                         transform: 'translate(-50%, -100%)',
-                        animation: 'pinAppear 0.5s ease-out 1.1s both'
+                        animation: 'pinAppear 0.5s ease-out 3.7s both'
                       }}
                     >
                       <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -750,7 +749,7 @@ export default function AnimationPage() {
                         top: '60%',
                         left: '25%',
                         transform: 'translate(-50%, calc(-100% - 45px))',
-                        animation: 'priceBoxAppear 0.5s ease-out 1.3s both'
+                        animation: 'priceBoxAppear 0.5s ease-out 3.9s both'
                       }}
                     >
                       <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
@@ -764,7 +763,7 @@ export default function AnimationPage() {
                         top: '27%',
                         left: '80%',
                         transform: 'translate(-50%, -100%)',
-                        animation: 'pinAppear 0.5s ease-out 1.3s both'
+                        animation: 'pinAppear 0.5s ease-out 3.9s both'
                       }}
                     >
                       <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -779,7 +778,7 @@ export default function AnimationPage() {
                         top: '27%',
                         left: '80%',
                         transform: 'translate(-50%, calc(-100% - 45px))',
-                        animation: 'priceBoxAppear 0.5s ease-out 1.5s both'
+                        animation: 'priceBoxAppear 0.5s ease-out 4.1s both'
                       }}
                     >
                       <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
@@ -793,7 +792,7 @@ export default function AnimationPage() {
                         top: '80%',
                         left: '80%',
                         transform: 'translate(-50%, -100%)',
-                        animation: 'pinAppear 0.5s ease-out 1.5s both'
+                        animation: 'pinAppear 0.5s ease-out 4.1s both'
                       }}
                     >
                       <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -808,7 +807,7 @@ export default function AnimationPage() {
                         top: '80%',
                         left: '80%',
                         transform: 'translate(-50%, calc(-100% - 45px))',
-                        animation: 'priceBoxAppear 0.5s ease-out 1.7s both'
+                        animation: 'priceBoxAppear 0.5s ease-out 4.3s both'
                       }}
                     >
                       <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
@@ -822,7 +821,7 @@ export default function AnimationPage() {
                         top: '90%',
                         left: '40%',
                         transform: 'translate(-50%, -100%)',
-                        animation: 'pinAppear 0.5s ease-out 1.7s both'
+                        animation: 'pinAppear 0.5s ease-out 4.3s both'
                       }}
                     >
                       <svg width="24" height="32" viewBox="0 0 24 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -837,7 +836,7 @@ export default function AnimationPage() {
                         top: '90%',
                         left: '40%',
                         transform: 'translate(-50%, calc(-100% - 45px))',
-                        animation: 'priceBoxAppear 0.5s ease-out 1.9s both'
+                        animation: 'priceBoxAppear 0.5s ease-out 4.5s both'
                       }}
                     >
                       <div className="bg-white rounded-lg px-3 py-2 shadow-lg border border-gray-200">
