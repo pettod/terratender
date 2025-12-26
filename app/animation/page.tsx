@@ -9,11 +9,13 @@ export default function AnimationPage() {
   const [showBorderAnimation, setShowBorderAnimation] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const [buttonSize, setButtonSize] = useState({ width: 0, height: 0 })
+  const [showWelcome, setShowWelcome] = useState(false)
+  const [hideWelcomeToLeft, setHideWelcomeToLeft] = useState(false)
   const [showTitle, setShowTitle] = useState(false)
   const [showInputField, setShowInputField] = useState(false)
   const [showButton, setShowButton] = useState(false)
   const [hideToLeft, setHideToLeft] = useState(false)
-  const [currentStep, setCurrentStep] = useState(1) // Track which step we're on
+  const [currentStep, setCurrentStep] = useState(0) // Track which step we're on (0 = welcome)
   const [showStep2Title, setShowStep2Title] = useState(false)
   const [showStep2Image, setShowStep2Image] = useState(false)
   const [hideStep2ToLeft, setHideStep2ToLeft] = useState(false)
@@ -207,7 +209,7 @@ export default function AnimationPage() {
     }
   }, [showStep4Table, currentStep])
 
-  // Title and input field animation sequence - start immediately
+  // Welcome and title animation sequence - start immediately
   useEffect(() => {
     // Only use observer for the first round, after that use manual restart logic
     if (hasInitialAnimationRun.current) return
@@ -215,13 +217,26 @@ export default function AnimationPage() {
     // Start animation immediately when component mounts
     const startAnimation = () => {
       hasInitialAnimationRun.current = true
-      setShowTitle(true)
+      setCurrentStep(0)
+      setShowWelcome(true)
+      // After welcome is shown, transition to step 1
       setTimeout(() => {
-        setShowInputField(true)
+        setHideWelcomeToLeft(true)
         setTimeout(() => {
-          setShowButton(true)
-        }, 300)
-      }, 1000)
+          setHideWelcomeToLeft(false)
+          setShowWelcome(false)
+          setCurrentStep(1)
+          setTimeout(() => {
+            setShowTitle(true)
+            setTimeout(() => {
+              setShowInputField(true)
+              setTimeout(() => {
+                setShowButton(true)
+              }, 300)
+            }, 1000)
+          }, 550)
+        }, 600)
+      }, 3000) // Show welcome for 3 seconds
     }
 
     // Small delay to ensure component is mounted
@@ -365,7 +380,8 @@ export default function AnimationPage() {
                                             setShowStep5Title(false)
                                             setShowStep5Button(false)
                                             setButtonClickScale(1)
-                                            setCurrentStep(1)
+                                            // Restart from welcome step
+                                            setCurrentStep(0)
                                             setShowTitle(false)
                                             setShowInputField(false)
                                             setShowButton(false)
@@ -379,14 +395,25 @@ export default function AnimationPage() {
                                             setHideStep2ToLeft(false)
                                             // Wait for transform to complete reset
                                             setTimeout(() => {
-                                              // Restart the sequence - title will appear from top
-                                              setShowTitle(true)
+                                              // Restart the sequence - show welcome first
+                                              setShowWelcome(true)
                                               setTimeout(() => {
-                                                setShowInputField(true)
+                                                setHideWelcomeToLeft(true)
                                                 setTimeout(() => {
-                                                  setShowButton(true)
-                                                }, 300)
-                                              }, 1000)
+                                                  setHideWelcomeToLeft(false)
+                                                  setShowWelcome(false)
+                                                  setCurrentStep(1)
+                                                  setTimeout(() => {
+                                                    setShowTitle(true)
+                                                    setTimeout(() => {
+                                                      setShowInputField(true)
+                                                      setTimeout(() => {
+                                                        setShowButton(true)
+                                                      }, 300)
+                                                    }, 1000)
+                                                  }, 550)
+                                                }, 600)
+                                              }, 3000) // Show welcome for 3 seconds
                                             }, 550) // Wait for transition to complete (500ms) plus buffer
                                           }, 600) // Wait for slide-out animation to complete
                                         }, 4000) // Wait 4 seconds after button click animation
@@ -440,6 +467,24 @@ export default function AnimationPage() {
             alt="Wallpaper" 
             className="w-full h-auto rounded-3xl max-h-[700px] object-cover"
           />
+          {/* Welcome Step */}
+          {currentStep === 0 && (
+            <div 
+              className={`absolute top-1/2 left-1/2 w-full max-w-4xl px-4 z-10 transition-all duration-500 ${showWelcome && !hideWelcomeToLeft ? 'opacity-100' : 'opacity-0'}`}
+              style={{
+                transform: hideWelcomeToLeft 
+                  ? 'translate(-150%, -50%)' 
+                  : showWelcome 
+                    ? 'translate(-50%, -50%)' 
+                    : 'translate(-50%, -100px)'
+              }}
+            >
+              <h2 className="text-white text-5xl md:text-6xl lg:text-7xl font-bold text-center">
+                Tervetuloa TerraTenderiin!
+              </h2>
+            </div>
+          )}
+
           {/* Step 1: Title at top of card */}
           {currentStep === 1 && (
             <div 
