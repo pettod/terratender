@@ -97,8 +97,11 @@ export default function AnimationPage() {
         
         setActivePrices(prev => [...prev, newPrice])
         
-        // Update lowest price
-        setLowestPrice(prev => prev === null ? item.price : Math.min(prev, item.price))
+        // Update lowest price after price reaches the top (after ~1800ms of 2000ms animation)
+        const updatePriceTimeout = setTimeout(() => {
+          setLowestPrice(prev => prev === null ? item.price : Math.min(prev, item.price))
+        }, 1800)
+        timeouts.push(updatePriceTimeout)
         
         // Animate price upward and fade out
         requestAnimationFrame(() => {
