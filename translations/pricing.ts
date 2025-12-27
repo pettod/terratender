@@ -39,7 +39,7 @@ export const pricingTranslations = {
           'Kaikki Standard-paketin edut',
           'Tehostettu näkyvyys algoritmeissa',
           'AI-pohjainen yrityshaku',
-          '1,5%:n myyntibonus'
+          '1,5%:n bonus jokaisesta myynnistä'
         ],
         button: 'Liity nyt',
         disclaimer: '*Kaikkiin tilauksiin lisätään 2,5%:n alustamaksu. Myyjä saa aina täyden pyytämänsä hinnan, ja veloitamme ostajalta alustamaksun suuruisen transaktiomarginaalin.'
