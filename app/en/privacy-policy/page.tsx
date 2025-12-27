@@ -50,25 +50,6 @@ export default function PrivacyPolicy() {
               </div>
             ))}
           </div>
-
-          <div className="bg-white rounded-2xl p-8 md:p-12 text-center">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-              {language === 'fi' ? 'Kysymyksiä tietosuojasta?' : 'Questions about privacy?'}
-            </h2>
-            <p className="text-black font-light mb-6">
-              {language === 'fi' 
-                ? 'Ota meihin yhteyttä, autamme mielellämme.' 
-                : 'Contact us, we\'re happy to help.'}
-            </p>
-            <div className="space-y-3">
-              <a
-                href="mailto:info@terratender.fi"
-                className="block text-green-600 hover:text-green-700 font-medium"
-              >
-                info@terratender.fi
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 

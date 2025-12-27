@@ -143,8 +143,7 @@ export const privacyPolicyTranslations = {
           'Otaranta 4',
           '02150 Espoo',
           'Finland',
-          'Sähköposti: info@terratender.fi',
-          'Jos et ole tyytyväinen henkilötietojesi käsittelyyn, voit tehdä valituksen tietosuojavaltuutetulle.'
+          'Sähköposti: info@terratender.fi'
         ]
       }
     ]
@@ -291,8 +290,7 @@ export const privacyPolicyTranslations = {
           'Otaranta 4',
           '02150 Espoo',
           'Finland',
-          'Email: info@terratender.fi',
-          'If you are not satisfied with the processing of your personal data, you can file a complaint with the data protection authority.'
+          'Email: info@terratender.fi'
         ]
       }
     ]
