@@ -72,7 +72,7 @@ export const pricingTranslations = {
         },
         features: [
           'All Free plan benefits',
-          '1000€ bonus from the first 100000€ in sales'
+          '€1,000 bonus on the first €100,000 in sales'
         ],
         button: 'Join now',
         disclaimer: '*A 2.5% platform fee is added to all orders. The seller always receives the full requested price, and we charge the buyer a transaction margin equal to the platform fee.'
@@ -84,7 +84,7 @@ export const pricingTranslations = {
           'All Standard plan benefits',
           'Enhanced visibility in algorithms',
           'AI-based company search',
-          '1.5% sales bonus'
+          '1.5% bonus for every sale'
         ],
         button: 'Join now',
         disclaimer: '*A 2.5% platform fee is added to all orders. The seller always receives the full requested price, and we charge the buyer a transaction margin equal to the platform fee.'
