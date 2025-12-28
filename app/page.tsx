@@ -152,7 +152,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           {/* Left: Logo and Name */}
           <div className="flex items-center gap-3">
-            <span className="text-2xl">🌳</span>
+            <img src="/favicon.ico" alt="TerraTender" className="w-6 h-6" />
             <span className="text-xl font-normal text-gray-900">TerraTender</span>
           </div>
           
@@ -231,7 +231,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Left: Logo and Name */}
           <div className="flex items-center gap-3">
-            <span className="text-2xl">🌳</span>
+            <img src="/favicon.ico" alt="TerraTender" className="w-6 h-6" />
             <span className="text-xl font-normal text-gray-900">TerraTender</span>
           </div>
           

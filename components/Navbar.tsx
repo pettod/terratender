@@ -92,7 +92,7 @@ export default function Navbar() {
               href={getLocalizedPath('/demo', language)}
               className="text-xl font-normal text-gray-900 hover:text-gray-700 transition-colors duration-200 flex items-center gap-2"
             >
-              <span className="text-2xl">🌳</span>
+              <img src="/favicon.ico" alt="TerraTender" className="w-6 h-6" />
               TerraTender
             </Link>
           </div>

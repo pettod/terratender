@@ -15,7 +15,7 @@ export default function Footer() {
           {/* Company Info */}
           <div>
             <div className="flex items-center gap-2 mb-4 text-2xl font-bold text-white">
-              <span className="text-2xl">🌳</span>
+              <img src="/favicon.ico" alt="TerraTender" className="w-6 h-6" />
               <span>TerraTender</span>
             </div>
             <p className="text-green-100 text-sm mb-4">
