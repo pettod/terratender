@@ -346,7 +346,7 @@ export default function Home() {
             onMouseEnter={() => setIsVideoHovered(true)}
             onMouseLeave={() => setIsVideoHovered(false)}
           >
-            <div className="relative bg-black rounded-2xl overflow-hidden shadow-2xl w-full max-w-6xl mx-4">
+            <div className="relative bg-black rounded-3xl overflow-hidden shadow-2xl w-full max-w-6xl mx-4">
               {/* Video */}
               <video 
                 src="/demo.mp4" 
