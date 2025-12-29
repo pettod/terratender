@@ -256,25 +256,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Demo Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-16">
-            Demo
-          </h2>
-          <div className="flex justify-center">
-            <video 
-              src="/demo.mp4" 
-              controls 
-              className="w-full max-w-6xl rounded-3xl shadow-lg"
-              style={{ maxHeight: '80vh' }}
-            >
-              Your browser does not support the video tag.
-            </video>
-          </div>
-        </div>
-      </section>
-
       {/* Testimonials Section */}
       <section className="w-full pt-8 pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
