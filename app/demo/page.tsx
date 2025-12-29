@@ -13,6 +13,9 @@ export default function Home() {
   const language: Language = pathname?.startsWith('/en') ? 'en' : 'fi'
   const t = demoTranslations[language]
   
+  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false)
+  const [isClosing, setIsClosing] = useState(false)
+  const [isVideoHovered, setIsVideoHovered] = useState(false)
   const carouselRef = useRef<HTMLDivElement>(null)
   const animationFrameRef = useRef<number>()
   const positionRef = useRef(0)
@@ -95,6 +98,33 @@ export default function Home() {
     }
   }, [])
 
+  const handleCloseModal = () => {
+    setIsClosing(true)
+    setTimeout(() => {
+      setIsVideoModalOpen(false)
+      setIsClosing(false)
+    }, 300) // Match animation duration
+  }
+
+  // Handle video modal
+  useEffect(() => {
+    if (isVideoModalOpen) {
+      document.body.style.overflow = 'hidden'
+      const handleEscape = (e: KeyboardEvent) => {
+        if (e.key === 'Escape' && !isClosing) {
+          handleCloseModal()
+        }
+      }
+      document.addEventListener('keydown', handleEscape)
+      return () => {
+        document.body.style.overflow = 'unset'
+        document.removeEventListener('keydown', handleEscape)
+      }
+    } else {
+      document.body.style.overflow = 'unset'
+    }
+  }, [isVideoModalOpen, isClosing])
+
   return (
     <main className="min-h-screen bg-white">
       <Navbar />
@@ -127,14 +157,14 @@ export default function Home() {
                 {t.hero.description}
               </p>
               <div className="flex items-center justify-center gap-4 flex-wrap">
-                <Link
-                  href={getLocalizedPath('/request-for-quote', language)}
+              <Link
+                href={getLocalizedPath('/request-for-quote', language)}
                   className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-3 rounded-full font-semibold text-lg transition-colors duration-100"
-                >
-                  {t.hero.cta}
-                </Link>
-                <Link
-                  href={getLocalizedPath('/animation', language)}
+              >
+                {t.hero.cta}
+              </Link>
+                <button
+                  onClick={() => setIsVideoModalOpen(true)}
                   className="inline-flex items-center gap-2 border-2 border-green-600 text-green-600 bg-white hover:border-green-700 hover:text-green-700 px-10 py-3 rounded-full font-semibold text-lg transition-colors duration-100"
                 >
                   <svg
@@ -148,7 +178,7 @@ export default function Home() {
                     <path d="M10 8l6 4-6 4V8z" fill="currentColor"/>
                   </svg>
                   {t.hero.watchDemo}
-                </Link>
+                </button>
               </div>
             </div>
           </div>
@@ -309,32 +339,89 @@ export default function Home() {
             {t.whyUs.description}
           </p>
           <div className="flex items-center justify-center gap-4 flex-wrap">
-            <Link
-              href={getLocalizedPath('/request-for-quote', language)}
+          <Link
+            href={getLocalizedPath('/request-for-quote', language)}
               className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-3 rounded-full font-semibold text-lg transition-colors duration-100"
-            >
-              {t.whyUs.cta}
-            </Link>
-            <Link
-              href={getLocalizedPath('/animation', language)}
-              className="inline-flex items-center gap-2 border-2 border-green-600 text-green-600 bg-white hover:bg-green-50 px-10 py-3 rounded-full font-semibold text-lg transition-colors duration-100"
+          >
+            {t.whyUs.cta}
+          </Link>
+            <button
+              onClick={() => setIsVideoModalOpen(true)}
+              className="inline-flex items-center gap-2 border-2 border-green-600 text-green-600 bg-white hover:border-green-700 hover:text-green-700 px-10 py-3 rounded-full font-semibold text-lg transition-colors duration-100"
             >
               <svg
                 className="w-5 h-5"
-                fill="currentColor"
+                fill="none"
+                stroke="currentColor"
                 viewBox="0 0 24 24"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.2"/>
+                <circle cx="12" cy="12" r="10" strokeWidth="2"/>
                 <path d="M10 8l6 4-6 4V8z" fill="currentColor"/>
               </svg>
-              Katso demo
-            </Link>
+              {t.hero.watchDemo}
+            </button>
           </div>
         </div>
       </section>
 
       <Footer />
+
+      {/* Video Modal */}
+      {isVideoModalOpen && (
+        <div 
+          className={`fixed inset-0 z-50 flex items-center justify-center ${isClosing ? 'animate-fade-out' : 'animate-fade-in'}`}
+          onClick={handleCloseModal}
+        >
+          {/* Darkened backdrop */}
+          <div className={`absolute inset-0 bg-black/75 backdrop-blur-sm ${isClosing ? 'animate-fade-out' : 'animate-fade-in'}`}></div>
+          
+          {/* Video container */}
+          <div 
+            className={`relative z-10 ${isClosing ? 'animate-fade-out-scale' : 'animate-fade-in-scale'}`}
+            onClick={(e) => e.stopPropagation()}
+            onMouseEnter={() => setIsVideoHovered(true)}
+            onMouseLeave={() => setIsVideoHovered(false)}
+          >
+            <div className="relative bg-black rounded-2xl overflow-hidden shadow-2xl w-full max-w-6xl mx-4">
+              {/* Video */}
+              <video 
+                src="/demo.mp4" 
+                controls 
+                autoPlay
+                className="w-full"
+                style={{ maxHeight: '90vh' }}
+              >
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            
+            {/* Close button - outside video, to the right */}
+            <button
+              onClick={handleCloseModal}
+              className={`absolute -right-12 top-0 z-20 text-white hover:text-gray-300 transition-all duration-100 bg-black/70 rounded-full p-2 ${
+                isVideoHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'
+              }`}
+              aria-label="Close video"
+            >
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   )
 }
