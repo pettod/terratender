@@ -90,7 +90,7 @@ export default function Navbar() {
           <div className="flex-shrink-0">
             <Link
               href={getLocalizedPath('/demo', language)}
-              className="text-xl font-normal text-gray-900 hover:text-gray-700 transition-colors duration-200 flex items-center gap-2"
+              className="text-xl font-normal text-gray-900 hover:text-gray-700 transition-colors duration-100 flex items-center gap-2"
             >
               <img src="/favicon.ico" alt="TerraTender" className="w-6 h-6" />
               TerraTender
@@ -106,7 +106,7 @@ export default function Navbar() {
               href={getLocalizedPath('/demo', language)}
               onMouseEnter={() => setHoveredIndex(0)}
               onMouseLeave={() => setHoveredIndex(null)}
-              className={`font-normal text-base transition-colors duration-200 ${
+              className={`font-normal text-base transition-colors duration-100 ${
                 pathname === '/demo' || pathname === '/' || pathname === '/en/demo' || hoveredIndex === 0 ? 'text-green-700' : 'text-black'
               }`}
             >
@@ -116,7 +116,7 @@ export default function Navbar() {
               href={getLocalizedPath('/tenders', language)}
               onMouseEnter={() => setHoveredIndex(1)}
               onMouseLeave={() => setHoveredIndex(null)}
-              className={`font-normal text-base transition-colors duration-200 ${
+              className={`font-normal text-base transition-colors duration-100 ${
                 pathname?.startsWith('/tenders') || pathname?.startsWith('/en/tenders') || hoveredIndex === 1 ? 'text-green-700' : 'text-black'
               }`}
             >
@@ -126,7 +126,7 @@ export default function Navbar() {
               href={getLocalizedPath('/orders', language)}
               onMouseEnter={() => setHoveredIndex(2)}
               onMouseLeave={() => setHoveredIndex(null)}
-              className={`font-normal text-base transition-colors duration-200 ${
+              className={`font-normal text-base transition-colors duration-100 ${
                 pathname?.startsWith('/orders') || pathname?.startsWith('/en/orders') || hoveredIndex === 2 ? 'text-green-700' : 'text-black'
               }`}
             >
@@ -136,7 +136,7 @@ export default function Navbar() {
               href={getLocalizedPath('/pricing', language)}
               onMouseEnter={() => setHoveredIndex(3)}
               onMouseLeave={() => setHoveredIndex(null)}
-              className={`font-normal text-base transition-colors duration-200 ${
+              className={`font-normal text-base transition-colors duration-100 ${
                 pathname === '/pricing' || pathname === '/en/pricing' || hoveredIndex === 3 ? 'text-green-700' : 'text-black'
               }`}
             >
@@ -146,7 +146,7 @@ export default function Navbar() {
               href={getLocalizedPath('/faq', language)}
               onMouseEnter={() => setHoveredIndex(4)}
               onMouseLeave={() => setHoveredIndex(null)}
-              className={`font-normal text-base transition-colors duration-200 ${
+              className={`font-normal text-base transition-colors duration-100 ${
                 pathname === '/faq' || pathname === '/en/faq' || hoveredIndex === 4 ? 'text-green-700' : 'text-black'
               }`}
             >
@@ -169,7 +169,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center gap-4 flex-shrink-0">
             {/* Language Selector with Globe Icon */}
             <div className="relative group">
-              <div className="flex items-center gap-2 text-gray-700 cursor-pointer hover:text-gray-900 transition-colors duration-200">
+              <div className="flex items-center gap-2 text-gray-700 cursor-pointer hover:text-gray-900 transition-colors duration-100">
                 <svg
                   className="w-5 h-5 text-black"
                   fill="none"
@@ -182,7 +182,7 @@ export default function Navbar() {
                 </svg>
               </div>
               {/* Language Dropdown */}
-              <div className="absolute right-0 top-full mt-2 w-40 bg-white rounded-lg border border-gray-200 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+              <div className="absolute right-0 top-full mt-2 w-40 bg-white rounded-lg border border-gray-200 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-100 z-50">
                 <div className="py-2">
                   {language !== 'fi' && (
                     <button
@@ -190,7 +190,7 @@ export default function Navbar() {
                         const newPath = pathname?.replace(/^\/en/, '') || '/demo'
                         router.push(newPath === '/' ? '/demo' : newPath)
                       }}
-                      className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200"
+                      className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-100"
                     >
                       <span className="text-lg">🇫🇮</span>
                       <span>Suomi</span>
@@ -202,7 +202,7 @@ export default function Navbar() {
                         const newPath = pathname?.replace(/^\/en/, '') || '/demo'
                         router.push(`/en${newPath === '/' ? '/demo' : newPath}`)
                       }}
-                      className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200"
+                      className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-100"
                     >
                       <span className="text-lg">🇬🇧</span>
                       <span>English</span>
@@ -214,7 +214,7 @@ export default function Navbar() {
 
             {/* User Menu */}
             <div className="relative group">
-              <div className="flex items-center gap-2 text-gray-700 cursor-pointer hover:text-gray-900 transition-colors duration-200">
+              <div className="flex items-center gap-2 text-gray-700 cursor-pointer hover:text-gray-900 transition-colors duration-100">
                 <svg
                   className="w-5 h-5 text-black"
                   fill="none"
@@ -232,16 +232,16 @@ export default function Navbar() {
                 <span className="text-sm font-medium text-black">{t.navbar.user}</span>
               </div>
               {/* Dropdown menu */}
-              <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg border border-gray-200 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+              <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg border border-gray-200 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-100 z-50">
                 <div className="py-1">
                   <Link
                     href="#settings"
-                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200"
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-100"
                   >
                     {t.navbar.settings}
                   </Link>
                   <button
-                    className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200"
+                    className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-100"
                     onClick={() => {
                       // Handle logout logic here
                       console.log('Log out clicked')
@@ -258,7 +258,7 @@ export default function Navbar() {
           <div className="md:hidden">
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-gray-700 hover:text-gray-900 transition-colors duration-200 relative w-6 h-6"
+              className="text-gray-700 hover:text-gray-900 transition-colors duration-100 relative w-6 h-6"
             >
               <svg
                 className="h-6 w-6 overflow-visible"
@@ -363,7 +363,7 @@ export default function Navbar() {
                       router.push(newPath === '/' ? '/demo' : newPath)
                       setMobileMenuOpen(false)
                     }}
-                    className={`px-3 py-1 rounded-full text-sm transition-colors duration-200 ${
+                    className={`px-3 py-1 rounded-full text-sm transition-colors duration-100 ${
                       language === 'fi' 
                         ? 'bg-green-600 text-white' 
                         : 'text-gray-600 hover:bg-gray-100'
@@ -378,7 +378,7 @@ export default function Navbar() {
                       router.push(`/en${newPath === '/' ? '/demo' : newPath}`)
                       setMobileMenuOpen(false)
                     }}
-                    className={`px-3 py-1 rounded-full text-sm transition-colors duration-200 ${
+                    className={`px-3 py-1 rounded-full text-sm transition-colors duration-100 ${
                       language === 'en' 
                         ? 'bg-green-600 text-white' 
                         : 'text-gray-600 hover:bg-gray-100'
@@ -417,7 +417,7 @@ export default function Navbar() {
                           router.push(newPath === '/' ? '/demo' : newPath)
                           setMobileMenuOpen(false)
                         }}
-                        className={`px-2 py-1 rounded text-xs transition-colors duration-200 ${
+                        className={`px-2 py-1 rounded text-xs transition-colors duration-100 ${
                           language === 'fi' 
                             ? 'bg-green-600 text-white' 
                             : 'text-gray-600 hover:bg-gray-100'
@@ -432,7 +432,7 @@ export default function Navbar() {
                           router.push(`/en${newPath === '/' ? '/demo' : newPath}`)
                           setMobileMenuOpen(false)
                         }}
-                        className={`px-2 py-1 rounded text-xs transition-colors duration-200 ${
+                        className={`px-2 py-1 rounded text-xs transition-colors duration-100 ${
                           language === 'en' 
                             ? 'bg-green-600 text-white' 
                             : 'text-gray-600 hover:bg-gray-100'

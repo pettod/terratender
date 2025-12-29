@@ -45,7 +45,7 @@ export default function Tenders() {
                   </p>
                   <Link
                     href="/request-for-quote"
-                    className="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-semibold transition-colors duration-200"
+                    className="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-semibold transition-colors duration-100"
                   >
                     Luo uusi kilpailutus
                   </Link>
@@ -61,7 +61,7 @@ export default function Tenders() {
                   <Link
                     key={tender.id}
                     href={`/tenders/${tender.id}`}
-                    className="block px-6 md:px-8 py-6 md:py-8 hover:bg-gray-50 transition-colors duration-200 cursor-pointer border-b border-gray-100 last:border-b-0"
+                    className="block px-6 md:px-8 py-6 md:py-8 hover:bg-gray-50 transition-colors duration-100 cursor-pointer border-b border-gray-100 last:border-b-0"
                   >
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                       <div className="flex-1">

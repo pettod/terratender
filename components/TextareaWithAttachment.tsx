@@ -267,7 +267,7 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
           <button
             type="button"
             onClick={handlePlusClick}
-            className="text-gray-900 hover:bg-gray-200 rounded-full p-1.5 transition-all duration-200 flex items-center justify-center"
+            className="text-gray-900 hover:bg-gray-200 rounded-full p-1.5 transition-all duration-100 flex items-center justify-center"
             aria-label="Attach file"
           >
             <svg
@@ -285,7 +285,7 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
               />
             </svg>
           </button>
-          <div className="absolute top-full left-0 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+          <div className="absolute top-full left-0 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-100 pointer-events-none whitespace-nowrap">
             <div className="bg-gray-900 text-white text-sm px-3 py-2 rounded-lg">
               Liitä tiedostoja
             </div>

@@ -510,7 +510,7 @@ export default function TenderDetail() {
                 </div>
                 <div className="pt-6 flex justify-end">
                   <button
-                    className="py-3 px-6 rounded-full font-semibold text-lg transition-colors duration-200 bg-green-600 text-white hover:bg-green-700"
+                    className="py-3 px-6 rounded-full font-semibold text-lg transition-colors duration-100 bg-green-600 text-white hover:bg-green-700"
                   >
                     Osta tämä tarjous
                   </button>

@@ -23,7 +23,7 @@ export default function Hero() {
         </p>
         <Link
           href="/request-for-quote"
-          className="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full font-semibold transition-colors duration-200 mt-4"
+          className="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full font-semibold transition-colors duration-100 mt-4"
         >
           Luo uusi kilpailutus
         </Link>

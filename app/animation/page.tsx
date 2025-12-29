@@ -616,7 +616,7 @@ export default function AnimationPage() {
                   ref={buttonRef}
                   disabled
                   tabIndex={-1}
-                  className={`bg-white text-gray-900 px-6 py-2.5 rounded-full font-semibold text-base transition-all duration-200 cursor-default pointer-events-none relative ${
+                  className={`bg-white text-gray-900 px-6 py-2.5 rounded-full font-semibold text-base transition-all duration-100 cursor-default pointer-events-none relative ${
                     buttonClicked ? 'scale-90' : 'scale-100'
                   }`}
                   style={{
@@ -1173,7 +1173,7 @@ export default function AnimationPage() {
               }}
             >
               <button
-                className="px-12 py-6 bg-white text-black font-semibold text-xl rounded-full hover:bg-green-50 transition-all duration-200 shadow-lg"
+                className="px-12 py-6 bg-white text-black font-semibold text-xl rounded-full hover:bg-green-50 transition-all duration-100 shadow-lg"
                 style={{
                   transform: `scale(${buttonClickScale})`,
                   transition: 'transform 0.2s ease-out'

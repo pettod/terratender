@@ -236,7 +236,7 @@ export default function NewTender() {
                     type="button"
                     onClick={handlePrefill}
                     disabled={isTyping}
-                    className="bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-1.5 rounded-full text-xs font-medium transition-colors duration-100 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isTyping ? (language === 'fi' ? 'Täytetään lomaketta...' : 'Filling form...') : (language === 'fi' ? 'Täytä lomake esimerkillä' : 'Fill form with example')}
                   </button>
@@ -259,7 +259,7 @@ export default function NewTender() {
                         {selectedCategory || t.form.categoryPlaceholder}
                       </span>
                       <svg
-                        className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${
+                        className={`w-5 h-5 text-gray-400 transition-transform duration-100 ${
                           isDropdownOpen ? 'transform rotate-180' : ''
                         }`}
                         fill="none"
@@ -280,7 +280,7 @@ export default function NewTender() {
                               setIsDropdownOpen(false)
                               clearError('category')
                             }}
-                            className="w-full px-4 py-3 text-left text-gray-900 hover:bg-gray-100 transition-colors duration-200"
+                            className="w-full px-4 py-3 text-left text-gray-900 hover:bg-gray-100 transition-colors duration-100"
                           >
                             {category}
                           </button>
@@ -428,7 +428,7 @@ export default function NewTender() {
                 <div className="text-center">
                   <button
                     onClick={handleSubmit}
-                    className="bg-green-600 text-white hover:bg-green-700 px-8 py-3 rounded-full font-semibold transition-colors duration-200"
+                    className="bg-green-600 text-white hover:bg-green-700 px-8 py-3 rounded-full font-semibold transition-colors duration-100"
                   >
                     {t.form.submit}
                   </button>

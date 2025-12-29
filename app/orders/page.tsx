@@ -66,7 +66,7 @@ export default function Orders() {
                   </p>
                   <Link
                     href="/tenders"
-                    className="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-semibold transition-colors duration-200"
+                    className="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-semibold transition-colors duration-100"
                   >
                     Siirry kilpailutuksiin
                   </Link>
@@ -78,7 +78,7 @@ export default function Orders() {
                   <Link
                     key={order.id}
                     href={`/orders/${order.id}`}
-                    className="block px-6 md:px-8 py-6 md:py-8 hover:bg-gray-50 transition-colors duration-200 cursor-pointer border-b border-gray-100 last:border-b-0"
+                    className="block px-6 md:px-8 py-6 md:py-8 hover:bg-gray-50 transition-colors duration-100 cursor-pointer border-b border-gray-100 last:border-b-0"
                   >
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                       <div className="flex-1">
