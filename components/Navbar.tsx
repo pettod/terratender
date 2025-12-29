@@ -165,14 +165,54 @@ export default function Navbar() {
             />
           )}
 
-          {/* Right side: New Tender button and User logged in indicator */}
+          {/* Right side: Language selector and User logged in indicator */}
           <div className="hidden md:flex items-center gap-4 flex-shrink-0">
-            <Link
-              href={getLocalizedPath('/request-for-quote', language)}
-              className="border border-green-600 text-green-600 bg-white hover:bg-green-50 px-6 py-2 rounded-full font-medium text-sm transition-colors duration-200"
-            >
-              {t.navbar.requestQuote}
-            </Link>
+            {/* Language Selector with Globe Icon */}
+            <div className="relative group">
+              <div className="flex items-center gap-2 text-gray-700 cursor-pointer hover:text-gray-900 transition-colors duration-200">
+                <svg
+                  className="w-5 h-5 text-black"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle cx="12" cy="12" r="10" strokeWidth="2"/>
+                  <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" strokeWidth="2"/>
+                </svg>
+              </div>
+              {/* Language Dropdown */}
+              <div className="absolute right-0 top-full mt-2 w-40 bg-white rounded-lg border border-gray-200 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="py-2">
+                  {language !== 'fi' && (
+                    <button
+                      onClick={() => {
+                        const newPath = pathname?.replace(/^\/en/, '') || '/demo'
+                        router.push(newPath === '/' ? '/demo' : newPath)
+                      }}
+                      className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200"
+                    >
+                      <span className="text-lg">🇫🇮</span>
+                      <span>Suomi</span>
+                    </button>
+                  )}
+                  {language !== 'en' && (
+                    <button
+                      onClick={() => {
+                        const newPath = pathname?.replace(/^\/en/, '') || '/demo'
+                        router.push(`/en${newPath === '/' ? '/demo' : newPath}`)
+                      }}
+                      className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200"
+                    >
+                      <span className="text-lg">🇬🇧</span>
+                      <span>English</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* User Menu */}
             <div className="relative group">
               <div className="flex items-center gap-2 text-gray-700 cursor-pointer hover:text-gray-900 transition-colors duration-200">
                 <svg
@@ -192,7 +232,7 @@ export default function Navbar() {
                 <span className="text-sm font-medium text-black">{t.navbar.user}</span>
               </div>
               {/* Dropdown menu */}
-              <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg border border-gray-200 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+              <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg border border-gray-200 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                 <div className="py-1">
                   <Link
                     href="#settings"
@@ -200,42 +240,6 @@ export default function Navbar() {
                   >
                     {t.navbar.settings}
                   </Link>
-                  {/* Language Switcher */}
-                  <div className="px-4 py-2 border-t border-gray-100 mt-1 pt-2">
-                    <div className="flex items-center gap-2 justify-between">
-                      <span className="text-xs text-gray-500 uppercase">Language</span>
-                      <div className="flex items-center gap-1">
-                        <button
-                          onClick={() => {
-                            const newPath = pathname?.replace(/^\/en/, '') || '/demo'
-                            router.push(newPath === '/' ? '/demo' : newPath)
-                          }}
-                          className={`px-2 py-1 rounded text-xs transition-colors duration-200 ${
-                            language === 'fi' 
-                              ? 'bg-green-600 text-white' 
-                              : 'text-gray-600 hover:bg-gray-100'
-                          }`}
-                          title="Suomi"
-                        >
-                          🇫🇮
-                        </button>
-                        <button
-                          onClick={() => {
-                            const newPath = pathname?.replace(/^\/en/, '') || '/demo'
-                            router.push(`/en${newPath === '/' ? '/demo' : newPath}`)
-                          }}
-                          className={`px-2 py-1 rounded text-xs transition-colors duration-200 ${
-                            language === 'en' 
-                              ? 'bg-green-600 text-white' 
-                              : 'text-gray-600 hover:bg-gray-100'
-                          }`}
-                          title="English"
-                        >
-                          🇬🇧
-                        </button>
-                      </div>
-                    </div>
-                  </div>
                   <button
                     className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200"
                     onClick={() => {
@@ -384,13 +388,6 @@ export default function Navbar() {
                     🇬🇧
                   </button>
                 </div>
-                <Link
-                  href={getLocalizedPath('/request-for-quote', language)}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full text-center border border-green-600 text-green-600 bg-white hover:bg-green-50 px-6 py-2 rounded-full font-medium text-sm transition-colors duration-200"
-                >
-                  {t.navbar.requestQuote}
-                </Link>
               </div>
               <div className="pt-2 border-t border-gray-200">
                 <div className="px-3 py-2">
