@@ -3,7 +3,8 @@ export const demoTranslations = {
     hero: {
       title: "Viherkilpailutus yhdellä klikkauksella",
       description: "Työkalullamme tilaat viheralan tuotteet ja palvelut edullisimpaan hintaan vain yhdellä tarjouspyynnöllä",
-      cta: "Tee tarjouspyyntö"
+      cta: "Tee tarjouspyyntö",
+      watchDemo: "Katso demo"
     },
     howItWorks: {
       title: "Miten palvelu toimii",
@@ -79,7 +80,8 @@ export const demoTranslations = {
     hero: {
       title: "Landscape procurement with one click",
       description: "With our tool, you order landscaping products and services at the best price with just one request for quote",
-      cta: "Request for quote"
+      cta: "Request for quote",
+      watchDemo: "Watch demo"
     },
     howItWorks: {
       title: "How it works",
