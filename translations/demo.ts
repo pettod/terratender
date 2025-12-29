@@ -71,9 +71,9 @@ export const demoTranslations = {
       ]
     },
     whyUs: {
-      title: "Miksi me",
+      title: "Aloita nyt ja tee ensimmäinen tarjouspyyntö",
       description: "Olemme rakentaneet alustan, joka yksinkertaistaa viheralan tarjousprosessin. Sen sijaan, että käyttäisit aikaa useiden toimittajien etsimiseen ja hintojen vertailuun, TerraTender tekee kaiken tämän puolestasi vain yhdellä tarjouspyynnöllä.",
-      cta: "Aloita nyt – tee ensimmäinen tarjouspyyntö"
+      cta: "Tee tarjouspyyntö"
     }
   },
   en: {
@@ -148,9 +148,9 @@ export const demoTranslations = {
       ]
     },
     whyUs: {
-      title: "Why us",
+      title: "Get started now and make your first request for quote",
       description: "We have built a platform that simplifies the landscaping procurement process. Instead of spending time searching for multiple suppliers and comparing prices, TerraTender does all of this for you with just one request for quote.",
-      cta: "Get started now – make your first request for quote"
+      cta: "Request for quote"
     }
   }
 }
