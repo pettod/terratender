@@ -9,7 +9,7 @@ export const demoTranslations = {
       title: "Miten palvelu toimii",
       step1: {
         title: "Yksi tarjouspyyntö",
-        description: "Kerrot mitä tuotteita tai materiaaleja tarvitset (esim. mullat, kasvit, kiveykset, rakenteet)."
+        description: "Kerrot mitä tuotteita tai palveluja tarvitset (esim. mullat, kasvit, kiveykset, urakointi). Voit liittää maisemasuunnitelman mukaan."
       },
       step2: {
         title: "Markkinakartoitus",
@@ -25,7 +25,7 @@ export const demoTranslations = {
       },
       step5: {
         title: "Yksi maksu",
-        description: "Teet maksun helposti palvelun kautta. Me hoidamme toimittajien välisen koordinoinnin ja viestinnän."
+        description: "Teet maksun helposti palvelun kautta. Me hoidamme maksun jakamisen eri toimittajien kesken."
       }
     },
     testimonials: {
@@ -85,7 +85,7 @@ export const demoTranslations = {
       title: "How it works",
       step1: {
         title: "One request for quote",
-        description: "You tell us what products or materials you need (e.g. soil, plants, paving, structures)."
+        description: "You tell us what products or services you need (e.g. soil, plants, paving, contracting). You can attach a landscape plan."
       },
       step2: {
         title: "Market mapping",
@@ -101,7 +101,7 @@ export const demoTranslations = {
       },
       step5: {
         title: "One payment",
-        description: "You make the payment easily through the service. We handle coordination and communication between suppliers."
+        description: "You make the payment easily through the service. We handle the payment distribution among different suppliers."
       }
     },
     testimonials: {
