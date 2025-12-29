@@ -191,6 +191,111 @@ export default function Home() {
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-16">
             {t.howItWorks.title}
           </h2>
+          
+          {/* Five Card Row */}
+          <div className="flex flex-col md:flex-row items-start justify-center gap-1 md:gap-2 mb-16 flex-wrap">
+            {/* Step 1 */}
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden w-full md:w-[220px] h-[180px] flex flex-col mt-[48px] md:mt-[64px]">
+              <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
+                <span className="text-3xl font-bold text-gray-700">1</span>
+              </div>
+              <div className="p-4 text-center flex-1 flex items-center justify-center">
+                <h3 className="text-lg font-semibold text-gray-900">{t.howItWorks.step1.title}</h3>
+              </div>
+            </div>
+
+            {/* Arrow */}
+            <div className="hidden md:block -mx-4 relative z-10 mt-[122px] md:mt-[138px]">
+              <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
+                <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>
+
+            {/* Wrapper card for steps 2, 3, and 4 */}
+            <div className="bg-gradient-to-br from-green-800 via-green-700 to-green-600 border-2 rounded-2xl p-4 md:p-6 flex flex-col relative overflow-hidden" style={{ borderColor: '#22c55e' }}>
+              {/* Bright green diagonal line from bottom left to top right */}
+              <div 
+                className="absolute inset-0 pointer-events-none rounded-2xl"
+                style={{
+                  background: 'linear-gradient(135deg, transparent 25%, rgba(144, 238, 144, 0.3) 45%, rgba(144, 238, 144, 0.4) 50%, rgba(144, 238, 144, 0.3) 55%, transparent 75%)'
+                }}
+              ></div>
+              <p className="text-center text-sm md:text-base font-semibold text-white mb-3 md:mb-4 flex-shrink-0 relative z-10">
+                Järjestelmä hoitaa käyttäjän puolesta
+              </p>
+              <div className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 flex-1 relative z-10">
+                {/* Step 2 */}
+                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden w-full md:w-[220px] h-[180px] flex flex-col">
+                  <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
+                    <span className="text-3xl font-bold text-gray-700">2</span>
+                  </div>
+                  <div className="p-4 text-center flex-1 flex items-center justify-center">
+                    <h3 className="text-lg font-semibold text-gray-900">{t.howItWorks.step2.title}</h3>
+                  </div>
+                </div>
+
+                {/* Arrow */}
+                <div className="hidden md:block -mx-4 relative z-10">
+                  <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
+                    <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </div>
+
+                {/* Step 3 */}
+                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden w-full md:w-[220px] h-[180px] flex flex-col">
+                  <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
+                    <span className="text-3xl font-bold text-gray-700">3</span>
+                  </div>
+                  <div className="p-4 text-center flex-1 flex items-center justify-center">
+                    <h3 className="text-lg font-semibold text-gray-900">{t.howItWorks.step3.title}</h3>
+                  </div>
+                </div>
+
+                {/* Arrow */}
+                <div className="hidden md:block -mx-4 relative z-10">
+                  <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
+                    <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </div>
+
+                {/* Step 4 */}
+                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden w-full md:w-[220px] h-[180px] flex flex-col">
+                  <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
+                    <span className="text-3xl font-bold text-gray-700">4</span>
+                  </div>
+                  <div className="p-4 text-center flex-1 flex items-center justify-center">
+                    <h3 className="text-lg font-semibold text-gray-900">{t.howItWorks.step4.title}</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Arrow */}
+            <div className="hidden md:block -mx-4 relative z-10 mt-[122px] md:mt-[138px]">
+              <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
+                <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>
+
+            {/* Step 5 */}
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden w-full md:w-[220px] h-[180px] flex flex-col mt-[48px] md:mt-[64px]">
+              <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
+                <span className="text-3xl font-bold text-gray-700">5</span>
+              </div>
+              <div className="p-4 text-center flex-1 flex items-center justify-center">
+                <h3 className="text-lg font-semibold text-gray-900">{t.howItWorks.step5.title}</h3>
+              </div>
+            </div>
+          </div>
+
           <div className="space-y-12 md:space-y-24">
             {/* Steps 1-3 in a row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
