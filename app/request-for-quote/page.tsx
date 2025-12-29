@@ -27,6 +27,7 @@ export default function NewTender() {
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState<string>('')
+  const [isTyping, setIsTyping] = useState(false)
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -49,6 +50,105 @@ export default function NewTender() {
         return newErrors
       })
     }
+  }
+
+  const typeText = (element: HTMLInputElement | HTMLTextAreaElement, text: string, speed: number = 30): Promise<void> => {
+    return new Promise((resolve) => {
+      let index = 0
+      element.value = ''
+      
+      const typeChar = () => {
+        if (index < text.length) {
+          element.value += text[index]
+          // Trigger both input and change events to update React state
+          const inputEvent = new Event('input', { bubbles: true })
+          const changeEvent = new Event('change', { bubbles: true })
+          element.dispatchEvent(inputEvent)
+          element.dispatchEvent(changeEvent)
+          index++
+          setTimeout(typeChar, speed)
+        } else {
+          resolve()
+        }
+      }
+      
+      typeChar()
+    })
+  }
+
+  const handlePrefill = async () => {
+    if (isTyping) return
+    
+    setIsTyping(true)
+    
+    // Sample data based on language
+    const sampleData = language === 'fi' ? {
+      category: 'Tuotteiden osto',
+      message: 'Tarvitsen seuraavat materiaalit pihan kunnostukseen: 15 m³ multaa, 300 m² siirtonurmea, 400 noppakiveä ja 200 kpl perennoja.',
+      name: 'Matti Meikäläinen',
+      email: 'matti.meikalainen@example.com',
+      phone: '+358 50 123 4567',
+      address: 'Katuosoite 123',
+      postalCode: '00100',
+      city: 'Helsinki'
+    } : {
+      category: 'Product purchase',
+      message: 'I need the following materials for yard renovation: 15 m³ of soil, 300 m² of sod, 400 paving stones and 200 perennials.',
+      name: 'John Doe',
+      email: 'john.doe@example.com',
+      phone: '+358 50 123 4567',
+      address: 'Street Address 123',
+      postalCode: '00100',
+      city: 'Helsinki'
+    }
+
+    // Set category first (no typing needed)
+    setSelectedCategory(sampleData.category)
+    clearError('category')
+
+    // Type message in textarea
+    if (messageRef.current) {
+      await typeText(messageRef.current, sampleData.message, 70)
+      clearError('message')
+    }
+
+    // Type name
+    if (nimiRef.current) {
+      await typeText(nimiRef.current, sampleData.name, 100)
+      clearError('nimi')
+    }
+
+    // Type email
+    if (emailRef.current) {
+      await typeText(emailRef.current, sampleData.email, 100)
+      clearError('email')
+    }
+
+    // Type phone
+    if (phoneRef.current) {
+      await typeText(phoneRef.current, sampleData.phone, 100)
+      clearError('phone')
+    }
+
+    // Type address
+    if (addressRef.current) {
+      await typeText(addressRef.current, sampleData.address, 100)
+      clearError('address')
+    }
+
+    // Type postal code
+    if (postalCodeRef.current) {
+      await typeText(postalCodeRef.current, sampleData.postalCode, 100)
+      clearError('postalCode')
+    }
+
+    // Type city
+    if (cityRef.current) {
+      await typeText(cityRef.current, sampleData.city, 100)
+      clearError('city')
+    }
+
+    setIsTyping(false)
   }
 
   const handleSubmit = () => {
@@ -131,6 +231,16 @@ export default function NewTender() {
           ) : (
             <>
               <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12">
+                <div className="mb-6 flex justify-end">
+                  <button
+                    type="button"
+                    onClick={handlePrefill}
+                    disabled={isTyping}
+                    className="bg-gray-100 text-gray-700 hover:bg-gray-200 px-4 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {isTyping ? (language === 'fi' ? 'Täytetään lomaketta...' : 'Filling form...') : (language === 'fi' ? 'Täytä lomake esimerkillä' : 'Fill form with example')}
+                  </button>
+                </div>
                 <div className="mb-6" ref={dropdownRef}>
                   <label className="block text-gray-900 font-medium mb-2">
                     {t.form.category} *
