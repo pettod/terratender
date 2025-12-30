@@ -8,6 +8,7 @@ export const demoTranslations = {
     },
     howItWorks: {
       title: "Miten palvelu toimii",
+      automatedLabel: "TerraTender hoitaa automaattisesti",
       step1: {
         title: "Tarjouspyyntö",
         description: "Kerrot mitä tuotteita tai palveluja tarvitset (esim. mullat, kasvit, kiveykset, urakointi). Voit liittää maisemasuunnitelman mukaan."
@@ -85,6 +86,7 @@ export const demoTranslations = {
     },
     howItWorks: {
       title: "How it works",
+      automatedLabel: "TerraTender handles automatically",
       step1: {
         title: "Request for quote",
         description: "You tell us what products or services you need (e.g. soil, plants, paving, contracting). You can attach a landscape plan."

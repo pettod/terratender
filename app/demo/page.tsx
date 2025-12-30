@@ -267,7 +267,7 @@ export default function Home() {
             {/* Wrapper card for steps 2, 3, and 4 */}
             <div className="bg-green-50 border border-green-600 rounded-2xl px-2 md:px-3 pt-3 md:pt-4 pb-3 md:pb-4 flex flex-col relative overflow-visible" style={{ height: '252px' }}>
               <p className="text-center text-sm md:text-base font-semibold text-green-700 mb-2 md:mb-3 flex-shrink-0 relative z-10">
-                TerraTender hoitaa automaattisesti
+                {t.howItWorks.automatedLabel}
               </p>
               <div className="flex flex-col md:flex-row items-start justify-center gap-1 md:gap-2 flex-1 relative z-10">
                 {/* Step 2 */}
