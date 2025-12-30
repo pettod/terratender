@@ -247,7 +247,7 @@ export default function Home() {
                   </svg>
                 </a>
                 {expandedCard === 1 && (
-                  <p className="text-sm text-gray-600 mt-4 px-2 leading-relaxed animate-fade-in">
+                  <p className="text-sm text-black font-light mt-4 px-2 leading-relaxed animate-fade-in">
                     {t.howItWorks.step1.description}
                   </p>
                 )}
@@ -314,7 +314,7 @@ export default function Home() {
                       </svg>
                     </a>
                     {expandedCard === 2 && (
-                      <p className="text-sm text-gray-600 mt-4 px-2 leading-relaxed animate-fade-in">
+                      <p className="text-sm text-black font-light mt-4 px-2 leading-relaxed animate-fade-in">
                         {t.howItWorks.step2.description}
                       </p>
                     )}
@@ -374,7 +374,7 @@ export default function Home() {
                       </svg>
                     </a>
                     {expandedCard === 3 && (
-                      <p className="text-sm text-gray-600 mt-4 px-2 leading-relaxed animate-fade-in">
+                      <p className="text-sm text-black font-light mt-4 px-2 leading-relaxed animate-fade-in">
                         {t.howItWorks.step3.description}
                       </p>
                     )}
@@ -434,7 +434,7 @@ export default function Home() {
                       </svg>
                     </a>
                     {expandedCard === 4 && (
-                      <p className="text-sm text-gray-600 mt-4 px-2 leading-relaxed animate-fade-in">
+                      <p className="text-sm text-black font-light mt-4 px-2 leading-relaxed animate-fade-in">
                         {t.howItWorks.step4.description}
                       </p>
                     )}
@@ -497,7 +497,7 @@ export default function Home() {
                   </svg>
                 </a>
                 {expandedCard === 5 && (
-                  <p className="text-sm text-gray-600 mt-4 px-2 leading-relaxed animate-fade-in">
+                  <p className="text-sm text-black font-light mt-4 px-2 leading-relaxed animate-fade-in">
                     {t.howItWorks.step5.description}
                   </p>
                 )}
