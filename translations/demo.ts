@@ -8,8 +8,10 @@ export const demoTranslations = {
     },
     howItWorks: {
       title: "Miten palvelu toimii",
+      subtitle: "Ostoprosessi on viisivaiheinen ja ostajan tarvitsee vain kirjoittaa tarjouspyyntö ja maksaa",
+      automatedLabel: "TerraTender hoitaa automaattisesti",
       step1: {
-        title: "Yksi tarjouspyyntö",
+        title: "Tarjouspyyntö",
         description: "Kerrot mitä tuotteita tai palveluja tarvitset (esim. mullat, kasvit, kiveykset, urakointi). Voit liittää maisemasuunnitelman mukaan."
       },
       step2: {
@@ -17,16 +19,16 @@ export const demoTranslations = {
         description: "Alustamme etsii kaikki relevantit tavarantoimittajat ja valmistajat. Mukana on satoja yrityksiä – niin isoja kuin pieniäkin."
       },
       step3: {
-        title: "Automaattinen kilpailutus",
+        title: "Kilpailutus",
         description: "Järjestelmä kilpailuttaa tuotteet eri toimijoiden kesken, pyytää tarjoukset ja optimoi todelliset kokonaishinnat (tuote + kuljetus)."
       },
       step4: {
-        title: "Vertailuraportti",
+        title: "Tarjousoptimointi",
         description: "Lopputuloksena saat yhden koonnin, jossa näkyvät parhaat hinnat, toimitusajat ja ehdot."
       },
       step5: {
-        title: "Yksi maksu",
-        description: "Teet maksun helposti palvelun kautta. Me hoidamme maksun jakamisen eri toimittajien kesken."
+        title: "Maksaminen",
+        description: "Teet maksun helposti yhdellä kertaa palvelun kautta. Me hoidamme maksun jakamisen eri toimittajien kesken."
       }
     },
     testimonials: {
@@ -85,8 +87,10 @@ export const demoTranslations = {
     },
     howItWorks: {
       title: "How it works",
+      subtitle: "The procurement process is five-step and the buyer only needs to write a request for quote and pay",
+      automatedLabel: "TerraTender handles automatically",
       step1: {
-        title: "One request for quote",
+        title: "Request for quote",
         description: "You tell us what products or services you need (e.g. soil, plants, paving, contracting). You can attach a landscape plan."
       },
       step2: {
@@ -94,16 +98,16 @@ export const demoTranslations = {
         description: "Our platform finds all relevant suppliers and manufacturers. Hundreds of companies are included – both large and small."
       },
       step3: {
-        title: "Automatic bidding",
+        title: "Bidding",
         description: "The system bids products between different operators, requests quotes and optimizes the actual total prices (product + delivery)."
       },
       step4: {
-        title: "Comparison report",
+        title: "Quote optimization",
         description: "As a result, you get one comparison showing the best prices, delivery times and conditions."
       },
       step5: {
-        title: "One payment",
-        description: "You make the payment easily through the service. We handle the payment distribution among different suppliers."
+        title: "Payment",
+        description: "You make the payment easily in one go through the service. We handle the payment distribution among different suppliers."
       }
     },
     testimonials: {

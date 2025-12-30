@@ -16,6 +16,8 @@ export default function Home() {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false)
   const [isClosing, setIsClosing] = useState(false)
   const [isVideoHovered, setIsVideoHovered] = useState(false)
+  const [clickedCard, setClickedCard] = useState<number | null>(null)
+  const [expandedCard, setExpandedCard] = useState<number | null>(null)
   const carouselRef = useRef<HTMLDivElement>(null)
   const animationFrameRef = useRef<number>()
   const positionRef = useRef(0)
@@ -188,70 +190,321 @@ export default function Home() {
       {/* How It Works Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-16">
-            {t.howItWorks.title}
-          </h2>
-          <div className="space-y-12 md:space-y-24">
-            {/* Steps 1-3 in a row */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-              {/* Step 1 */}
-              <div className="text-center">
-                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-white">1</span>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step1.title}</h3>
-                <p className="text-black font-light">
-                  {t.howItWorks.step1.description}
-                </p>
+          <div 
+            className="relative rounded-3xl py-24 px-8 overflow-hidden bg-white"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-4 relative z-10">
+              {t.howItWorks.title}
+            </h2>
+            <p className="text-lg text-black text-center mb-16 relative z-10 max-w-3xl mx-auto font-light">
+              {t.howItWorks.subtitle}
+            </p>
+            
+            {/* Five Card Row */}
+            <div className="flex flex-col md:flex-row items-start justify-center gap-1 md:gap-2 mb-16 flex-wrap relative z-10">
+            {/* Step 1 */}
+            <div className="relative overflow-visible" style={{ height: '252px', width: '100%', maxWidth: '220px' }}>
+              <div 
+                onClick={() => {
+                  if (clickedCard === 1) {
+                    setClickedCard(null)
+                    setTimeout(() => setExpandedCard(null), 300)
+                  } else {
+                    setClickedCard(1)
+                    setExpandedCard(1)
+                  }
+                }}
+                className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col md:mt-[57px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 1 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
+                style={{ maxHeight: clickedCard === 1 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
+              >
+              <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
+                <img src="/step_1.png" alt="1" className="h-20 w-auto" />
               </div>
-
-              {/* Step 2 */}
-              <div className="text-center">
-                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-white">2</span>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step2.title}</h3>
-                <p className="text-black font-light">
-                  {t.howItWorks.step2.description}
-                </p>
+              <div className="p-4 text-center flex flex-col items-center justify-center">
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step1.title}</h3>
+                <a 
+                  href="#" 
+                  onClick={(e) => { 
+                    e.preventDefault()
+                    if (clickedCard === 1) {
+                      setClickedCard(null)
+                      setTimeout(() => setExpandedCard(null), 300)
+                    } else {
+                      setClickedCard(1)
+                      setExpandedCard(1)
+                    }
+                  }}
+                  className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1"
+                >
+                  <span className="border-b border-green-600 hover:border-green-700">Lue lisää</span>
+                  <svg 
+                    className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 1 ? 'rotate-180' : ''}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                  </svg>
+                </a>
+                {expandedCard === 1 && (
+                  <p className="text-sm text-gray-600 mt-4 px-2 leading-relaxed animate-fade-in">
+                    {t.howItWorks.step1.description}
+                  </p>
+                )}
               </div>
-
-              {/* Step 3 */}
-              <div className="text-center">
-                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-white">3</span>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step3.title}</h3>
-                <p className="text-black font-light">
-                  {t.howItWorks.step3.description}
-                </p>
               </div>
             </div>
 
-            {/* Steps 4-5 in a row */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-4xl mx-auto">
-              {/* Step 4 */}
-              <div className="text-center">
-                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-white">4</span>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step4.title}</h3>
-                <p className="text-black font-light">
-                  {t.howItWorks.step4.description}
-                </p>
-              </div>
-
-              {/* Step 5 */}
-              <div className="text-center">
-                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-white">5</span>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step5.title}</h3>
-                <p className="text-black font-light">
-                  {t.howItWorks.step5.description}
-                </p>
+            {/* Arrow */}
+            <div className="hidden md:block -mx-4 relative z-10" style={{ marginTop: '141px' }}>
+              <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
+                <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M9 5l7 7-7 7" />
+                </svg>
               </div>
             </div>
+
+            {/* Wrapper card for steps 2, 3, and 4 */}
+            <div className="border border-gray-200 rounded-2xl px-2 md:px-3 pt-3 md:pt-4 pb-3 md:pb-4 flex flex-col relative overflow-visible" style={{ height: '257px', background: 'linear-gradient(to bottom, rgba(34, 197, 94, 0.08) 0%, rgba(34, 197, 94, 0.25) 40%, rgba(34, 197, 94, 0.4) 70%, rgba(34, 197, 94, 0.6) 100%)' }}>
+              <p className="text-center text-lg font-light text-black mb-2 md:mb-3 flex-shrink-0 relative z-10">
+                {t.howItWorks.automatedLabel}
+              </p>
+              <div className="flex flex-col md:flex-row items-start justify-center gap-1 md:gap-2 flex-1 relative z-10">
+                {/* Step 2 */}
+                <div 
+                  onClick={() => {
+                    if (clickedCard === 2) {
+                      setClickedCard(null)
+                      setTimeout(() => setExpandedCard(null), 300)
+                    } else {
+                      setClickedCard(2)
+                      setExpandedCard(2)
+                    }
+                  }}
+                  className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 2 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
+                  style={{ maxHeight: clickedCard === 2 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
+                >
+                  <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
+                    <img src="/step_2.png" alt="2" className="h-20 w-auto" />
+                  </div>
+                  <div className="p-4 text-center flex flex-col items-center justify-center">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step2.title}</h3>
+                    <a 
+                      href="#" 
+                      onClick={(e) => { 
+                        e.preventDefault()
+                        if (clickedCard === 2) {
+                          setClickedCard(null)
+                          setTimeout(() => setExpandedCard(null), 300)
+                        } else {
+                          setClickedCard(2)
+                          setExpandedCard(2)
+                        }
+                      }}
+                      className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1"
+                    >
+                      <span className="border-b border-green-600 hover:border-green-700">Lue lisää</span>
+                      <svg 
+                        className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 2 ? 'rotate-180' : ''}`}
+                        fill="none" 
+                        stroke="currentColor" 
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                      </svg>
+                    </a>
+                    {expandedCard === 2 && (
+                      <p className="text-sm text-gray-600 mt-4 px-2 leading-relaxed animate-fade-in">
+                        {t.howItWorks.step2.description}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Arrow */}
+                <div className="hidden md:block -mx-4 relative z-10 self-start" style={{ marginTop: '84px' }}>
+                  <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
+                    <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </div>
+
+                {/* Step 3 */}
+                <div 
+                  onClick={() => {
+                    if (clickedCard === 3) {
+                      setClickedCard(null)
+                      setTimeout(() => setExpandedCard(null), 300)
+                    } else {
+                      setClickedCard(3)
+                      setExpandedCard(3)
+                    }
+                  }}
+                  className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 3 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
+                  style={{ maxHeight: clickedCard === 3 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
+                >
+                  <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
+                    <img src="/step_3.png" alt="3" className="h-20 w-auto" />
+                  </div>
+                  <div className="p-4 text-center flex flex-col items-center justify-center">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step3.title}</h3>
+                    <a 
+                      href="#" 
+                      onClick={(e) => { 
+                        e.preventDefault()
+                        if (clickedCard === 3) {
+                          setClickedCard(null)
+                          setTimeout(() => setExpandedCard(null), 300)
+                        } else {
+                          setClickedCard(3)
+                          setExpandedCard(3)
+                        }
+                      }}
+                      className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1"
+                    >
+                      <span className="border-b border-green-600 hover:border-green-700">Lue lisää</span>
+                      <svg 
+                        className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 3 ? 'rotate-180' : ''}`}
+                        fill="none" 
+                        stroke="currentColor" 
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                      </svg>
+                    </a>
+                    {expandedCard === 3 && (
+                      <p className="text-sm text-gray-600 mt-4 px-2 leading-relaxed animate-fade-in">
+                        {t.howItWorks.step3.description}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Arrow */}
+                <div className="hidden md:block -mx-4 relative z-10 self-start" style={{ marginTop: '84px' }}>
+                  <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
+                    <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </div>
+
+                {/* Step 4 */}
+                <div 
+                  onClick={() => {
+                    if (clickedCard === 4) {
+                      setClickedCard(null)
+                      setTimeout(() => setExpandedCard(null), 300)
+                    } else {
+                      setClickedCard(4)
+                      setExpandedCard(4)
+                    }
+                  }}
+                  className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 4 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
+                  style={{ maxHeight: clickedCard === 4 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
+                >
+                  <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
+                    <img src="/step_4.png" alt="4" className="h-20 w-auto" />
+                  </div>
+                  <div className="p-4 text-center flex flex-col items-center justify-center">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step4.title}</h3>
+                    <a 
+                      href="#" 
+                      onClick={(e) => { 
+                        e.preventDefault()
+                        if (clickedCard === 4) {
+                          setClickedCard(null)
+                          setTimeout(() => setExpandedCard(null), 300)
+                        } else {
+                          setClickedCard(4)
+                          setExpandedCard(4)
+                        }
+                      }}
+                      className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1"
+                    >
+                      <span className="border-b border-green-600 hover:border-green-700">Lue lisää</span>
+                      <svg 
+                        className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 4 ? 'rotate-180' : ''}`}
+                        fill="none" 
+                        stroke="currentColor" 
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                      </svg>
+                    </a>
+                    {expandedCard === 4 && (
+                      <p className="text-sm text-gray-600 mt-4 px-2 leading-relaxed animate-fade-in">
+                        {t.howItWorks.step4.description}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Arrow */}
+            <div className="hidden md:block -mx-4 relative z-10" style={{ marginTop: '141px' }}>
+              <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
+                <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>
+
+            {/* Step 5 */}
+            <div className="relative overflow-visible" style={{ height: '252px', width: '100%', maxWidth: '220px' }}>
+              <div 
+                onClick={() => {
+                  if (clickedCard === 5) {
+                    setClickedCard(null)
+                    setTimeout(() => setExpandedCard(null), 300)
+                  } else {
+                    setClickedCard(5)
+                    setExpandedCard(5)
+                  }
+                }}
+                className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col md:mt-[57px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 5 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
+                style={{ maxHeight: clickedCard === 5 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
+              >
+              <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
+                <img src="/step_5.png" alt="5" className="h-20 w-auto" />
+              </div>
+              <div className="p-4 text-center flex flex-col items-center justify-center">
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step5.title}</h3>
+                <a 
+                  href="#" 
+                  onClick={(e) => { 
+                    e.preventDefault()
+                    if (clickedCard === 5) {
+                      setClickedCard(null)
+                      setTimeout(() => setExpandedCard(null), 300)
+                    } else {
+                      setClickedCard(5)
+                      setExpandedCard(5)
+                    }
+                  }}
+                  className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1"
+                >
+                  <span className="border-b border-green-600 hover:border-green-700">Lue lisää</span>
+                  <svg 
+                    className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 5 ? 'rotate-180' : ''}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                  </svg>
+                </a>
+                {expandedCard === 5 && (
+                  <p className="text-sm text-gray-600 mt-4 px-2 leading-relaxed animate-fade-in">
+                    {t.howItWorks.step5.description}
+                  </p>
+                )}
+              </div>
+              </div>
+            </div>
+          </div>
           </div>
         </div>
       </section>
