@@ -26,7 +26,7 @@ export const demoTranslations = {
       },
       step5: {
         title: "Maksaminen",
-        description: "Teet maksun helposti palvelun kautta. Me hoidamme maksun jakamisen eri toimittajien kesken."
+        description: "Teet maksun helposti yhdellä kertaa palvelun kautta. Me hoidamme maksun jakamisen eri toimittajien kesken."
       }
     },
     testimonials: {
@@ -103,7 +103,7 @@ export const demoTranslations = {
       },
       step5: {
         title: "Payment",
-        description: "You make the payment easily through the service. We handle the payment distribution among different suppliers."
+        description: "You make the payment easily in one go through the service. We handle the payment distribution among different suppliers."
       }
     },
     testimonials: {
