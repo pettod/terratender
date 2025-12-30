@@ -499,69 +499,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-
-          <div className="space-y-12 md:space-y-24">
-            {/* Steps 1-3 in a row */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-              {/* Step 1 */}
-              <div className="text-center">
-                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-white">1</span>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step1.title}</h3>
-                <p className="text-black font-light">
-                  {t.howItWorks.step1.description}
-                </p>
-              </div>
-
-              {/* Step 2 */}
-              <div className="text-center">
-                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-white">2</span>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step2.title}</h3>
-                <p className="text-black font-light">
-                  {t.howItWorks.step2.description}
-                </p>
-              </div>
-
-              {/* Step 3 */}
-              <div className="text-center">
-                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-white">3</span>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step3.title}</h3>
-                <p className="text-black font-light">
-                  {t.howItWorks.step3.description}
-                </p>
-              </div>
-            </div>
-
-            {/* Steps 4-5 in a row */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-4xl mx-auto">
-              {/* Step 4 */}
-              <div className="text-center">
-                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-white">4</span>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step4.title}</h3>
-                <p className="text-black font-light">
-                  {t.howItWorks.step4.description}
-                </p>
-              </div>
-
-              {/* Step 5 */}
-              <div className="text-center">
-                <div className="bg-green-600 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-                  <span className="text-3xl font-bold text-white">5</span>
-                </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">{t.howItWorks.step5.title}</h3>
-                <p className="text-black font-light">
-                  {t.howItWorks.step5.description}
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
