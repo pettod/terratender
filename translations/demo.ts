@@ -21,11 +21,11 @@ export const demoTranslations = {
       },
       step3: {
         title: "Kilpailutus",
-        description: "Järjestelmä kilpailuttaa tuotteet eri toimijoiden kesken, pyytää tarjoukset ja optimoi todelliset kokonaishinnat (tuote + kuljetus)."
+        description: "Järjestelmä pyytää tarjoukset, kilpailuttaa tuotteet toimittajien välillä sekä neuvottelee toimitusajat ja -ehdot."
       },
       step4: {
         title: "Tarjousoptimointi",
-        description: "Lopputuloksena saat yhden koonnin, johon on yhdistetty eri tarjouksista parhaat hinnat, toimitusajat ja ehdot."
+        description: "Lopputuloksena järjestelmä muodostaa tarjouksista edullisimman yhdistelmän, jossa huomioidaan tuotteiden ja kuljetusten kokonaiskustannukset."
       },
       step5: {
         title: "Maksaminen",
@@ -101,11 +101,11 @@ export const demoTranslations = {
       },
       step3: {
         title: "Bidding",
-        description: "The system bids products between different operators, requests quotes and optimizes the actual total prices (product + delivery)."
+        description: "The platform issues requests for quotes, bids across suppliers, and negotiates delivery timelines and terms."
       },
       step4: {
         title: "Quote optimization",
-        description: "As a result, you receive a single summary that combines the best prices, delivery times, and terms from multiple offers."
+        description: "As a result, the system selects the most cost-effective combination of offers, taking into account the total cost of products and transportation."
       },
       step5: {
         title: "Payment",
