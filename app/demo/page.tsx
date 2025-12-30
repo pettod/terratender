@@ -218,7 +218,7 @@ export default function Home() {
                 style={{ maxHeight: clickedCard === 1 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
               >
               <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
-                <span className="text-3xl font-bold text-green-600">1</span>
+                <img src="/step_1.png" alt="1" className="h-20 w-auto" />
               </div>
               <div className="p-4 text-center flex flex-col items-center justify-center">
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step1.title}</h3>
@@ -285,7 +285,7 @@ export default function Home() {
                   style={{ maxHeight: clickedCard === 2 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
                 >
                   <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
-                    <span className="text-3xl font-bold text-green-600">2</span>
+                    <img src="/step_2.png" alt="2" className="h-20 w-auto" />
                   </div>
                   <div className="p-4 text-center flex flex-col items-center justify-center">
                     <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step2.title}</h3>
@@ -345,7 +345,7 @@ export default function Home() {
                   style={{ maxHeight: clickedCard === 3 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
                 >
                   <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
-                    <span className="text-3xl font-bold text-green-600">3</span>
+                    <img src="/step_3.png" alt="3" className="h-20 w-auto" />
                   </div>
                   <div className="p-4 text-center flex flex-col items-center justify-center">
                     <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step3.title}</h3>
@@ -405,7 +405,7 @@ export default function Home() {
                   style={{ maxHeight: clickedCard === 4 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
                 >
                   <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
-                    <span className="text-3xl font-bold text-green-600">4</span>
+                    <img src="/step_4.png" alt="4" className="h-20 w-auto" />
                   </div>
                   <div className="p-4 text-center flex flex-col items-center justify-center">
                     <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step4.title}</h3>
@@ -468,7 +468,7 @@ export default function Home() {
                 style={{ maxHeight: clickedCard === 5 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
               >
               <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
-                <span className="text-3xl font-bold text-green-600">5</span>
+                <img src="/step_5.png" alt="5" className="h-20 w-auto" />
               </div>
               <div className="p-4 text-center flex flex-col items-center justify-center">
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step5.title}</h3>
