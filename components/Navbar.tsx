@@ -255,10 +255,10 @@ export default function Navbar() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="md:hidden flex items-center">
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-gray-700 hover:text-gray-900 transition-colors duration-100 relative w-6 h-6"
+              className="text-gray-700 hover:text-gray-900 transition-colors duration-100 relative w-6 h-6 flex items-center justify-center"
             >
               <svg
                 className="h-6 w-6 overflow-visible"
