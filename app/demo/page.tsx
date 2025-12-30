@@ -214,10 +214,10 @@ export default function Home() {
                     setExpandedCard(1)
                   }
                 }}
-                className={`bg-white rounded-2xl border overflow-visible w-full md:w-[220px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 1 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
+                className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 1 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                 style={{ maxHeight: clickedCard === 1 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
               >
-              <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0 rounded-t-xl">
+              <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
                 <span className="text-3xl font-bold text-gray-700">1</span>
               </div>
               <div className="p-4 text-center flex flex-col items-center justify-center">
@@ -464,10 +464,10 @@ export default function Home() {
                     setExpandedCard(5)
                   }
                 }}
-                className={`bg-white rounded-2xl border overflow-visible w-full md:w-[220px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 5 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
+                className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 5 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                 style={{ maxHeight: clickedCard === 5 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
               >
-              <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0 rounded-t-xl">
+              <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
                 <span className="text-3xl font-bold text-gray-700">5</span>
               </div>
               <div className="p-4 text-center flex flex-col items-center justify-center">
