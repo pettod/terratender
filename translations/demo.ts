@@ -16,7 +16,7 @@ export const demoTranslations = {
       },
       step2: {
         title: "Markkinakartoitus",
-        description: "Alustamme etsii kaikki relevantit tavarantoimittajat ja valmistajat. Mukana on satoja yrityksiä – niin isoja kuin pieniäkin."
+        description: "Alustamme etsii kaikki relevantit tavarantoimittajat ja urakoitsijat. Mukana on satoja yrityksiä – niin isoja kuin pieniäkin."
       },
       step3: {
         title: "Kilpailutus",
@@ -24,7 +24,7 @@ export const demoTranslations = {
       },
       step4: {
         title: "Tarjousoptimointi",
-        description: "Lopputuloksena saat yhden koonnin, jossa näkyvät parhaat hinnat, toimitusajat ja ehdot."
+        description: "Lopputuloksena saat yhden koonnin, johon on yhdistetty eri tarjouksista parhaat hinnat, toimitusajat ja ehdot."
       },
       step5: {
         title: "Maksaminen",
@@ -95,7 +95,7 @@ export const demoTranslations = {
       },
       step2: {
         title: "Market mapping",
-        description: "Our platform finds all relevant suppliers and manufacturers. Hundreds of companies are included – both large and small."
+        description: "Our platform finds all relevant suppliers and contractors. Hundreds of companies are included – both large and small."
       },
       step3: {
         title: "Bidding",
@@ -103,7 +103,7 @@ export const demoTranslations = {
       },
       step4: {
         title: "Quote optimization",
-        description: "As a result, you get one comparison showing the best prices, delivery times and conditions."
+        description: "As a result, you receive a single summary that combines the best prices, delivery times, and terms from multiple offers."
       },
       step5: {
         title: "Payment",
