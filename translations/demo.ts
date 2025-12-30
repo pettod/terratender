@@ -10,6 +10,7 @@ export const demoTranslations = {
       title: "Miten palvelu toimii",
       subtitle: "Ostoprosessi on viisivaiheinen ja ostajan tarvitsee vain kirjoittaa tarjouspyyntö ja maksaa",
       automatedLabel: "TerraTender hoitaa automaattisesti",
+      readMore: "Lue lisää",
       step1: {
         title: "Tarjouspyyntö",
         description: "Kerrot mitä tuotteita tai palveluja tarvitset (esim. mullat, kasvit, kiveykset, urakointi). Voit liittää maisemasuunnitelman mukaan."
@@ -89,6 +90,7 @@ export const demoTranslations = {
       title: "How it works",
       subtitle: "The procurement process is five-step and the buyer only needs to write a request for quote and pay",
       automatedLabel: "TerraTender handles automatically",
+      readMore: "Read more",
       step1: {
         title: "Request for quote",
         description: "You tell us what products or services you need (e.g. soil, plants, paving, contracting). You can attach a landscape plan."
