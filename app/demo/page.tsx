@@ -214,7 +214,7 @@ export default function Home() {
                     setExpandedCard(1)
                   }
                 }}
-                className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col md:mt-[57px] cursor-pointer transition-all duration-300 md:shadow-xl md:hover:shadow-2xl ${clickedCard === 1 ? 'border-green-600 ring-2 ring-green-600' : 'border-gray-200'} ${clickedCard === 1 ? 'max-h-[500px] md:max-h-[500px]' : 'max-h-20 md:max-h-[200px]'}`}
+                className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col md:mt-[57px] cursor-pointer transition-all duration-300 md:shadow-xl md:hover:shadow-2xl ${clickedCard === 1 ? 'border-green-600 ring-1 ring-green-600' : 'border-gray-200'} ${clickedCard === 1 ? 'max-h-[500px] md:max-h-[500px]' : 'max-h-20 md:max-h-[200px]'}`}
                 style={{ transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
               >
               <div className="flex flex-row md:flex-col relative">
@@ -318,7 +318,7 @@ export default function Home() {
                       setExpandedCard(2)
                     }
                   }}
-                  className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 md:shadow-xl md:hover:shadow-2xl ${clickedCard === 2 ? 'border-green-600 ring-2 ring-green-600' : 'border-gray-200'} ${clickedCard === 2 ? 'max-h-[500px] md:max-h-[500px]' : 'max-h-20 md:max-h-[200px]'}`}
+                  className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 md:shadow-xl md:hover:shadow-2xl ${clickedCard === 2 ? 'border-green-600 ring-1 ring-green-600' : 'border-gray-200'} ${clickedCard === 2 ? 'max-h-[500px] md:max-h-[500px]' : 'max-h-20 md:max-h-[200px]'}`}
                   style={{ transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
                 >
                   <div className="flex flex-row md:flex-col relative">
@@ -415,7 +415,7 @@ export default function Home() {
                       setExpandedCard(3)
                     }
                   }}
-                  className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 md:shadow-xl md:hover:shadow-2xl ${clickedCard === 3 ? 'border-green-600 ring-2 ring-green-600' : 'border-gray-200'} ${clickedCard === 3 ? 'max-h-[500px] md:max-h-[500px]' : 'max-h-20 md:max-h-[200px]'}`}
+                  className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 md:shadow-xl md:hover:shadow-2xl ${clickedCard === 3 ? 'border-green-600 ring-1 ring-green-600' : 'border-gray-200'} ${clickedCard === 3 ? 'max-h-[500px] md:max-h-[500px]' : 'max-h-20 md:max-h-[200px]'}`}
                   style={{ transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
                 >
                   <div className="flex flex-row md:flex-col relative">
@@ -512,7 +512,7 @@ export default function Home() {
                       setExpandedCard(4)
                     }
                   }}
-                  className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 md:shadow-xl md:hover:shadow-2xl ${clickedCard === 4 ? 'border-green-600 ring-2 ring-green-600' : 'border-gray-200'} ${clickedCard === 4 ? 'max-h-[500px] md:max-h-[500px]' : 'max-h-20 md:max-h-[200px]'}`}
+                  className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 md:shadow-xl md:hover:shadow-2xl ${clickedCard === 4 ? 'border-green-600 ring-1 ring-green-600' : 'border-gray-200'} ${clickedCard === 4 ? 'max-h-[500px] md:max-h-[500px]' : 'max-h-20 md:max-h-[200px]'}`}
                   style={{ transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
                 >
                   <div className="flex flex-row md:flex-col relative">
@@ -612,7 +612,7 @@ export default function Home() {
                     setExpandedCard(5)
                   }
                 }}
-                className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col md:mt-[57px] cursor-pointer transition-all duration-300 md:shadow-xl md:hover:shadow-2xl ${clickedCard === 5 ? 'border-green-600 ring-2 ring-green-600' : 'border-gray-200'} ${clickedCard === 5 ? 'max-h-[500px] md:max-h-[500px]' : 'max-h-20 md:max-h-[200px]'}`}
+                className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col md:mt-[57px] cursor-pointer transition-all duration-300 md:shadow-xl md:hover:shadow-2xl ${clickedCard === 5 ? 'border-green-600 ring-1 ring-green-600' : 'border-gray-200'} ${clickedCard === 5 ? 'max-h-[500px] md:max-h-[500px]' : 'max-h-20 md:max-h-[200px]'}`}
                 style={{ transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
               >
               <div className="flex flex-row md:flex-col relative">
