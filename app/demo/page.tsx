@@ -193,7 +193,7 @@ export default function Home() {
           <div 
             className="relative rounded-3xl py-24 px-8 overflow-hidden"
             style={{
-              background: 'linear-gradient(to bottom, rgba(22, 163, 74, 0.03) 0%, rgba(22, 163, 74, 0.08) 50%, rgba(22, 163, 74, 0.15) 100%)'
+              background: 'linear-gradient(to bottom, rgba(22, 163, 74, 0.05) 0%, rgba(22, 163, 74, 0.12) 30%, rgba(22, 163, 74, 0.20) 60%, rgba(22, 163, 74, 0.30) 100%)'
             }}
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-16 relative z-10">
@@ -217,8 +217,8 @@ export default function Home() {
                 className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 1 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                 style={{ maxHeight: clickedCard === 1 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
               >
-              <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
-                <span className="text-3xl font-bold text-gray-700">1</span>
+              <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
+                <span className="text-3xl font-bold text-green-600">1</span>
               </div>
               <div className="p-4 text-center flex flex-col items-center justify-center">
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step1.title}</h3>
@@ -265,7 +265,7 @@ export default function Home() {
             </div>
 
             {/* Wrapper card for steps 2, 3, and 4 */}
-            <div className="bg-green-50 border border-green-600 rounded-2xl px-2 md:px-3 pt-3 md:pt-4 pb-3 md:pb-4 flex flex-col relative overflow-visible" style={{ height: '252px' }}>
+            <div className="border border-green-600 rounded-2xl px-2 md:px-3 pt-3 md:pt-4 pb-3 md:pb-4 flex flex-col relative overflow-visible" style={{ height: '252px', background: 'linear-gradient(to bottom, rgba(22, 163, 74, 0.08) 0%, rgba(22, 163, 74, 0.15) 40%, rgba(22, 163, 74, 0.25) 70%, rgba(22, 163, 74, 0.35) 100%)' }}>
               <p className="text-center text-sm md:text-base font-semibold text-green-700 mb-2 md:mb-3 flex-shrink-0 relative z-10">
                 {t.howItWorks.automatedLabel}
               </p>
@@ -284,8 +284,8 @@ export default function Home() {
                   className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 2 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                   style={{ maxHeight: clickedCard === 2 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
                 >
-                  <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
-                    <span className="text-3xl font-bold text-gray-700">2</span>
+                  <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
+                    <span className="text-3xl font-bold text-green-600">2</span>
                   </div>
                   <div className="p-4 text-center flex flex-col items-center justify-center">
                     <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step2.title}</h3>
@@ -344,8 +344,8 @@ export default function Home() {
                   className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 3 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                   style={{ maxHeight: clickedCard === 3 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
                 >
-                  <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
-                    <span className="text-3xl font-bold text-gray-700">3</span>
+                  <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
+                    <span className="text-3xl font-bold text-green-600">3</span>
                   </div>
                   <div className="p-4 text-center flex flex-col items-center justify-center">
                     <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step3.title}</h3>
@@ -404,8 +404,8 @@ export default function Home() {
                   className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 4 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                   style={{ maxHeight: clickedCard === 4 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
                 >
-                  <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
-                    <span className="text-3xl font-bold text-gray-700">4</span>
+                  <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
+                    <span className="text-3xl font-bold text-green-600">4</span>
                   </div>
                   <div className="p-4 text-center flex flex-col items-center justify-center">
                     <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step4.title}</h3>
@@ -467,8 +467,8 @@ export default function Home() {
                 className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 5 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                 style={{ maxHeight: clickedCard === 5 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
               >
-              <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
-                <span className="text-3xl font-bold text-gray-700">5</span>
+              <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
+                <span className="text-3xl font-bold text-green-600">5</span>
               </div>
               <div className="p-4 text-center flex flex-col items-center justify-center">
                 <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step5.title}</h3>
