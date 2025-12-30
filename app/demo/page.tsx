@@ -196,9 +196,12 @@ export default function Home() {
               background: 'linear-gradient(to bottom, rgba(22, 163, 74, 0.05) 0%, rgba(22, 163, 74, 0.12) 30%, rgba(22, 163, 74, 0.20) 60%, rgba(22, 163, 74, 0.30) 100%)'
             }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-16 relative z-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-4 relative z-10">
               {t.howItWorks.title}
             </h2>
+            <p className="text-lg text-black text-center mb-16 relative z-10 max-w-3xl mx-auto font-light">
+              {t.howItWorks.subtitle}
+            </p>
             
             {/* Five Card Row */}
             <div className="flex flex-col md:flex-row items-start justify-center gap-1 md:gap-2 mb-16 flex-wrap relative z-10">
