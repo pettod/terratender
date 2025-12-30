@@ -191,10 +191,7 @@ export default function Home() {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <div 
-            className="relative rounded-3xl py-24 px-8 overflow-hidden"
-            style={{
-              background: 'linear-gradient(to bottom, white 25%, rgba(34, 197, 94, 0.12) 35%, rgba(34, 197, 94, 0.20) 60%, rgba(34, 197, 94, 0.30) 100%)'
-            }}
+            className="relative rounded-3xl py-24 px-8 overflow-hidden bg-white"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-4 relative z-10">
               {t.howItWorks.title}
@@ -217,7 +214,7 @@ export default function Home() {
                     setExpandedCard(1)
                   }
                 }}
-                className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 1 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
+                className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col md:mt-[57px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 1 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                 style={{ maxHeight: clickedCard === 1 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
               >
               <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
@@ -259,7 +256,7 @@ export default function Home() {
             </div>
 
             {/* Arrow */}
-            <div className="hidden md:block -mx-4 relative z-10 mt-[124px] md:mt-[136px]">
+            <div className="hidden md:block -mx-4 relative z-10" style={{ marginTop: '141px' }}>
               <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
                 <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M9 5l7 7-7 7" />
@@ -268,7 +265,7 @@ export default function Home() {
             </div>
 
             {/* Wrapper card for steps 2, 3, and 4 */}
-            <div className="border border-black rounded-2xl px-2 md:px-3 pt-3 md:pt-4 pb-3 md:pb-4 flex flex-col relative overflow-visible" style={{ height: '257px', background: 'linear-gradient(to bottom, rgba(34, 197, 94, 0.08) 0%, rgba(34, 197, 94, 0.15) 40%, rgba(34, 197, 94, 0.25) 70%, rgba(34, 197, 94, 0.35) 100%)' }}>
+            <div className="border border-gray-200 rounded-2xl px-2 md:px-3 pt-3 md:pt-4 pb-3 md:pb-4 flex flex-col relative overflow-visible" style={{ height: '257px', background: 'linear-gradient(to bottom, rgba(34, 197, 94, 0.08) 0%, rgba(34, 197, 94, 0.15) 40%, rgba(34, 197, 94, 0.25) 70%, rgba(34, 197, 94, 0.35) 100%)' }}>
               <p className="text-center text-lg font-light text-black mb-2 md:mb-3 flex-shrink-0 relative z-10">
                 {t.howItWorks.automatedLabel}
               </p>
@@ -447,7 +444,7 @@ export default function Home() {
             </div>
 
             {/* Arrow */}
-            <div className="hidden md:block -mx-4 relative z-10 mt-[124px] md:mt-[136px]">
+            <div className="hidden md:block -mx-4 relative z-10" style={{ marginTop: '141px' }}>
               <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
                 <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M9 5l7 7-7 7" />
@@ -467,7 +464,7 @@ export default function Home() {
                     setExpandedCard(5)
                   }
                 }}
-                className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 5 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
+                className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col md:mt-[57px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 5 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                 style={{ maxHeight: clickedCard === 5 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
               >
               <div className="bg-gradient-to-br from-white to-green-50 h-24 flex items-center justify-center flex-shrink-0 border-b border-green-100">
