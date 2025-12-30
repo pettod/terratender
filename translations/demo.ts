@@ -8,7 +8,7 @@ export const demoTranslations = {
     },
     howItWorks: {
       title: "Miten palvelu toimii",
-      subtitle: "Ostoprosessi on viisivaiheinen, ja ostajan tarvitsee aluksi vain kirjoittaa tarjouspyyntö ja lopuksi maksaa",
+      subtitle: "Ostoprosessi on viisivaiheinen, mutta ostajan tarvitsee vain kirjoittaa tarjouspyyntö ja hoitaa maksu",
       automatedLabel: "TerraTender hoitaa automaattisesti",
       readMore: "Lue lisää",
       step1: {
@@ -88,7 +88,7 @@ export const demoTranslations = {
     },
     howItWorks: {
       title: "How it works",
-      subtitle: "The procurement process consists of five steps and in the beginning, the buyer only needs to submit a request for quote and in the end, pay",
+      subtitle: "The procurement process consists of five steps but the buyer only needs to submit a request for quote and handle the payment",
       automatedLabel: "TerraTender handles automatically",
       readMore: "Read more",
       step1: {
