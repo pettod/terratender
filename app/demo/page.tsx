@@ -193,7 +193,7 @@ export default function Home() {
           <div 
             className="relative rounded-3xl py-24 px-8 overflow-hidden"
             style={{
-              background: 'linear-gradient(to bottom, rgba(22, 163, 74, 0.05) 0%, rgba(22, 163, 74, 0.12) 30%, rgba(22, 163, 74, 0.20) 60%, rgba(22, 163, 74, 0.30) 100%)'
+              background: 'linear-gradient(to bottom, white 25%, rgba(34, 197, 94, 0.12) 35%, rgba(34, 197, 94, 0.20) 60%, rgba(34, 197, 94, 0.30) 100%)'
             }}
           >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-4 relative z-10">
@@ -268,8 +268,8 @@ export default function Home() {
             </div>
 
             {/* Wrapper card for steps 2, 3, and 4 */}
-            <div className="border border-green-600 rounded-2xl px-2 md:px-3 pt-3 md:pt-4 pb-3 md:pb-4 flex flex-col relative overflow-visible" style={{ height: '252px', background: 'linear-gradient(to bottom, rgba(22, 163, 74, 0.08) 0%, rgba(22, 163, 74, 0.15) 40%, rgba(22, 163, 74, 0.25) 70%, rgba(22, 163, 74, 0.35) 100%)' }}>
-              <p className="text-center text-sm md:text-base font-semibold text-green-700 mb-2 md:mb-3 flex-shrink-0 relative z-10">
+            <div className="border border-black rounded-2xl px-2 md:px-3 pt-3 md:pt-4 pb-3 md:pb-4 flex flex-col relative overflow-visible" style={{ height: '257px', background: 'linear-gradient(to bottom, rgba(34, 197, 94, 0.08) 0%, rgba(34, 197, 94, 0.15) 40%, rgba(34, 197, 94, 0.25) 70%, rgba(34, 197, 94, 0.35) 100%)' }}>
+              <p className="text-center text-lg font-light text-black mb-2 md:mb-3 flex-shrink-0 relative z-10">
                 {t.howItWorks.automatedLabel}
               </p>
               <div className="flex flex-col md:flex-row items-start justify-center gap-1 md:gap-2 flex-1 relative z-10">
