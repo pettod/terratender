@@ -190,12 +190,18 @@ export default function Home() {
       {/* How It Works Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-16">
-            {t.howItWorks.title}
-          </h2>
-          
-          {/* Five Card Row */}
-          <div className="flex flex-col md:flex-row items-start justify-center gap-1 md:gap-2 mb-16 flex-wrap">
+          <div 
+            className="relative rounded-3xl py-24 px-8 overflow-hidden"
+            style={{
+              background: 'linear-gradient(to bottom, rgba(22, 163, 74, 0.03) 0%, rgba(22, 163, 74, 0.08) 50%, rgba(22, 163, 74, 0.15) 100%)'
+            }}
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-16 relative z-10">
+              {t.howItWorks.title}
+            </h2>
+            
+            {/* Five Card Row */}
+            <div className="flex flex-col md:flex-row items-start justify-center gap-1 md:gap-2 mb-16 flex-wrap relative z-10">
             {/* Step 1 */}
             <div className="relative overflow-visible" style={{ height: '252px', width: '100%', maxWidth: '220px' }}>
               <div 
@@ -208,7 +214,7 @@ export default function Home() {
                     setExpandedCard(1)
                   }
                 }}
-                className={`bg-white rounded-xl border overflow-visible w-full md:w-[220px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 ${clickedCard === 1 ? 'border-green-600 border-2' : 'border-gray-200'}`}
+                className={`bg-white rounded-2xl border overflow-visible w-full md:w-[220px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 1 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                 style={{ maxHeight: clickedCard === 1 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
               >
               <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0 rounded-t-xl">
@@ -275,7 +281,7 @@ export default function Home() {
                       setExpandedCard(2)
                     }
                   }}
-                  className={`bg-white rounded-xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 ${clickedCard === 2 ? 'border-green-600 border-2' : 'border-gray-200'}`}
+                  className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 2 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                   style={{ maxHeight: clickedCard === 2 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
                 >
                   <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
@@ -335,7 +341,7 @@ export default function Home() {
                       setExpandedCard(3)
                     }
                   }}
-                  className={`bg-white rounded-xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 ${clickedCard === 3 ? 'border-green-600 border-2' : 'border-gray-200'}`}
+                  className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 3 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                   style={{ maxHeight: clickedCard === 3 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
                 >
                   <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
@@ -395,7 +401,7 @@ export default function Home() {
                       setExpandedCard(4)
                     }
                   }}
-                  className={`bg-white rounded-xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 ${clickedCard === 4 ? 'border-green-600 border-2' : 'border-gray-200'}`}
+                  className={`bg-white rounded-2xl border overflow-hidden w-full md:w-[220px] flex flex-col cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 4 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                   style={{ maxHeight: clickedCard === 4 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
                 >
                   <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
@@ -458,7 +464,7 @@ export default function Home() {
                     setExpandedCard(5)
                   }
                 }}
-                className={`bg-white rounded-xl border overflow-visible w-full md:w-[220px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 ${clickedCard === 5 ? 'border-green-600 border-2' : 'border-gray-200'}`}
+                className={`bg-white rounded-2xl border overflow-visible w-full md:w-[220px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 shadow-xl hover:shadow-2xl ${clickedCard === 5 ? 'border-green-600 border-2 ring-4 ring-green-100' : 'border-gray-200'}`}
                 style={{ maxHeight: clickedCard === 5 ? '500px' : '200px', transition: 'max-height 0.3s ease-in-out, border-color 0.3s ease-in-out' }}
               >
               <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0 rounded-t-xl">
@@ -498,6 +504,7 @@ export default function Home() {
               </div>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </section>
