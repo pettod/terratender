@@ -16,6 +16,7 @@ export default function Home() {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false)
   const [isClosing, setIsClosing] = useState(false)
   const [isVideoHovered, setIsVideoHovered] = useState(false)
+  const [clickedCard, setClickedCard] = useState<number | null>(null)
   const carouselRef = useRef<HTMLDivElement>(null)
   const animationFrameRef = useRef<number>()
   const positionRef = useRef(0)
@@ -195,17 +196,35 @@ export default function Home() {
           {/* Five Card Row */}
           <div className="flex flex-col md:flex-row items-start justify-center gap-1 md:gap-2 mb-16 flex-wrap">
             {/* Step 1 */}
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden w-full md:w-[220px] h-[180px] flex flex-col mt-[48px] md:mt-[64px]">
+            <div 
+              onClick={() => setClickedCard(clickedCard === 1 ? null : 1)}
+              className={`bg-white rounded-xl border overflow-hidden w-full md:w-[220px] h-[200px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 ${clickedCard === 1 ? 'border-green-600 border-2' : 'border-gray-200'}`}
+            >
               <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
                 <span className="text-3xl font-bold text-gray-700">1</span>
               </div>
-              <div className="p-4 text-center flex-1 flex items-center justify-center">
-                <h3 className="text-lg font-semibold text-gray-900">{t.howItWorks.step1.title}</h3>
+              <div className="p-4 text-center flex-1 flex flex-col items-center justify-center">
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step1.title}</h3>
+                <a 
+                  href="#" 
+                  onClick={(e) => { e.preventDefault(); setClickedCard(clickedCard === 1 ? null : 1); }}
+                  className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1"
+                >
+                  <span className="border-b border-green-600 hover:border-green-700">Lue lisää</span>
+                  <svg 
+                    className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 1 ? 'rotate-180' : ''}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                  </svg>
+                </a>
               </div>
             </div>
 
             {/* Arrow */}
-            <div className="hidden md:block -mx-4 relative z-10 mt-[122px] md:mt-[138px]">
+            <div className="hidden md:block -mx-4 relative z-10 mt-[124px] md:mt-[136px]">
               <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
                 <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M9 5l7 7-7 7" />
@@ -214,25 +233,36 @@ export default function Home() {
             </div>
 
             {/* Wrapper card for steps 2, 3, and 4 */}
-            <div className="bg-gradient-to-br from-green-800 via-green-700 to-green-600 border-2 rounded-2xl p-4 md:p-6 flex flex-col relative overflow-hidden" style={{ borderColor: '#22c55e' }}>
-              {/* Bright green diagonal line from bottom left to top right */}
-              <div 
-                className="absolute inset-0 pointer-events-none rounded-2xl"
-                style={{
-                  background: 'linear-gradient(135deg, transparent 25%, rgba(144, 238, 144, 0.3) 45%, rgba(144, 238, 144, 0.4) 50%, rgba(144, 238, 144, 0.3) 55%, transparent 75%)'
-                }}
-              ></div>
-              <p className="text-center text-sm md:text-base font-semibold text-white mb-3 md:mb-4 flex-shrink-0 relative z-10">
-                Järjestelmä hoitaa käyttäjän puolesta
+            <div className="bg-green-50 border border-green-600 rounded-2xl px-2 md:px-3 pt-3 md:pt-4 pb-2 md:pb-3 flex flex-col relative overflow-hidden">
+              <p className="text-center text-sm md:text-base font-semibold text-green-700 mb-2 md:mb-3 flex-shrink-0 relative z-10">
+                TerraTender hoitaa automaattisesti
               </p>
               <div className="flex flex-col md:flex-row items-center justify-center gap-1 md:gap-2 flex-1 relative z-10">
                 {/* Step 2 */}
-                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden w-full md:w-[220px] h-[180px] flex flex-col">
+                <div 
+                  onClick={() => setClickedCard(clickedCard === 2 ? null : 2)}
+                  className={`bg-white rounded-xl border overflow-hidden w-full md:w-[220px] h-[200px] flex flex-col cursor-pointer transition-all duration-300 ${clickedCard === 2 ? 'border-green-600 border-2' : 'border-gray-200'}`}
+                >
                   <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
                     <span className="text-3xl font-bold text-gray-700">2</span>
                   </div>
-                  <div className="p-4 text-center flex-1 flex items-center justify-center">
-                    <h3 className="text-lg font-semibold text-gray-900">{t.howItWorks.step2.title}</h3>
+                  <div className="p-4 text-center flex-1 flex flex-col items-center justify-center">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step2.title}</h3>
+                    <a 
+                      href="#" 
+                      onClick={(e) => { e.preventDefault(); setClickedCard(clickedCard === 2 ? null : 2); }}
+                      className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1"
+                    >
+                      <span className="border-b border-green-600 hover:border-green-700">Lue lisää</span>
+                      <svg 
+                        className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 2 ? 'rotate-180' : ''}`}
+                        fill="none" 
+                        stroke="currentColor" 
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                      </svg>
+                    </a>
                   </div>
                 </div>
 
@@ -246,12 +276,30 @@ export default function Home() {
                 </div>
 
                 {/* Step 3 */}
-                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden w-full md:w-[220px] h-[180px] flex flex-col">
+                <div 
+                  onClick={() => setClickedCard(clickedCard === 3 ? null : 3)}
+                  className={`bg-white rounded-xl border overflow-hidden w-full md:w-[220px] h-[200px] flex flex-col cursor-pointer transition-all duration-300 ${clickedCard === 3 ? 'border-green-600 border-2' : 'border-gray-200'}`}
+                >
                   <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
                     <span className="text-3xl font-bold text-gray-700">3</span>
                   </div>
-                  <div className="p-4 text-center flex-1 flex items-center justify-center">
-                    <h3 className="text-lg font-semibold text-gray-900">{t.howItWorks.step3.title}</h3>
+                  <div className="p-4 text-center flex-1 flex flex-col items-center justify-center">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step3.title}</h3>
+                    <a 
+                      href="#" 
+                      onClick={(e) => { e.preventDefault(); setClickedCard(clickedCard === 3 ? null : 3); }}
+                      className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1"
+                    >
+                      <span className="border-b border-green-600 hover:border-green-700">Lue lisää</span>
+                      <svg 
+                        className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 3 ? 'rotate-180' : ''}`}
+                        fill="none" 
+                        stroke="currentColor" 
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                      </svg>
+                    </a>
                   </div>
                 </div>
 
@@ -265,19 +313,37 @@ export default function Home() {
                 </div>
 
                 {/* Step 4 */}
-                <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden w-full md:w-[220px] h-[180px] flex flex-col">
+                <div 
+                  onClick={() => setClickedCard(clickedCard === 4 ? null : 4)}
+                  className={`bg-white rounded-xl border overflow-hidden w-full md:w-[220px] h-[200px] flex flex-col cursor-pointer transition-all duration-300 ${clickedCard === 4 ? 'border-green-600 border-2' : 'border-gray-200'}`}
+                >
                   <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
                     <span className="text-3xl font-bold text-gray-700">4</span>
                   </div>
-                  <div className="p-4 text-center flex-1 flex items-center justify-center">
-                    <h3 className="text-lg font-semibold text-gray-900">{t.howItWorks.step4.title}</h3>
+                  <div className="p-4 text-center flex-1 flex flex-col items-center justify-center">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step4.title}</h3>
+                    <a 
+                      href="#" 
+                      onClick={(e) => { e.preventDefault(); setClickedCard(clickedCard === 4 ? null : 4); }}
+                      className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1"
+                    >
+                      <span className="border-b border-green-600 hover:border-green-700">Lue lisää</span>
+                      <svg 
+                        className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 4 ? 'rotate-180' : ''}`}
+                        fill="none" 
+                        stroke="currentColor" 
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                      </svg>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Arrow */}
-            <div className="hidden md:block -mx-4 relative z-10 mt-[122px] md:mt-[138px]">
+            <div className="hidden md:block -mx-4 relative z-10 mt-[124px] md:mt-[136px]">
               <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
                 <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M9 5l7 7-7 7" />
@@ -286,12 +352,30 @@ export default function Home() {
             </div>
 
             {/* Step 5 */}
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden w-full md:w-[220px] h-[180px] flex flex-col mt-[48px] md:mt-[64px]">
+            <div 
+              onClick={() => setClickedCard(clickedCard === 5 ? null : 5)}
+              className={`bg-white rounded-xl border overflow-hidden w-full md:w-[220px] h-[200px] flex flex-col mt-[40px] md:mt-[52px] cursor-pointer transition-all duration-300 ${clickedCard === 5 ? 'border-green-600 border-2' : 'border-gray-200'}`}
+            >
               <div className="bg-gray-100 h-24 flex items-center justify-center flex-shrink-0">
                 <span className="text-3xl font-bold text-gray-700">5</span>
               </div>
-              <div className="p-4 text-center flex-1 flex items-center justify-center">
-                <h3 className="text-lg font-semibold text-gray-900">{t.howItWorks.step5.title}</h3>
+              <div className="p-4 text-center flex-1 flex flex-col items-center justify-center">
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{t.howItWorks.step5.title}</h3>
+                <a 
+                  href="#" 
+                  onClick={(e) => { e.preventDefault(); setClickedCard(clickedCard === 5 ? null : 5); }}
+                  className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1"
+                >
+                  <span className="border-b border-green-600 hover:border-green-700">Lue lisää</span>
+                  <svg 
+                    className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 5 ? 'rotate-180' : ''}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                  </svg>
+                </a>
               </div>
             </div>
           </div>
