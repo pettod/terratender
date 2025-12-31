@@ -251,7 +251,7 @@ export default function Home() {
                   </div>
                   {/* Description appears below - positioned to not overlap with centered title */}
                   {expandedCard === 1 && (
-                    <p className="text-sm md:text-sm text-black font-light mt-24 md:mt-2 mb-4 leading-relaxed animate-fade-in w-[calc(100%+6rem)] -ml-24 pl-4 pr-4 md:w-full md:ml-0 md:px-0">
+                    <p className="text-sm md:text-sm text-black font-light mt-20 md:mt-2 mb-0 md:mb-4 leading-relaxed animate-fade-in w-[calc(100%+6rem)] -ml-24 pl-4 pr-0 md:w-full md:ml-0 md:px-0">
                       {t.howItWorks.step1.description}
                     </p>
                   )}
@@ -355,7 +355,7 @@ export default function Home() {
                       </div>
                       {/* Description appears below title */}
                       {expandedCard === 2 && (
-                        <p className="text-sm md:text-sm text-black font-light mt-24 md:mt-2 mb-4 leading-relaxed animate-fade-in w-[calc(100%+6rem)] -ml-24 pl-4 pr-4 md:w-full md:ml-0 md:px-0">
+                        <p className="text-sm md:text-sm text-black font-light mt-20 md:mt-2 mb-0 md:mb-4 leading-relaxed animate-fade-in w-[calc(100%+6rem)] -ml-24 pl-4 pr-0 md:w-full md:ml-0 md:px-0">
                           {t.howItWorks.step2.description}
                         </p>
                       )}
@@ -452,7 +452,7 @@ export default function Home() {
                       </div>
                       {/* Description appears below title */}
                       {expandedCard === 3 && (
-                        <p className="text-sm md:text-sm text-black font-light mt-24 md:mt-2 mb-4 leading-relaxed animate-fade-in w-[calc(100%+6rem)] -ml-24 pl-4 pr-4 md:w-full md:ml-0 md:px-0">
+                        <p className="text-sm md:text-sm text-black font-light mt-20 md:mt-2 mb-0 md:mb-4 leading-relaxed animate-fade-in w-[calc(100%+6rem)] -ml-24 pl-4 pr-0 md:w-full md:ml-0 md:px-0">
                           {t.howItWorks.step3.description}
                         </p>
                       )}
@@ -549,7 +549,7 @@ export default function Home() {
                       </div>
                       {/* Description appears below title */}
                       {expandedCard === 4 && (
-                        <p className="text-sm md:text-sm text-black font-light mt-24 md:mt-2 mb-4 leading-relaxed animate-fade-in w-[calc(100%+6rem)] -ml-24 pl-4 pr-4 md:w-full md:ml-0 md:px-0">
+                        <p className="text-sm md:text-sm text-black font-light mt-20 md:mt-2 mb-0 md:mb-4 leading-relaxed animate-fade-in w-[calc(100%+6rem)] -ml-24 pl-4 pr-0 md:w-full md:ml-0 md:px-0">
                           {t.howItWorks.step4.description}
                         </p>
                       )}
@@ -649,7 +649,7 @@ export default function Home() {
                   </div>
                   {/* Description appears below title */}
                   {expandedCard === 5 && (
-                    <p className="text-sm md:text-sm text-black font-light mt-24 md:mt-2 mb-4 leading-relaxed animate-fade-in w-[calc(100%+6rem)] -ml-24 pl-4 pr-4 md:w-full md:ml-0 md:px-0">
+                    <p className="text-sm md:text-sm text-black font-light mt-20 md:mt-2 mb-0 md:mb-4 leading-relaxed animate-fade-in w-[calc(100%+6rem)] -ml-24 pl-4 pr-0 md:w-full md:ml-0 md:px-0">
                       {t.howItWorks.step5.description}
                     </p>
                   )}
