@@ -27,6 +27,23 @@ export default function Home() {
   const CARD_GAP = 24
   const SCROLL_SPEED = 0.2 // pixels per frame
 
+  const updateCardWidths = () => {
+    if (!carouselRef.current) return
+
+    const track = carouselRef.current.querySelector('.carousel-track') as HTMLElement
+    if (!track) return
+
+    // Update width for all cards (both original and cloned)
+    const allCards = track.querySelectorAll('.carousel-card')
+    // Calculate width based on current window width to avoid stale state
+    const mobile = window.innerWidth < 768
+    const width = mobile ? '268px' : `${CARD_WIDTH}px`
+    
+    allCards.forEach((card) => {
+      (card as HTMLElement).style.width = width
+    })
+  }
+
   const setupCarousel = () => {
     if (!carouselRef.current) return
 
@@ -47,6 +64,9 @@ export default function Home() {
       clone.classList.add('carousel-card-clone')
       track.appendChild(clone)
     })
+
+    // Update widths after cloning to ensure consistency
+    updateCardWidths()
   }
 
   const recycleCardWhenOutOfView = () => {
@@ -92,6 +112,7 @@ export default function Home() {
   useEffect(() => {
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 768)
+      updateCardWidths() // Update card widths immediately on resize
     }
     
     checkMobile()
@@ -108,6 +129,16 @@ export default function Home() {
       }
     }
   }, [])
+
+  // Update card widths when isMobile changes (including cloned cards)
+  useEffect(() => {
+    // Small delay to ensure carousel is set up
+    const timeout = setTimeout(() => {
+      updateCardWidths()
+    }, 100)
+    
+    return () => clearTimeout(timeout)
+  }, [isMobile])
 
   const handleCloseModal = () => {
     setIsClosing(true)
