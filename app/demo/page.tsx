@@ -203,7 +203,7 @@ export default function Home() {
             {/* Five Card Row */}
             <div className="flex flex-col md:flex-row items-start justify-center gap-0 md:gap-2 mb-16 flex-wrap relative z-10">
             {/* Step 1 */}
-            <div className="relative overflow-visible md:h-[252px] w-[95%] md:w-auto mx-auto md:mx-0 md:max-w-[220px] mb-2 md:mb-0 md:px-0">
+            <div className="relative overflow-visible md:h-[252px] w-[calc(95%+1px)] md:w-auto mx-auto md:mx-0 md:max-w-[220px] mb-2 md:mb-0 md:px-0">
               <div 
                 onClick={() => {
                   if (clickedCard === 1) {
@@ -286,7 +286,7 @@ export default function Home() {
             </div>
 
             {/* Arrow */}
-            <div className="flex md:hidden justify-start -my-4 relative z-20 w-full pl-8">
+            <div className="flex md:hidden justify-start -my-4 relative z-20 w-full pl-[33px]">
               <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
                 <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M19 9l-7 7-7-7" />
@@ -585,7 +585,7 @@ export default function Home() {
             </div>
 
             {/* Arrow */}
-            <div className="flex md:hidden justify-start -my-4 relative z-20 w-full pl-8">
+            <div className="flex md:hidden justify-start -my-4 relative z-20 w-full pl-[33px]">
               <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
                 <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M19 9l-7 7-7-7" />
@@ -601,7 +601,7 @@ export default function Home() {
             </div>
 
             {/* Step 5 */}
-            <div className="relative overflow-visible md:h-[252px] w-[95%] md:w-auto mx-auto md:mx-0 md:max-w-[220px] md:px-0">
+            <div className="relative overflow-visible md:h-[252px] w-[calc(95%+1px)] md:w-auto mx-auto md:mx-0 md:max-w-[220px] md:px-0">
               <div 
                 onClick={() => {
                   if (clickedCard === 5) {
