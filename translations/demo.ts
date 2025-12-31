@@ -21,7 +21,7 @@ export const demoTranslations = {
       },
       step3: {
         title: "Kilpailutus",
-        description: "Järjestelmä pyytää tarjoukset, kilpailuttaa tuotteet toimittajien välillä sekä neuvottelee toimitusajat ja -ehdot."
+        description: "Järjestelmä pyytää tarjoukset, kilpailuttaa tuotteet toimittajien välillä sekä neuvottelee toimitusajat ja \u2011ehdot."
       },
       step4: {
         title: "Tarjousoptimointi",
