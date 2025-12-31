@@ -277,7 +277,7 @@ export default function Home() {
                         setExpandedCard(1)
                       }
                     }}
-                    className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
+                    className="text-green-600 hover:text-green-700 text-sm font-light inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
                   >
                     <span className="border-b border-green-600 hover:border-green-700">{t.howItWorks.readMore}</span>
                     <svg 
@@ -286,7 +286,7 @@ export default function Home() {
                       stroke="currentColor" 
                       viewBox="0 0 24 24"
                     >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
                     </svg>
                   </a>
                 </div>
@@ -381,7 +381,7 @@ export default function Home() {
                             setExpandedCard(2)
                           }
                         }}
-                        className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
+                        className="text-green-600 hover:text-green-700 text-sm font-light inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
                       >
                         <span className="border-b border-green-600 hover:border-green-700">{t.howItWorks.readMore}</span>
                         <svg 
@@ -390,7 +390,7 @@ export default function Home() {
                           stroke="currentColor" 
                           viewBox="0 0 24 24"
                         >
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
                         </svg>
                       </a>
                     </div>
@@ -478,7 +478,7 @@ export default function Home() {
                             setExpandedCard(3)
                           }
                         }}
-                        className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
+                        className="text-green-600 hover:text-green-700 text-sm font-light inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
                       >
                         <span className="border-b border-green-600 hover:border-green-700">{t.howItWorks.readMore}</span>
                         <svg 
@@ -487,7 +487,7 @@ export default function Home() {
                           stroke="currentColor" 
                           viewBox="0 0 24 24"
                         >
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
                         </svg>
                       </a>
                     </div>
@@ -575,7 +575,7 @@ export default function Home() {
                             setExpandedCard(4)
                           }
                         }}
-                        className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
+                        className="text-green-600 hover:text-green-700 text-sm font-light inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
                       >
                         <span className="border-b border-green-600 hover:border-green-700">{t.howItWorks.readMore}</span>
                         <svg 
@@ -584,7 +584,7 @@ export default function Home() {
                           stroke="currentColor" 
                           viewBox="0 0 24 24"
                         >
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
                         </svg>
                       </a>
                     </div>
@@ -675,7 +675,7 @@ export default function Home() {
                         setExpandedCard(5)
                       }
                     }}
-                    className="text-green-600 hover:text-green-700 text-sm font-bold inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
+                    className="text-green-600 hover:text-green-700 text-sm font-light inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
                   >
                     <span className="border-b border-green-600 hover:border-green-700">{t.howItWorks.readMore}</span>
                     <svg 
@@ -684,7 +684,7 @@ export default function Home() {
                       stroke="currentColor" 
                       viewBox="0 0 24 24"
                     >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 15l7-7 7 7" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
                     </svg>
                   </a>
                 </div>
