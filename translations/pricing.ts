@@ -18,7 +18,7 @@ export const pricingTranslations = {
       },
       standard: {
         name: 'Standard',
-        description: 'Standard-hinnoittelu',
+        description: 'Ansaitse myyntibonus',
         badge: 'Suosituin',
         earlyBird: {
           title: 'Early bird -tarjous',
@@ -34,7 +34,7 @@ export const pricingTranslations = {
       },
       premium: {
         name: 'Premium',
-        description: 'Premium-hinnoittelu ja etuudet',
+        description: 'Premium-bonus ja etuudet',
         features: [
           'Kaikki Standard-paketin edut',
           'Tehostettu näkyvyys algoritmeissa',
@@ -63,7 +63,7 @@ export const pricingTranslations = {
       },
       standard: {
         name: 'Standard',
-        description: 'Standard pricing',
+        description: 'Earn a sales bonus',
         badge: 'Most popular',
         earlyBird: {
           title: 'Early bird offer',
@@ -79,7 +79,7 @@ export const pricingTranslations = {
       },
       premium: {
         name: 'Premium',
-        description: 'Premium pricing and benefits',
+        description: 'Premium bonus and benefits',
         features: [
           'All Standard plan benefits',
           'Enhanced visibility in algorithms',
