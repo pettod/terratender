@@ -175,7 +175,7 @@ export default function Home() {
       <section className="w-full pt-8 pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           {/* Card Container with Fading Image Background */}
-          <div className="relative rounded-3xl pt-4 pb-[14rem] md:pb-[20rem] overflow-hidden bg-white">
+          <div className="relative rounded-3xl pt-4 pb-[11.2rem] md:pb-[20rem] overflow-hidden bg-white">
             {/* Background Image with Fade Effect */}
             <div 
               className="absolute inset-0"
