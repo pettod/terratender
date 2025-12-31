@@ -207,7 +207,7 @@ export default function Home() {
               </Link>
                 <button
                   onClick={() => setIsVideoModalOpen(true)}
-                  className="inline-flex items-center gap-2 border-2 border-green-600 text-green-600 bg-white hover:border-green-700 hover:text-green-700 px-10 py-2 rounded-full font-medium text-base md:text-lg transition-colors duration-100"
+                  className="inline-flex items-center gap-2 border-2 border-green-600 text-green-600 bg-white/50 hover:border-green-700 hover:text-green-700 px-10 py-2 rounded-full font-medium text-base md:text-lg transition-colors duration-100"
                 >
                   <svg
                     className="w-5 h-5"
