@@ -18,6 +18,7 @@ export default function Home() {
   const [isVideoHovered, setIsVideoHovered] = useState(false)
   const [clickedCard, setClickedCard] = useState<number | null>(null)
   const [expandedCard, setExpandedCard] = useState<number | null>(null)
+  const [isMobile, setIsMobile] = useState(false)
   const carouselRef = useRef<HTMLDivElement>(null)
   const animationFrameRef = useRef<number>()
   const positionRef = useRef(0)
@@ -89,11 +90,19 @@ export default function Home() {
   }
 
   useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768)
+    }
+    
+    checkMobile()
+    window.addEventListener('resize', checkMobile)
+    
     setupCarousel()
     lastTimeRef.current = 0
     animationFrameRef.current = requestAnimationFrame(updateFrame)
 
     return () => {
+      window.removeEventListener('resize', checkMobile)
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current)
       }
@@ -722,7 +731,7 @@ export default function Home() {
                     key={testimonial.id}
                     className="carousel-card flex-shrink-0"
                     style={{
-                      width: typeof window !== 'undefined' && window.innerWidth < 768 ? '268px' : `${CARD_WIDTH}px`,
+                      width: isMobile ? '268px' : `${CARD_WIDTH}px`,
                       height: '245px'
                     }}
                   >
