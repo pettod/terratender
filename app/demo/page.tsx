@@ -279,7 +279,7 @@ export default function Home() {
                     }}
                     className="text-green-600 hover:text-green-700 text-sm font-light inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
                   >
-                    <span className="border-b border-green-600 hover:border-green-700">{t.howItWorks.readMore}</span>
+                    <span className="border-b border-green-600 hover:border-green-700">{clickedCard === 1 ? t.howItWorks.readLess : t.howItWorks.readMore}</span>
                     <svg 
                       className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 1 ? 'rotate-180' : ''}`}
                       fill="none" 
@@ -383,7 +383,7 @@ export default function Home() {
                         }}
                         className="text-green-600 hover:text-green-700 text-sm font-light inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
                       >
-                        <span className="border-b border-green-600 hover:border-green-700">{t.howItWorks.readMore}</span>
+                        <span className="border-b border-green-600 hover:border-green-700">{clickedCard === 2 ? t.howItWorks.readLess : t.howItWorks.readMore}</span>
                         <svg 
                           className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 2 ? 'rotate-180' : ''}`}
                           fill="none" 
@@ -480,7 +480,7 @@ export default function Home() {
                         }}
                         className="text-green-600 hover:text-green-700 text-sm font-light inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
                       >
-                        <span className="border-b border-green-600 hover:border-green-700">{t.howItWorks.readMore}</span>
+                        <span className="border-b border-green-600 hover:border-green-700">{clickedCard === 3 ? t.howItWorks.readLess : t.howItWorks.readMore}</span>
                         <svg 
                           className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 3 ? 'rotate-180' : ''}`}
                           fill="none" 
@@ -577,7 +577,7 @@ export default function Home() {
                         }}
                         className="text-green-600 hover:text-green-700 text-sm font-light inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
                       >
-                        <span className="border-b border-green-600 hover:border-green-700">{t.howItWorks.readMore}</span>
+                        <span className="border-b border-green-600 hover:border-green-700">{clickedCard === 4 ? t.howItWorks.readLess : t.howItWorks.readMore}</span>
                         <svg 
                           className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 4 ? 'rotate-180' : ''}`}
                           fill="none" 
@@ -677,7 +677,7 @@ export default function Home() {
                     }}
                     className="text-green-600 hover:text-green-700 text-sm font-light inline-flex items-center gap-1 mt-2 md:mt-0 hidden md:inline-flex"
                   >
-                    <span className="border-b border-green-600 hover:border-green-700">{t.howItWorks.readMore}</span>
+                    <span className="border-b border-green-600 hover:border-green-700">{clickedCard === 5 ? t.howItWorks.readLess : t.howItWorks.readMore}</span>
                     <svg 
                       className={`w-4 h-4 transition-transform duration-300 ${clickedCard === 5 ? 'rotate-180' : ''}`}
                       fill="none" 
