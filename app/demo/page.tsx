@@ -200,7 +200,7 @@ export default function Home() {
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <div 
-            className="relative rounded-3xl py-24 px-0 md:px-8 overflow-hidden bg-white"
+            className="relative rounded-3xl py-0 px-0 md:px-8 overflow-visible bg-white"
           >
             <h2 className="text-2xl md:text-4xl font-bold text-gray-900 text-center mb-4 relative z-10">
               {t.howItWorks.title}
