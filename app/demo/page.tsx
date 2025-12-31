@@ -144,7 +144,7 @@ export default function Home() {
       <section className="w-full pt-8 pb-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           {/* Card Container with Fading Image Background */}
-          <div className="relative rounded-3xl pt-4 pb-[20rem] overflow-hidden bg-white">
+          <div className="relative rounded-3xl pt-4 pb-[14rem] md:pb-[20rem] overflow-hidden bg-white">
             {/* Background Image with Fade Effect */}
             <div 
               className="absolute inset-0"
@@ -160,7 +160,7 @@ export default function Home() {
             ></div>
 
             {/* Heading Section */}
-            <div className="text-center mb-6 relative z-10 px-2.5 md:px-12 pt-[8rem] w-[95%] md:w-auto mx-auto">
+            <div className="text-center mb-6 relative z-10 px-2.5 md:px-12 pt-[5.6rem] md:pt-[8rem] w-[95%] md:w-auto mx-auto">
               <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
                 {t.hero.title}
               </h2>
