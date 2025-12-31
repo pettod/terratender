@@ -236,7 +236,7 @@ export default function Home() {
             <h2 className="text-2xl md:text-4xl font-bold text-gray-900 text-center mb-4 relative z-10">
               {t.howItWorks.title}
             </h2>
-            <p className="text-base md:text-lg text-black text-center mb-16 relative z-10 max-w-3xl mx-auto font-light">
+            <p className="text-base md:text-lg text-black text-center mb-16 relative z-10 max-w-2xl mx-auto font-light">
               {t.howItWorks.subtitle}
             </p>
             
