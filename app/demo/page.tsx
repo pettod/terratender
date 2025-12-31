@@ -170,13 +170,13 @@ export default function Home() {
               <div className="flex items-center justify-center gap-4 flex-wrap">
               <Link
                 href={getLocalizedPath('/request-for-quote', language)}
-                  className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-3 rounded-full font-semibold text-base md:text-lg transition-colors duration-100"
+                  className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-2 rounded-full font-medium text-base md:text-lg transition-colors duration-100"
               >
                 {t.hero.cta}
               </Link>
                 <button
                   onClick={() => setIsVideoModalOpen(true)}
-                  className="inline-flex items-center gap-2 border-2 border-green-600 text-green-600 bg-white hover:border-green-700 hover:text-green-700 px-10 py-3 rounded-full font-semibold text-base md:text-lg transition-colors duration-100"
+                  className="inline-flex items-center gap-2 border-2 border-green-600 text-green-600 bg-white hover:border-green-700 hover:text-green-700 px-10 py-2 rounded-full font-medium text-base md:text-lg transition-colors duration-100"
                 >
                   <svg
                     className="w-5 h-5"
@@ -761,7 +761,7 @@ export default function Home() {
           </p>
           <Link
             href={getLocalizedPath('/request-for-quote', language)}
-            className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-3 rounded-full font-semibold text-base md:text-lg transition-colors duration-100"
+            className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-2 rounded-full font-medium text-base md:text-lg transition-colors duration-100"
           >
             {t.whyUs.cta}
           </Link>
