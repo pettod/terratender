@@ -302,7 +302,7 @@ export default function Home() {
             </div>
 
             {/* Wrapper card for steps 2, 3, and 4 */}
-            <div className="border border-gray-200 rounded-2xl px-2 md:px-3 pt-3 md:pt-4 pb-3 md:pb-4 flex flex-col relative overflow-visible md:h-[257px] w-[95%] md:w-auto mx-auto md:mx-0 mb-2 md:mb-0" style={{ background: 'linear-gradient(to bottom, rgba(22, 163, 74, 0.08) 0%, rgba(22, 163, 74, 0.25) 30%, rgba(22, 163, 74, 0.4) 70%, rgba(22, 163, 74, 0.8) 100%)' }}>
+            <div className="border border-gray-200 rounded-2xl px-2 md:px-3 pt-3 md:pt-4 pb-3 md:pb-4 flex flex-col relative overflow-visible md:h-[257px] w-full md:w-auto mx-auto md:mx-0 mb-2 md:mb-0" style={{ background: 'linear-gradient(to bottom, rgba(22, 163, 74, 0.08) 0%, rgba(22, 163, 74, 0.25) 30%, rgba(22, 163, 74, 0.4) 70%, rgba(22, 163, 74, 0.8) 100%)' }}>
               <p className="text-center text-base md:text-lg font-light text-black mb-2 md:mb-3 flex-shrink-0 relative z-10">
                 {t.howItWorks.automatedLabel}
               </p>
