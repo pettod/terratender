@@ -286,7 +286,7 @@ export default function Home() {
             </div>
 
             {/* Arrow */}
-            <div className="flex md:hidden justify-start -my-4 relative z-20 w-full pl-[33px]">
+            <div className="flex md:hidden justify-start -mt-5 -mb-3 relative z-20 w-full pl-[33px]">
               <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
                 <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M19 9l-7 7-7-7" />
@@ -585,7 +585,7 @@ export default function Home() {
             </div>
 
             {/* Arrow */}
-            <div className="flex md:hidden justify-start -my-4 relative z-20 w-full pl-[33px]">
+            <div className="flex md:hidden justify-start -mt-5 -mb-3 relative z-20 w-full pl-[33px]">
               <div className="bg-green-600 rounded-full w-8 h-8 flex items-center justify-center shadow-lg">
                 <svg className="w-5 h-5" fill="none" stroke="white" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M19 9l-7 7-7-7" />
