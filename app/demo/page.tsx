@@ -722,7 +722,7 @@ export default function Home() {
                     key={testimonial.id}
                     className="carousel-card flex-shrink-0"
                     style={{
-                      width: `${CARD_WIDTH}px`,
+                      width: typeof window !== 'undefined' && window.innerWidth < 768 ? '268px' : `${CARD_WIDTH}px`,
                       height: '245px'
                     }}
                   >
