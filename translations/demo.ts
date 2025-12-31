@@ -113,7 +113,7 @@ export const demoTranslations = {
       }
     },
     testimonials: {
-      title: "Our customers' experiences",
+      title: "Customer testimonials",
       description: "Read what customers say about the largest landscaping marketplace, where you can order all green services across Finland",
       items: [
         {
