@@ -192,22 +192,22 @@ export default function Home() {
 
             {/* Heading Section */}
             <div className="text-center mb-6 relative z-10 px-2.5 md:px-12 pt-[5.6rem] md:pt-[8rem] w-[95%] md:w-auto mx-auto">
-              <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
+              <h2 className="text-2xl md:text-5xl font-bold text-gray-900 mb-4">
                 {t.hero.title}
               </h2>
-              <p className="text-base md:text-xl text-black font-light max-w-2xl mx-auto mb-6">
+              <p className="text-sm md:text-xl text-black font-light max-w-2xl mx-auto mb-6">
                 {t.hero.description}
               </p>
               <div className="flex items-center justify-center gap-4 flex-wrap">
               <Link
                 href={getLocalizedPath('/request-for-quote', language)}
-                  className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-2 rounded-full font-medium text-base md:text-lg transition-colors duration-100"
+                  className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-2 rounded-full font-medium text-sm md:text-lg transition-colors duration-100"
               >
                 {t.hero.cta}
               </Link>
                 <button
                   onClick={() => setIsVideoModalOpen(true)}
-                  className="inline-flex items-center gap-2 border-2 border-green-600 text-green-600 bg-white/50 hover:border-green-700 hover:text-green-700 px-10 py-2 rounded-full font-medium text-base md:text-lg transition-colors duration-100"
+                  className="inline-flex items-center gap-2 border-2 border-green-600 text-green-600 bg-white/50 hover:border-green-700 hover:text-green-700 px-10 py-2 rounded-full font-medium text-sm md:text-lg transition-colors duration-100"
                 >
                   <svg
                     className="w-5 h-5"
@@ -233,10 +233,10 @@ export default function Home() {
           <div 
             className="relative rounded-3xl py-0 px-0 md:px-8 overflow-visible bg-white"
           >
-            <h2 className="text-2xl md:text-4xl font-bold text-gray-900 text-center mb-4 relative z-10">
+            <h2 className="text-xl md:text-4xl font-bold text-gray-900 text-center mb-4 relative z-10">
               {t.howItWorks.title}
             </h2>
-            <p className="text-base md:text-lg text-black text-center mb-16 relative z-10 max-w-2xl mx-auto font-light">
+            <p className="text-sm md:text-lg text-black text-center mb-16 relative z-10 max-w-2xl mx-auto font-light">
               {t.howItWorks.subtitle}
             </p>
             
@@ -264,7 +264,7 @@ export default function Home() {
                 <div className="p-4 flex-1 flex flex-col justify-center md:text-center md:items-center md:justify-center relative min-h-20 md:min-h-0">
                   {/* Title and mobile caret on same line - vertically centered with image */}
                   <div className="flex items-center justify-between md:justify-center mb-0 md:mb-2 absolute md:relative top-[40px] md:top-auto -translate-y-1/2 md:translate-y-0 left-4 md:left-auto right-4 md:right-auto w-[calc(100%-2rem)] md:w-auto">
-                    <h3 className="text-base md:text-lg font-semibold text-gray-900">{t.howItWorks.step1.title}</h3>
+                    <h3 className="text-sm md:text-lg font-semibold text-gray-900">{t.howItWorks.step1.title}</h3>
                     {/* Mobile caret on right side */}
                     <button
                       onClick={() => {
@@ -343,7 +343,7 @@ export default function Home() {
 
             {/* Wrapper card for steps 2, 3, and 4 */}
             <div className="border border-gray-200 rounded-2xl px-2 md:px-3 pt-3 md:pt-4 pb-3 md:pb-4 flex flex-col relative overflow-visible md:h-[257px] w-full md:w-auto mx-auto md:mx-0 mb-2 md:mb-0" style={{ background: 'linear-gradient(to bottom, rgba(22, 163, 74, 0.08) 0%, rgba(22, 163, 74, 0.25) 30%, rgba(22, 163, 74, 0.4) 70%, rgba(22, 163, 74, 0.8) 100%)' }}>
-              <p className="text-center text-base md:text-lg font-light text-black mb-2 md:mb-3 flex-shrink-0 relative z-10">
+              <p className="text-center text-sm md:text-lg font-light text-black mb-2 md:mb-3 flex-shrink-0 relative z-10">
                 {t.howItWorks.automatedLabel}
               </p>
               <div className="flex flex-col md:flex-row items-start justify-center gap-1 md:gap-2 flex-1 relative z-10">
@@ -368,7 +368,7 @@ export default function Home() {
                     <div className="p-4 flex-1 flex flex-col justify-center md:text-center md:items-center md:justify-center relative min-h-20 md:min-h-0">
                       {/* Title and mobile caret on same line - vertically centered with image */}
                       <div className="flex items-center justify-between md:justify-center mb-0 md:mb-2 absolute md:relative top-[40px] md:top-auto -translate-y-1/2 md:translate-y-0 left-4 md:left-auto right-4 md:right-auto w-[calc(100%-2rem)] md:w-auto">
-                        <h3 className="text-base md:text-lg font-semibold text-gray-900">{t.howItWorks.step2.title}</h3>
+                        <h3 className="text-sm md:text-lg font-semibold text-gray-900">{t.howItWorks.step2.title}</h3>
                         {/* Mobile caret on right side */}
                         <button
                           onClick={() => {
@@ -465,7 +465,7 @@ export default function Home() {
                     <div className="p-4 flex-1 flex flex-col justify-center md:text-center md:items-center md:justify-center relative min-h-20 md:min-h-0">
                       {/* Title and mobile caret on same line - vertically centered with image */}
                       <div className="flex items-center justify-between md:justify-center mb-0 md:mb-2 absolute md:relative top-[40px] md:top-auto -translate-y-1/2 md:translate-y-0 left-4 md:left-auto right-4 md:right-auto w-[calc(100%-2rem)] md:w-auto">
-                        <h3 className="text-base md:text-lg font-semibold text-gray-900">{t.howItWorks.step3.title}</h3>
+                        <h3 className="text-sm md:text-lg font-semibold text-gray-900">{t.howItWorks.step3.title}</h3>
                         {/* Mobile caret on right side */}
                         <button
                           onClick={() => {
@@ -562,7 +562,7 @@ export default function Home() {
                     <div className="p-4 flex-1 flex flex-col justify-center md:text-center md:items-center md:justify-center relative min-h-20 md:min-h-0">
                       {/* Title and mobile caret on same line - vertically centered with image */}
                       <div className="flex items-center justify-between md:justify-center mb-0 md:mb-2 absolute md:relative top-[40px] md:top-auto -translate-y-1/2 md:translate-y-0 left-4 md:left-auto right-4 md:right-auto w-[calc(100%-2rem)] md:w-auto">
-                        <h3 className="text-base md:text-lg font-semibold text-gray-900">{t.howItWorks.step4.title}</h3>
+                        <h3 className="text-sm md:text-lg font-semibold text-gray-900">{t.howItWorks.step4.title}</h3>
                         {/* Mobile caret on right side */}
                         <button
                           onClick={() => {
@@ -662,7 +662,7 @@ export default function Home() {
                 <div className="p-4 flex-1 flex flex-col justify-center md:text-center md:items-center md:justify-center relative min-h-20 md:min-h-0">
                   {/* Title and mobile caret on same line - vertically centered with image */}
                   <div className="flex items-center justify-between md:justify-center mb-0 md:mb-2 absolute md:relative top-[40px] md:top-auto -translate-y-1/2 md:translate-y-0 left-4 md:left-auto right-4 md:right-auto w-[calc(100%-2rem)] md:w-auto">
-                    <h3 className="text-base md:text-lg font-semibold text-gray-900">{t.howItWorks.step5.title}</h3>
+                    <h3 className="text-sm md:text-lg font-semibold text-gray-900">{t.howItWorks.step5.title}</h3>
                     {/* Mobile caret on right side */}
                     <button
                       onClick={() => {
@@ -739,10 +739,10 @@ export default function Home() {
           >
             {/* Heading Section */}
             <div className="text-center mb-6 relative z-10 px-2.5 md:px-16 w-[95%] md:w-auto mx-auto">
-              <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-4">
+              <h2 className="text-xl md:text-4xl font-bold text-gray-900 mb-4">
                 {t.testimonials.title}
               </h2>
-              <p className="text-base md:text-lg text-black font-light max-w-2xl mx-auto mb-20">
+              <p className="text-sm md:text-lg text-black font-light max-w-2xl mx-auto mb-20">
                 {t.testimonials.description}
               </p>
             </div>
@@ -784,15 +784,15 @@ export default function Home() {
       {/* Why Us / CTA Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-2xl md:text-4xl font-bold text-gray-900 mb-6">
+          <h2 className="text-xl md:text-4xl font-bold text-gray-900 mb-6">
             {t.whyUs.title}
           </h2>
-          <p className="text-base md:text-lg text-black font-light mx-auto mb-6">
+          <p className="text-sm md:text-lg text-black font-light mx-auto mb-6">
             {t.whyUs.description}
           </p>
           <Link
             href={getLocalizedPath('/request-for-quote', language)}
-            className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-2 rounded-full font-medium text-base md:text-lg transition-colors duration-100"
+            className="inline-block bg-green-600 text-white hover:bg-green-700 px-10 py-2 rounded-full font-medium text-sm md:text-lg transition-colors duration-100"
           >
             {t.whyUs.cta}
           </Link>
