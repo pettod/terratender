@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   icons: {
     icon: '/favicon.ico',
   },
+  metadataBase: new URL('https://terratender.fi'),
+  alternates: {
+    canonical: '/',
+  },
 }
 
 export default function RootLayout({
