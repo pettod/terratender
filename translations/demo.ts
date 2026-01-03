@@ -116,7 +116,7 @@ export const demoTranslations = {
     },
     testimonials: {
       title: "Customer testimonials",
-      description: "Read what customers say about the largest landscaping marketplace, where you can order all green services across Finland",
+      description: "Read what customers say about the largest landscaping marketplace, where you can order all landscaping services across Finland",
       items: [
         {
           id: 1,
