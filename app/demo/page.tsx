@@ -219,7 +219,7 @@ export default function Home() {
                     <circle cx="12" cy="12" r="10" strokeWidth="2"/>
                     <path d="M10 8l6 4-6 4V8z" fill="currentColor"/>
                   </svg>
-                  {t.hero.watchDemo}
+                  {t.hero.watchIntro}
                 </button>
               </div>
             </div>
