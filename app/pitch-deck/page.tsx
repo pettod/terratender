@@ -230,11 +230,11 @@ export default function PitchDeckPage() {
                     <div className="flex justify-center items-start gap-6 relative">
                       {/* Summer 2026 */}
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
-                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[140px] flex flex-col justify-center transition-colors duration-200">
+                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
                           Finland (initial market)
                           </p>
-                          <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white mt-2 text-left">
+                          <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white mt-2 text-left opacity-60">
                             <li>700 suppliers onboarded</li>
                             <li>$100M GMV processed</li>
                             <li>2.5% take rate → $2.5M revenue</li>
@@ -246,11 +246,11 @@ export default function PitchDeckPage() {
                       
                       {/* Summer 2027 */}
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
-                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[140px] flex flex-col justify-center transition-colors duration-200">
+                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
                             USA (scale market)
                           </p>
-                          <ul className="list-disc list-inside text-xs md:text-sm font-light text-white text-left mt-2">
+                          <ul className="list-disc list-inside text-xs md:text-sm font-light text-white text-left mt-2 opacity-60">
                             <li>50,000 suppliers onboarded</li>
                             <li>Replicating proven Finland GTM + liquidity model</li>
                           </ul>
@@ -261,11 +261,11 @@ export default function PitchDeckPage() {
                       
                       {/* Summer 2028 */}
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
-                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[140px] flex flex-col justify-center transition-colors duration-200">
+                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
                             European expansion
                           </p>
-                          <ul className="list-disc list-inside text-xs md:text-sm font-light text-white text-left mt-2">
+                          <ul className="list-disc list-inside text-xs md:text-sm font-light text-white text-left mt-2 opacity-60">
                             <li>Germany, Poland, The Netherlands</li>
                             <li>Shared supplier networks</li>
                             <li>Easier expansion due to ecosystem overlap</li>
@@ -276,7 +276,7 @@ export default function PitchDeckPage() {
                       </div>
                       
                       {/* Timeline Line - positioned to go through circles */}
-                      <div className="absolute left-0 right-0 top-[164px] h-[1px] z-0" style={{ background: 'linear-gradient(to right, transparent 0%, rgba(255,255,255,0.2) 15%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.2) 85%, transparent 100%)' }}></div>
+                      <div className="absolute left-0 right-0 top-[204px] h-[1px] z-0" style={{ background: 'linear-gradient(to right, transparent 0%, rgba(255,255,255,0.2) 15%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.2) 85%, transparent 100%)' }}></div>
                     </div>
                   </div>
                 </div>
