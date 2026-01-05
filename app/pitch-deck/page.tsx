@@ -197,26 +197,51 @@ export default function PitchDeckPage() {
             <div className="w-full h-full p-12 flex flex-col">
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Projections</h2>
               <div className="flex-1 flex items-center justify-center">
-                <div className="max-w-4xl mx-auto space-y-8 w-full">
-                <div className="space-y-3">
-                  <p className="text-2xl md:text-3xl font-light text-white">
-                    <strong className="font-normal">Summer 2026:</strong> 1,000 Finnish suppliers onboarded
-                  </p>
-                  <ul className="list-disc list-inside space-y-2 text-lg md:text-xl font-light text-white ml-4">
-                    <li>$100M in processed payments</li>
-                    <li>$2.5M in revenue</li>
-                  </ul>
-                </div>
-                <div className="space-y-3">
-                  <p className="text-2xl md:text-3xl font-light text-white">
-                    <strong className="font-normal">Summer 2027:</strong> 10,000 US suppliers onboarded
-                  </p>
-                </div>
-                <div className="space-y-3">
-                  <p className="text-2xl md:text-3xl font-light text-white">
-                    <strong className="font-normal">Summer 2028:</strong> → Germany, Poland, The Netherlands
-                  </p>
-                </div>
+                <div className="max-w-6xl mx-auto w-full">
+                  <div className="relative">
+                    {/* Timeline Container */}
+                    <div className="flex justify-center items-start gap-6 relative">
+                      {/* Summer 2026 */}
+                      <div className="flex flex-col items-center max-w-[280px] relative z-10">
+                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[140px] flex flex-col justify-center transition-colors duration-200">
+                          <p className="text-base md:text-lg font-light text-white text-center">
+                            1,000 Finnish suppliers onboarded
+                          </p>
+                          <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white mt-2 text-center">
+                            <li>$100M in processed payments</li>
+                            <li>$2.5M in revenue</li>
+                          </ul>
+                        </div>
+                        <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
+                        <p className="text-base md:text-lg font-light text-white mt-3">Summer 2026</p>
+                      </div>
+                      
+                      {/* Summer 2027 */}
+                      <div className="flex flex-col items-center max-w-[280px] relative z-10">
+                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[140px] flex flex-col justify-center transition-colors duration-200">
+                          <p className="text-base md:text-lg font-light text-white text-center">
+                            10,000 US suppliers onboarded
+                          </p>
+                        </div>
+                        <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
+                        <p className="text-base md:text-lg font-light text-white mt-3">Summer 2027</p>
+                      </div>
+                      
+                      {/* Summer 2028 */}
+                      <div className="flex flex-col items-center max-w-[280px] relative z-10">
+                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[140px] flex flex-col justify-center transition-colors duration-200">
+                          <p className="text-base md:text-lg font-light text-white text-center">
+                            → Germany, Poland, The Netherlands
+                          </p>
+                        </div>
+                        <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
+                        <p className="text-base md:text-lg font-light text-white mt-3">Summer 2028</p>
+                      </div>
+                      
+                      {/* Timeline Line - positioned to go through circles */}
+                      <div className="absolute left-0 right-0 top-[164px] h-[1px] z-0" style={{ background: 'linear-gradient(to right, transparent 0%, rgba(255,255,255,0.2) 15%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.2) 85%, transparent 100%)' }}></div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
