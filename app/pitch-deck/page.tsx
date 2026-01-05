@@ -65,9 +65,9 @@ export default function PitchDeckPage() {
               <p className="text-xl md:text-2xl font-light text-white mb-4 text-center italic">Landscape procurement with one click</p>
               <a 
                 href="https://terratender.fi/en/demo" 
-                className="text-green-600 hover:text-green-700 underline text-center text-lg md:text-xl"
+                className="inline-block text-white border border-gray-600 hover:border-white rounded-full px-6 py-2 text-center text-lg md:text-xl transition-all duration-200"
               >
-                Demo
+                Try the demo
               </a>
             </div>
           </div>
@@ -182,7 +182,7 @@ export default function PitchDeckPage() {
                   <p className="text-2xl md:text-3xl font-light text-white">
                     <strong className="font-normal">Summer 2026:</strong> 1,000 Finnish suppliers onboarded
                   </p>
-                  <ul className="list-disc list-inside space-y-2 text-lg md:text-xl font-light text-gray-300 ml-4">
+                  <ul className="list-disc list-inside space-y-2 text-lg md:text-xl font-light text-white ml-4">
                     <li>$100M in processed payments</li>
                     <li>$2.5M in revenue</li>
                   </ul>
