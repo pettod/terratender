@@ -84,10 +84,8 @@ export default function PitchDeckPage() {
                     because the procurement process – sourcing, bidding, and paying – is fragmented, manual, and often chained.
                   </p>
                 </div>
-                <div className="mt-8 p-6 bg-gray-50 rounded-lg">
-                  <p className="text-lg md:text-xl text-gray-700 text-center italic">
-                    Customer: "I need service for A, B, and C." → 3 Contractor: "I need service for A, B, and C."
-                  </p>
+                <div className="mt-8 flex justify-center">
+                  <img src="/chained_subcontracting.png" alt="Chained subcontracting" className="max-w-[80%] h-auto" />
                 </div>
                 </div>
               </div>
@@ -157,7 +155,7 @@ export default function PitchDeckPage() {
                   <p className="text-xl md:text-2xl font-light text-black">
                     <strong className="font-normal">40 suppliers</strong> onboarded pre-launch via direct sales calls
                   </p>
-                  <p className="text-lg md:text-xl text-gray-600 italic">→ This is slow</p>
+                  <p className="font-light text-lg md:text-xl text-black italic">→ This is slow</p>
                 </div>
                 <div className="mt-8 space-y-4">
                   <p className="text-xl md:text-2xl font-light text-black">
