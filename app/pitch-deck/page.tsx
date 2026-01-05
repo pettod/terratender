@@ -80,8 +80,8 @@ export default function PitchDeckPage() {
                 <div className="max-w-4xl mx-auto space-y-6 w-full">
                 <div className="space-y-4">
                   <p className="text-xl md:text-2xl font-light text-white text-center leading-relaxed">
-                    <strong className="font-normal">Landscaping projects are overpaid and slowed </strong>
-                    because the procurement process – sourcing, bidding, and paying – is fragmented, manual, and often chained.
+                    <strong className="font-normal">Landscaping procurement sucks </strong>
+                    <span className="opacity-50">because the process of sourcing, bidding, and paying is fragmented, manual, and often chained.</span>
                   </p>
                 </div>
                 <div className="mt-8 flex justify-center">
@@ -99,7 +99,7 @@ export default function PitchDeckPage() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-4xl mx-auto w-full">
                 <p className="text-xl md:text-2xl font-light text-white text-center leading-relaxed mb-6">
-                  <strong className="font-normal">A marketplace</strong> that finds relevant suppliers, runs competitive bids, optimizes quotes, and handles unified payments all with a single request for quote.
+                  <strong className="font-normal">A marketplace</strong> <span className="opacity-50">that sources the right suppliers, runs competitive bids, optimizes quotes, and handles unified payments all with a single request for quote.</span>
                 </p>
                 <div className="flex justify-center">
                   <img src="/how_it_works_pipeline.png" alt="How it works pipeline" className="max-w-full h-auto rounded-2xl" />
