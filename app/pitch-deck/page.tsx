@@ -115,11 +115,29 @@ export default function PitchDeckPage() {
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Market Size</h2>
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-3xl mx-auto w-full">
-                <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Payments done through quoting:</p>
-                <ul className="list-disc list-inside space-y-4 text-xl md:text-2xl font-light text-white text-center">
-                  <li>$150B in the USA</li>
-                  <li>$390M in Finland</li>
-                </ul>
+                <div className="border border-white rounded-2xl p-6 max-w-[calc(2*28rem+2rem)] mx-auto mb-8">
+                  <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Payments done through quoting</p>
+                  <ul className="list-disc list-inside space-y-4 text-xl md:text-2xl font-light text-white text-center">
+                    <li>$150B in the USA</li>
+                    <li>$390M in Finland</li>
+                  </ul>
+                </div>
+                <div className="flex gap-8 justify-center">
+                  <div className="border border-white/30 rounded-2xl p-6 flex-1 max-w-md transition-all duration-200 hover:border-white cursor-pointer">
+                    <p className="text-sm md:text-base font-light text-white text-center mb-4">Number of Landscaping Companies</p>
+                    <ul className="list-disc list-inside space-y-4 text-sm md:text-base font-light text-white text-center">
+                      <li>726K in the US</li>
+                      <li>761 in Finland</li>
+                    </ul>
+                  </div>
+                  <div className="border border-white/30 rounded-2xl p-6 flex-1 max-w-md transition-all duration-200 hover:border-white cursor-pointer">
+                    <p className="text-sm md:text-base font-light text-white text-center mb-4">Number of Quotes</p>
+                    <ul className="list-disc list-inside space-y-4 text-sm md:text-base font-light text-white text-center">
+                      <li>220M in the US</li>
+                      <li>165K in Finland</li>
+                    </ul>
+                  </div>
+                </div>
                 </div>
               </div>
             </div>
