@@ -102,12 +102,12 @@ export default function PitchDeckPage() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-4xl mx-auto w-full">
                 <p className="text-xl md:text-2xl font-light text-white text-center leading-relaxed mb-6">
-                  <strong className="font-normal">A marketplace</strong> <span className="opacity-50">that sources the right suppliers, runs competitive bids, optimizes quotes, and handles unified payments all with a single request for quote.</span>
+                  <strong className="font-normal">A marketplace</strong> <span className="opacity-50">that sources the right suppliers, runs competitive bids, optimizes quotes, and handles payment distribution all with a single request for quote.</span>
                 </p>
                 <div className="flex flex-col items-center">
                   <img src="/how_it_works_pipeline.png" alt="How it works pipeline" className="max-w-full h-auto rounded-2xl" />
                   <p className="text-sm font-light italic text-white/70 text-center mt-4 max-w-full">
-                    The procurement process consists of five steps but the buyer only needs to submit a request for quote and handle the payment.
+                    The procurement process consists of five steps but the buyer only needs to submit a request for quote and make the payment.
                   </p>
                 </div>
                 </div>
@@ -194,7 +194,7 @@ export default function PitchDeckPage() {
                     <strong className="font-normal">Faster GTM</strong> is needed
                   </p>
                   <ol className="list-decimal list-inside space-y-3 text-lg md:text-xl font-light text-white ml-4 opacity-60">
-                    <li>Scrape the contact info of 1,000 suppliers</li>
+                    <li>Scrape the contact info of 700 suppliers</li>
                     <li>Launch the product</li>
                     <li>Onboard the suppliers via email together with requests for quotes</li>
                   </ol>
