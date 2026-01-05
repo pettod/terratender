@@ -125,7 +125,7 @@ export default function PitchDeckPage() {
                   <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none"></div>
                   <div className="relative z-10">
                     <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Payments Done through Quoting</p>
-                    <ul className="list-disc list-inside space-y-4 text-xl md:text-2xl font-light text-white text-center">
+                    <ul className="list-disc list-inside space-y-4 text-xl md:text-2xl font-light text-white text-center opacity-80">
                       <li>$150B in the USA</li>
                       <li>$390M in Finland</li>
                     </ul>
@@ -134,15 +134,15 @@ export default function PitchDeckPage() {
                 <div className="flex gap-8 justify-center">
                   <div className="border border-white/30 rounded-2xl p-6 flex-1 max-w-md transition-all duration-200 hover:border-white cursor-pointer">
                     <p className="text-sm md:text-base font-light text-white text-center mb-4">Number of Landscaping Companies</p>
-                    <ul className="list-disc list-inside space-y-4 text-sm md:text-base font-light text-white text-center">
-                      <li>726K in the US</li>
+                    <ul className="list-disc list-inside space-y-4 text-sm md:text-base font-light text-white text-center opacity-80">
+                      <li>726K in the USA</li>
                       <li>761 in Finland</li>
                     </ul>
                   </div>
                   <div className="border border-white/30 rounded-2xl p-6 flex-1 max-w-md transition-all duration-200 hover:border-white cursor-pointer">
                     <p className="text-sm md:text-base font-light text-white text-center mb-4">Number of Quotes</p>
-                    <ul className="list-disc list-inside space-y-4 text-sm md:text-base font-light text-white text-center">
-                      <li>220M in the US</li>
+                    <ul className="list-disc list-inside space-y-4 text-sm md:text-base font-light text-white text-center opacity-80">
+                      <li>220M in the USA</li>
                       <li>165K in Finland</li>
                     </ul>
                   </div>
