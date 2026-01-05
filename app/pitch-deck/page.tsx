@@ -84,8 +84,11 @@ export default function PitchDeckPage() {
                     <span className="opacity-50">The process of sourcing, bidding, and paying is fragmented, manual, and often chained.</span>
                   </p>
                 </div>
-                <div className="mt-8 flex justify-center">
+                <div className="mt-8 flex flex-col items-center">
                   <img src="/chained_subcontracting.png" alt="Chained subcontracting" className="max-w-[80%] h-auto rounded-2xl" />
+                  <p className="text-sm font-light italic text-white/70 text-center mt-4 max-w-[80%]">
+                    Public projects often involve chains of up to five subcontractors, each adding a markup, because the primary contractors rarely employ their own staff.
+                  </p>
                 </div>
                 </div>
               </div>
@@ -101,8 +104,11 @@ export default function PitchDeckPage() {
                 <p className="text-xl md:text-2xl font-light text-white text-center leading-relaxed mb-6">
                   <strong className="font-normal">A marketplace</strong> <span className="opacity-50">that sources the right suppliers, runs competitive bids, optimizes quotes, and handles unified payments all with a single request for quote.</span>
                 </p>
-                <div className="flex justify-center">
+                <div className="flex flex-col items-center">
                   <img src="/how_it_works_pipeline.png" alt="How it works pipeline" className="max-w-full h-auto rounded-2xl" />
+                  <p className="text-sm font-light italic text-white/70 text-center mt-4 max-w-full">
+                    The procurement process consists of five steps but the buyer only needs to submit a request for quote and handle the payment.
+                  </p>
                 </div>
                 </div>
               </div>
@@ -211,7 +217,7 @@ export default function PitchDeckPage() {
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
                         <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[140px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
-                            1,000 Finnish suppliers onboarded
+                            700 Finnish suppliers onboarded
                           </p>
                           <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white mt-2 text-center">
                             <li>$100M in processed payments</li>
@@ -226,7 +232,7 @@ export default function PitchDeckPage() {
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
                         <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[140px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
-                            10,000 US suppliers onboarded
+                            50,000 US suppliers onboarded
                           </p>
                         </div>
                         <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
