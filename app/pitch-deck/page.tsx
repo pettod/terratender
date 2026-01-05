@@ -232,11 +232,12 @@ export default function PitchDeckPage() {
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
                         <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[140px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
-                            700 Finnish suppliers onboarded
+                          Finland (initial market)
                           </p>
-                          <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white mt-2 text-center">
-                            <li>$100M in processed payments</li>
-                            <li>$2.5M in revenue</li>
+                          <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white mt-2 text-left">
+                            <li>700 suppliers onboarded</li>
+                            <li>$100M GMV processed</li>
+                            <li>2.5% take rate → $2.5M revenue</li>
                           </ul>
                         </div>
                         <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
@@ -247,8 +248,12 @@ export default function PitchDeckPage() {
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
                         <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[140px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
-                            50,000 US suppliers onboarded
+                            USA (scale market)
                           </p>
+                          <ul className="list-disc list-inside text-xs md:text-sm font-light text-white text-left mt-2">
+                            <li>50,000 suppliers onboarded</li>
+                            <li>Replicating proven Finland GTM + liquidity model</li>
+                          </ul>
                         </div>
                         <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
                         <p className="text-base md:text-lg font-light text-white mt-3">Summer 2027</p>
@@ -258,8 +263,13 @@ export default function PitchDeckPage() {
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
                         <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[140px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
-                            → Germany, Poland, The Netherlands
+                            European expansion
                           </p>
+                          <ul className="list-disc list-inside text-xs md:text-sm font-light text-white text-left mt-2">
+                            <li>Germany, Poland, The Netherlands</li>
+                            <li>Shared supplier networks</li>
+                            <li>Easier expansion due to ecosystem overlap</li>
+                          </ul>
                         </div>
                         <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
                         <p className="text-base md:text-lg font-light text-white mt-3">Summer 2028</p>
