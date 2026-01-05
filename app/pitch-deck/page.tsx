@@ -276,7 +276,7 @@ export default function PitchDeckPage() {
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
-            className={`transition-all duration-100 ${
+            className={`transition-all duration-100 hover:scale-110 ${
               currentSlide === index
                 ? 'scale-110 opacity-100'
                 : 'scale-100 opacity-60 hover:opacity-80'
