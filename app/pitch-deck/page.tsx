@@ -115,9 +115,11 @@ export default function PitchDeckPage() {
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Market Size</h2>
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-3xl mx-auto w-full">
-                <p className="text-xl md:text-2xl font-light text-white text-center">
-                  How much of the transactions happen through RFQ
-                </p>
+                <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Payments done through quoting:</p>
+                <ul className="list-disc list-inside space-y-4 text-xl md:text-2xl font-light text-white text-center">
+                  <li>$150B in the USA</li>
+                  <li>$390M in Finland</li>
+                </ul>
                 </div>
               </div>
             </div>
