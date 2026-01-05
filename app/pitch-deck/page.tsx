@@ -241,7 +241,7 @@ export default function PitchDeckPage() {
                           </ul>
                         </div>
                         <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
-                        <p className="text-base md:text-lg font-light text-white mt-3">Summer 2026</p>
+                        <p className="text-base md:text-lg font-light text-white mt-3">2026</p>
                       </div>
                       
                       {/* Summer 2027 */}
@@ -256,7 +256,7 @@ export default function PitchDeckPage() {
                           </ul>
                         </div>
                         <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
-                        <p className="text-base md:text-lg font-light text-white mt-3">Summer 2027</p>
+                        <p className="text-base md:text-lg font-light text-white mt-3">2027</p>
                       </div>
                       
                       {/* Summer 2028 */}
@@ -272,7 +272,7 @@ export default function PitchDeckPage() {
                           </ul>
                         </div>
                         <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
-                        <p className="text-base md:text-lg font-light text-white mt-3">Summer 2028</p>
+                        <p className="text-base md:text-lg font-light text-white mt-3">2028</p>
                       </div>
                       
                       {/* Timeline Line - positioned to go through circles */}
