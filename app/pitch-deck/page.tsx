@@ -100,12 +100,12 @@ export default function PitchDeckPage() {
               <h2 className="text-4xl md:text-5xl font-normal text-gray-900 mb-8 mt-8 text-center">Solution</h2>
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-4xl mx-auto w-full">
-                <p className="text-xl md:text-2xl font-light text-black text-center leading-relaxed">
+                <p className="text-xl md:text-2xl font-light text-black text-center leading-relaxed mb-6">
                   <strong className="font-normal">A marketplace</strong> that sources local suppliers, runs competitive bids, optimizes quotes, and handles unified payments all with a single request for quote.
                 </p>
-                <p className="text-lg md:text-xl text-gray-600 text-center mt-6 italic">
-                  Visualization: Add 'How it works' step cards
-                </p>
+                <div className="flex justify-center">
+                  <img src="/how_it_works_pipeline.png" alt="How it works pipeline" className="max-w-full h-auto" />
+                </div>
                 </div>
               </div>
             </div>
