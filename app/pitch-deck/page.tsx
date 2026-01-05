@@ -62,10 +62,10 @@ export default function PitchDeckPage() {
           <div className="w-full flex-shrink-0 h-full">
             <div className="w-full h-full p-12 flex flex-col items-center justify-center">
               <h1 className="text-5xl md:text-6xl font-normal text-white mb-4 text-center">TerraTender</h1>
-              <p className="text-xl md:text-2xl font-light text-white mb-4 text-center italic">Landscape procurement with one click</p>
+              <p className="text-xl md:text-2xl font-light text-white mb-4 text-center italic opacity-60">Landscape procurement with one click</p>
               <a 
                 href="https://terratender.fi/en/demo" 
-                className="inline-block text-white border border-gray-600 hover:border-white rounded-full px-6 py-2 text-center text-lg md:text-xl transition-all duration-200"
+                className="inline-block text-white border border-white/60 hover:border-white rounded-full px-6 py-2 text-center text-lg md:text-xl transition-all duration-200"
               >
                 Try the demo
               </a>
