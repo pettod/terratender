@@ -285,9 +285,21 @@ export default function PitchDeckPage() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-3xl mx-auto space-y-4 w-full">
                 <ul className="list-disc list-inside space-y-3 text-xl md:text-2xl font-light text-white ml-4">
-                  <li><strong className="font-normal">Marketing</strong> – onboard buyers</li>
-                  <li><strong className="font-normal">Sales</strong> – onboard suppliers</li>
-                  <li><strong className="font-normal">Engineering</strong> – scraping tool, AI-negotiation, payment system, database</li>
+                  <li>
+                    <strong className="font-normal">Marketing</strong>
+                    <br />
+                    <span className="text-lg md:text-xl pl-6 opacity-70">→ onboard buyers</span>
+                  </li>
+                  <li>
+                    <strong className="font-normal">Sales</strong>
+                    <br />
+                    <span className="text-lg md:text-xl pl-6 opacity-70">→ onboard suppliers</span>
+                  </li>
+                  <li>
+                    <strong className="font-normal">Engineering</strong>
+                    <br />
+                    <span className="text-lg md:text-xl pl-6 opacity-70">→ scraping tool, AI-negotiation, payment system, database</span>
+                  </li>
                 </ul>
                 </div>
               </div>
