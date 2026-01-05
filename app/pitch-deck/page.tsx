@@ -181,13 +181,13 @@ export default function PitchDeckPage() {
                   <p className="text-xl md:text-2xl font-light text-white">
                     <strong className="font-normal">40 suppliers</strong> onboarded pre-launch via direct sales calls
                   </p>
-                  <p className="font-light text-lg md:text-xl text-white italic">→ This is slow</p>
+                  <p className="font-light text-lg md:text-xl text-white italic pl-6 opacity-60">→ This is slow</p>
                 </div>
                 <div className="mt-8 space-y-4">
                   <p className="text-xl md:text-2xl font-light text-white">
-                    <strong className="font-normal">Faster GTM</strong> is to:
+                    <strong className="font-normal">Faster GTM</strong> is needed
                   </p>
-                  <ol className="list-decimal list-inside space-y-3 text-lg md:text-xl font-light text-white ml-4">
+                  <ol className="list-decimal list-inside space-y-3 text-lg md:text-xl font-light text-white ml-4 opacity-60">
                     <li>Scrape the contact info of 1,000 suppliers</li>
                     <li>Launch the product</li>
                     <li>Onboard the suppliers via email together with requests for quotes</li>
