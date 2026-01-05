@@ -80,8 +80,8 @@ export default function PitchDeckPage() {
                 <div className="max-w-4xl mx-auto space-y-6 w-full">
                 <div className="space-y-4">
                   <p className="text-xl md:text-2xl font-light text-white text-center leading-relaxed">
-                    <strong className="font-normal">Landscaping procurement sucks </strong>
-                    <span className="opacity-50">because the process of sourcing, bidding, and paying is fragmented, manual, and often chained.</span>
+                    <strong className="font-normal">Landscaping procurement sucks. </strong>
+                    <span className="opacity-50">The process of sourcing, bidding, and paying is fragmented, manual, and often chained.</span>
                   </p>
                 </div>
                 <div className="mt-8 flex justify-center">
