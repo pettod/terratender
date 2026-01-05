@@ -115,12 +115,15 @@ export default function PitchDeckPage() {
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Market Size</h2>
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-3xl mx-auto w-full">
-                <div className="border border-white rounded-2xl p-6 max-w-[calc(2*28rem+2rem)] mx-auto mb-8">
-                  <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Payments Done through Quoting</p>
-                  <ul className="list-disc list-inside space-y-4 text-xl md:text-2xl font-light text-white text-center">
-                    <li>$150B in the USA</li>
-                    <li>$390M in Finland</li>
-                  </ul>
+                <div className="border border-white rounded-2xl p-6 max-w-[calc(2*28rem+2rem)] mx-auto mb-8 relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.1)]" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.05) 100%)' }}>
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none"></div>
+                  <div className="relative z-10">
+                    <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Payments Done through Quoting</p>
+                    <ul className="list-disc list-inside space-y-4 text-xl md:text-2xl font-light text-white text-center">
+                      <li>$150B in the USA</li>
+                      <li>$390M in Finland</li>
+                    </ul>
+                  </div>
                 </div>
                 <div className="flex gap-8 justify-center">
                   <div className="border border-white/30 rounded-2xl p-6 flex-1 max-w-md transition-all duration-200 hover:border-white cursor-pointer">
