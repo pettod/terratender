@@ -116,7 +116,7 @@ export default function PitchDeckPage() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-3xl mx-auto w-full">
                 <div className="border border-white rounded-2xl p-6 max-w-[calc(2*28rem+2rem)] mx-auto mb-8">
-                  <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Payments done through quoting</p>
+                  <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Payments Done through Quoting</p>
                   <ul className="list-disc list-inside space-y-4 text-xl md:text-2xl font-light text-white text-center">
                     <li>$150B in the USA</li>
                     <li>$390M in Finland</li>
@@ -209,7 +209,7 @@ export default function PitchDeckPage() {
                 </div>
                 <div className="space-y-3">
                   <p className="text-2xl md:text-3xl font-light text-white">
-                    <strong className="font-normal">Summer 2027:</strong> 10,000 US suppliers on the platform
+                    <strong className="font-normal">Summer 2027:</strong> 10,000 US suppliers onboarded
                   </p>
                 </div>
                 <div className="space-y-3">
