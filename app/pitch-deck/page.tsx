@@ -85,7 +85,7 @@ export default function PitchDeckPage() {
                   </p>
                 </div>
                 <div className="mt-8 flex justify-center">
-                  <img src="/chained_subcontracting.png" alt="Chained subcontracting" className="max-w-[80%] h-auto" />
+                  <img src="/chained_subcontracting.png" alt="Chained subcontracting" className="max-w-[80%] h-auto rounded-2xl" />
                 </div>
                 </div>
               </div>
@@ -102,7 +102,7 @@ export default function PitchDeckPage() {
                   <strong className="font-normal">A marketplace</strong> that sources local suppliers, runs competitive bids, optimizes quotes, and handles unified payments all with a single request for quote.
                 </p>
                 <div className="flex justify-center">
-                  <img src="/how_it_works_pipeline.png" alt="How it works pipeline" className="max-w-full h-auto" />
+                  <img src="/how_it_works_pipeline.png" alt="How it works pipeline" className="max-w-full h-auto rounded-2xl" />
                 </div>
                 </div>
               </div>
