@@ -191,7 +191,6 @@ export default function PitchDeckPage() {
                     <ul className="list-disc list-inside space-y-0 text-sm md:text-lg font-light text-white ml-4 opacity-60">
                       <li>20 buyers onboarded with a strong demand for an automated procurement</li>
                       <li>40 suppliers onboarded via direct outreach</li>
-                      <li>Founder-led onboarding used to deeply understand quoting flow</li>
                     </ul>
                   </div>
                   <div className="space-y-0">
