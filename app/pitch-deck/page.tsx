@@ -200,23 +200,23 @@ export default function PitchDeckPage() {
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Market Size</h2>
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-4xl mx-auto w-full">
-                  <div className="flex gap-12 justify-center items-start mb-8">
-                    <div className="flex flex-col items-center">
-                      <p className="text-lg md:text-xl font-normal text-white text-center mb-4">US Landscaping Services</p>
+                  <div className="flex gap-4 justify-center items-start mb-8">
+                    <div className="flex flex-col items-center w-[240px]">
+                      <p className="text-lg md:text-xl font-normal text-white text-center mb-4 whitespace-nowrap">US Landscaping Services</p>
                       <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <p className="text-2xl md:text-3xl font-light text-white text-center relative z-10">$190B</p>
                       </div>
                     </div>
-                    <div className="flex flex-col items-center">
-                      <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Quoted Volume</p>
+                    <div className="flex flex-col items-center w-[240px]">
+                      <p className="text-lg md:text-xl font-normal text-white text-center mb-4 whitespace-nowrap">Quoted Volume</p>
                       <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <p className="text-2xl md:text-3xl font-light text-white text-center relative z-10">$150B</p>
                       </div>
                     </div>
-                    <div className="flex flex-col items-center">
-                      <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Revenue Opportunity</p>
+                    <div className="flex flex-col items-center w-[240px]">
+                      <p className="text-lg md:text-xl font-normal text-white text-center mb-4 whitespace-nowrap">Revenue Opportunity</p>
                       <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <p className="text-2xl md:text-3xl font-light text-white text-center relative z-10">$4B</p>
