@@ -83,7 +83,7 @@ export default function PitchDeckPage() {
                     {/* Expensive */}
                     <div className="flex flex-col items-center max-w-[280px]">
                       <p className="text-3xl md:text-4xl mb-3">💰</p>
-                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 cursor-pointer" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 w-full">
                           <p className="text-xl md:text-2xl font-light text-white text-center mb-4">Expensive</p>
@@ -98,7 +98,7 @@ export default function PitchDeckPage() {
                     {/* Inconvenient */}
                     <div className="flex flex-col items-center max-w-[280px]">
                       <p className="text-3xl md:text-4xl mb-3">😡</p>
-                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 cursor-pointer" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 w-full">
                           <p className="text-xl md:text-2xl font-light text-white text-center mb-4">Inconvenient</p>
@@ -115,7 +115,7 @@ export default function PitchDeckPage() {
                     {/* Fragmented */}
                     <div className="flex flex-col items-center max-w-[280px]">
                       <p className="text-3xl md:text-4xl mb-3">⛓️‍💥</p>
-                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 cursor-pointer" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 w-full">
                           <p className="text-xl md:text-2xl font-light text-white text-center mb-4">Fragmented</p>
@@ -161,21 +161,21 @@ export default function PitchDeckPage() {
                   <div className="flex gap-12 justify-center items-start mb-8">
                     <div className="flex flex-col items-center">
                       <p className="text-lg md:text-xl font-light text-white text-center mb-4">US Landscaping Services</p>
-                      <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 cursor-pointer" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                      <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <p className="text-2xl md:text-3xl font-light text-white text-center relative z-10">$190B</p>
                       </div>
                     </div>
                     <div className="flex flex-col items-center">
                       <p className="text-lg md:text-xl font-light text-white text-center mb-4">Quoted Volume</p>
-                      <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 cursor-pointer" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                      <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <p className="text-2xl md:text-3xl font-light text-white text-center relative z-10">$150B</p>
                       </div>
                     </div>
                     <div className="flex flex-col items-center">
                       <p className="text-lg md:text-xl font-light text-white text-center mb-4">Revenue Opportunity</p>
-                      <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 cursor-pointer" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                      <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <p className="text-2xl md:text-3xl font-light text-white text-center relative z-10">$4B</p>
                       </div>
