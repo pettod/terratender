@@ -184,7 +184,7 @@ export default function PitchDeckPage() {
                       </div>
                     </div>
                   </div>
-                  <p className="text-base md:text-lg font-light text-white text-center mt-8">
+                  <p className="text-sm md:text-sm font-light text-white text-center mt-8">
                     <span className="opacity-60">See more from </span><a href="/en/demo#how-it-works" className="underline opacity-60 hover:opacity-100 hover:text-white">demo</a>
                   </p>
                 </div>
