@@ -164,10 +164,10 @@ export default function PitchDeckPage() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-3xl mx-auto w-full">
                 <p className="text-3xl md:text-4xl font-light text-white text-center">
-                  <strong className="font-normal">2.5%</strong> take rate for every transaction
+                  <strong className="font-normal">2.5% take rate</strong>
                 </p>
                 <p className="text-lg md:text-xl font-light text-white text-center mt-6 opacity-60">
-                  $150B x 0.025 = $3.75B US market opportunity
+                  for every transaction
                 </p>
                 </div>
               </div>
@@ -205,7 +205,7 @@ export default function PitchDeckPage() {
                     <ul className="list-disc list-inside space-y-0 text-sm md:text-lg font-light text-white ml-4 opacity-60">
                       <li>Demand triggers supply: suppliers are onboarded through real buyer RFQs</li>
                       <li>Build a database of ~700 Finnish suppliers already responding to RFQs</li>
-                      <li>Get buyers → RFQ → query suppliers → invite the suppliers to quote</li>
+                      <li>Get a buyer → RFQ → query suppliers → invite the suppliers to quote</li>
                       <li>Immediate value on first interaction → high activation</li>
                     </ul>
                   </div>
@@ -235,6 +235,7 @@ export default function PitchDeckPage() {
                     <div className="flex justify-center items-start gap-6 relative">
                       {/* Summer 2026 */}
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
+                        <p className="text-base md:text-lg font-light text-white text-center mb-2">Initial Market</p>
                         <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
                           Finland
@@ -251,6 +252,7 @@ export default function PitchDeckPage() {
                       
                       {/* Summer 2027 */}
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
+                        <p className="text-base md:text-lg font-light text-white text-center mb-2">Scale Market</p>
                         <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
                             USA
@@ -258,7 +260,7 @@ export default function PitchDeckPage() {
                           <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white text-left mt-2 opacity-60">
                             <li>50,000 suppliers onboarded</li>
                             <li>Replicating proven Finland GTM</li>
-                            <li>40M in revenue</li>
+                            <li>$40M in revenue</li>
                           </ul>
                         </div>
                         <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
@@ -267,6 +269,7 @@ export default function PitchDeckPage() {
                       
                       {/* Summer 2028 */}
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
+                        <p className="text-base md:text-lg font-light text-white text-center mb-2">Expansion</p>
                         <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
                             Europe
@@ -274,7 +277,7 @@ export default function PitchDeckPage() {
                           <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white text-left mt-2 opacity-60">
                             <li>Germany, Poland, The Netherlands</li>
                             <li>Shared supplier networks</li>
-                            <li>100M in revenue</li>
+                            <li>$100M in revenue</li>
                           </ul>
                         </div>
                         <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
@@ -282,7 +285,7 @@ export default function PitchDeckPage() {
                       </div>
                       
                       {/* Timeline Line - positioned to go through circles */}
-                      <div className="absolute left-0 right-0 top-[204px] h-[1px] z-0" style={{ background: 'linear-gradient(to right, transparent 0%, rgba(255,255,255,0.2) 15%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.2) 85%, transparent 100%)' }}></div>
+                      <div className="absolute left-0 right-0 top-[240px] h-[1px] z-0" style={{ background: 'linear-gradient(to right, transparent 0%, rgba(255,255,255,0.2) 15%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.2) 85%, transparent 100%)' }}></div>
                     </div>
                   </div>
                 </div>
