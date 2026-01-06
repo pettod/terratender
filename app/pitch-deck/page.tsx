@@ -164,7 +164,7 @@ export default function PitchDeckPage() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-3xl mx-auto w-full">
                 <p className="text-3xl md:text-4xl font-light text-white text-center">
-                  <strong className="font-normal">2.5%</strong> platform fee for every transaction
+                  <strong className="font-normal">2.5%</strong> take rate for every transaction
                 </p>
                 <p className="text-lg md:text-xl font-light text-white text-center mt-6 opacity-60">
                   $150B x 0.025 = $3.75B US market opportunity
