@@ -377,9 +377,9 @@ export default function PitchDeckPage() {
                     {/* Timeline Container */}
                     <div className="flex justify-center items-start gap-6 relative">
                       {/* Summer 2026 */}
-                      <div className="flex flex-col items-center max-w-[280px] relative z-10">
+                      <div className="flex flex-col items-center w-[270px] relative z-10">
                         <p className="text-base md:text-lg font-light text-white text-center mb-2">Initial Market</p>
-                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200 relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)]" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200 relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                           <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                           <div className="relative z-10">
                             <p className="text-base md:text-lg font-light text-white text-center">
@@ -397,9 +397,9 @@ export default function PitchDeckPage() {
                       </div>
                       
                       {/* Summer 2027 */}
-                      <div className="flex flex-col items-center max-w-[280px] relative z-10">
+                      <div className="flex flex-col items-center w-[270px] relative z-10">
                         <p className="text-base md:text-lg font-light text-white text-center mb-2">Scale Market</p>
-                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200 relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)]" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200 relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                           <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                           <div className="relative z-10">
                             <p className="text-base md:text-lg font-light text-white text-center">
@@ -417,9 +417,9 @@ export default function PitchDeckPage() {
                       </div>
                       
                       {/* Summer 2028 */}
-                      <div className="flex flex-col items-center max-w-[280px] relative z-10">
+                      <div className="flex flex-col items-center w-[270px] relative z-10">
                         <p className="text-base md:text-lg font-light text-white text-center mb-2">Expansion</p>
-                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200 relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)]" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200 relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                           <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                           <div className="relative z-10">
                             <p className="text-base md:text-lg font-light text-white text-center">
