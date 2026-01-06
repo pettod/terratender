@@ -62,6 +62,7 @@ export default function PitchDeckPage() {
           {/* Slide 1: Title */}
           <div className="w-full flex-shrink-0 h-full">
             <div className="w-full h-full p-12 flex flex-col items-center justify-center">
+              <img src="/favicon.ico" alt="TerraTender" className="w-12 h-12 mb-4" />
               <h1 className="text-5xl md:text-6xl font-normal text-white mb-4 text-center">TerraTender</h1>
               <p className="text-xl md:text-2xl font-light text-white mb-4 text-center italic opacity-60">Landscape procurement with one click</p>
               <a 
@@ -506,7 +507,7 @@ export default function PitchDeckPage() {
                           </div>
                           <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
                             <li>Sourcing automation (engineering)</li>
-                            <li>Onboarding invitation for RFQs (engineering)</li>
+                            <li>Onboarding with RFQs (engineering)</li>
                             <li>Education calls</li>
                           </ul>
                         </div>
