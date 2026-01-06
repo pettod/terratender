@@ -124,7 +124,7 @@ export default function PitchDeckPage() {
                 <div className="border border-white rounded-2xl p-6 max-w-[calc(2*28rem+2rem)] mx-auto mb-8 relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.1)]" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.05) 100%)' }}>
                   <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent pointer-events-none"></div>
                   <div className="relative z-10">
-                    <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Payments Done through Quoting</p>
+                    <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Payments Done through Landscape Quoting</p>
                     <ul className="list-disc list-inside space-y-4 text-xl md:text-2xl font-light text-white text-center opacity-80">
                       <li>$150B in the USA</li>
                       <li>$390M in Finland</li>
@@ -140,7 +140,7 @@ export default function PitchDeckPage() {
                     </ul>
                   </div>
                   <div className="border border-white/30 rounded-2xl p-6 flex-1 max-w-md transition-all duration-200 hover:border-white cursor-pointer">
-                    <p className="text-sm md:text-base font-light text-white text-center mb-4">Number of Quotes</p>
+                    <p className="text-sm md:text-base font-light text-white text-center mb-4">Number of Landscape Quotes</p>
                     <ul className="list-disc list-inside space-y-4 text-sm md:text-base font-light text-white text-center opacity-80">
                       <li>220M in the USA</li>
                       <li>165K in Finland</li>
@@ -189,9 +189,9 @@ export default function PitchDeckPage() {
                       Early validation (pre-launch)
                     </p>
                     <ul className="list-disc list-inside space-y-0 text-sm md:text-lg font-light text-white ml-4 opacity-60">
-                      <li>40 suppliers onboarded via direct outreach</li>
                       <li>20 buyers onboarded with a strong demand for an automated procurement</li>
-                      <li>Founder-led onboarding used to deeply understand buyer/supplier quoting flow</li>
+                      <li>40 suppliers onboarded via direct outreach</li>
+                      <li>Founder-led onboarding used to deeply understand quoting flow</li>
                     </ul>
                   </div>
                   <div className="space-y-0">
@@ -329,9 +329,9 @@ export default function PitchDeckPage() {
                   <div>
                     <strong className="font-normal">Supplier acquisition: 15%</strong>
                     <ul className="list-disc list-inside text-lg md:text-lg pl-6 opacity-70 mt-1">
-                      <li>Supplier discovery automation (engineering)</li>
+                      <li>Supplier sourcing automation (engineering)</li>
                       <li>Supplier onboarding by inviting them to quote real buyer requests (engineering)</li>
-                      <li>Allocate resources for supplier education calls</li>
+                      <li>Resources for supplier education calls</li>
                     </ul>
                   </div>
                   <div>
