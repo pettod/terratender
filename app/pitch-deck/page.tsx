@@ -77,19 +77,56 @@ export default function PitchDeckPage() {
             <div className="w-full h-full p-12 flex flex-col">
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Problem</h2>
               <div className="flex-1 flex items-center justify-center">
-                <div className="max-w-4xl mx-auto space-y-6 w-full">
-                <div className="space-y-4">
-                  <p className="text-xl md:text-2xl font-light text-white text-center leading-relaxed">
-                    <strong className="font-normal">Landscaping procurement sucks. </strong>
-                    <span className="opacity-50">The process of sourcing, bidding, and paying is fragmented, manual, and often chained.</span>
-                  </p>
-                </div>
-                <div className="mt-8 flex flex-col items-center">
-                  <img src="/chained_subcontracting.png" alt="Chained subcontracting" className="max-w-[80%] h-auto rounded-2xl" />
-                  <p className="text-sm font-light italic text-white/70 text-center mt-4 max-w-[80%]">
-                    Public projects often involve chains of up to five subcontractors, each adding a markup, because the primary contractors rarely employ their own staff.
-                  </p>
-                </div>
+                <div className="max-w-6xl mx-auto w-full">
+                  <p className="text-2xl md:text-3xl font-light text-white text-center mb-8"><strong className="font-normal">Buying landscape goods and services sucks</strong></p>
+                  <div className="flex justify-center items-start gap-8">
+                    {/* Expensive */}
+                    <div className="flex flex-col items-center max-w-[280px]">
+                      <p className="text-3xl md:text-4xl mb-3">💰</p>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 cursor-pointer" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                        <div className="relative z-10 w-full">
+                          <p className="text-xl md:text-2xl font-light text-white text-center mb-4">Expensive</p>
+                          <ul className="list-disc list-inside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60">
+                            <li>Chained contracting</li>
+                            <li>No price comparison</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Inconvenient */}
+                    <div className="flex flex-col items-center max-w-[280px]">
+                      <p className="text-3xl md:text-4xl mb-3">😡</p>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 cursor-pointer" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                        <div className="relative z-10 w-full">
+                          <p className="text-xl md:text-2xl font-light text-white text-center mb-4">Inconvenient</p>
+                          <ul className="list-disc list-inside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60">
+                            <li>Google search hunting</li>
+                            <li>Multiple RFQs</li>
+                            <li>Email hell</li>
+                            <li>Excel hell</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Fragmented */}
+                    <div className="flex flex-col items-center max-w-[280px]">
+                      <p className="text-3xl md:text-4xl mb-3">⛓️‍💥</p>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 cursor-pointer" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                        <div className="relative z-10 w-full">
+                          <p className="text-xl md:text-2xl font-light text-white text-center mb-4">Fragmented</p>
+                          <ul className="list-disc list-inside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60">
+                            <li>Hidden suppliers</li>
+                            <li>Word-of-mouth bias</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -102,7 +139,7 @@ export default function PitchDeckPage() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-4xl mx-auto w-full">
                 <p className="text-xl md:text-2xl font-light text-white text-center leading-relaxed mb-6">
-                  <strong className="font-normal">A marketplace</strong> <span className="opacity-50">that sources the right suppliers, runs competitive bids, optimizes quotes, and handles payment distribution all with a single request for quote.</span>
+                  <strong className="font-normal">A marketplace</strong> <span className="opacity-60">that sources the right suppliers, runs competitive bids, optimizes quotes, and handles payment distribution all with a single request for quote.</span>
                 </p>
                 <div className="flex flex-col items-center">
                   <img src="/how_it_works_pipeline.png" alt="How it works pipeline" className="max-w-full h-auto rounded-2xl" />
