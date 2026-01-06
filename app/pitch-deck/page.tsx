@@ -311,7 +311,7 @@ export default function PitchDeckPage() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-6xl mx-auto w-full">
                   <p className="text-xl md:text-2xl font-light text-white text-center mb-2">Demand-led supplier onboarding</p>
-                  <p className="text-base md:text-lg font-light text-white text-center mb-6 opacity-60">Invite a buyer → RFQ → query suppliers → invite the suppliers to quote</p>
+                  <p className="text-base md:text-lg font-light text-white text-center mb-6 opacity-60">Get a buyer → RFQ → invite suppliers to quote</p>
                   <div className="flex justify-center items-stretch gap-6">
                     {/* Seed Supply */}
                     <div className="flex flex-col items-center max-w-[340px] flex-1">
