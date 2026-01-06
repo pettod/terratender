@@ -64,7 +64,7 @@ export default function PitchDeckPage() {
               <h1 className="text-5xl md:text-6xl font-normal text-white mb-4 text-center">TerraTender</h1>
               <p className="text-xl md:text-2xl font-light text-white mb-4 text-center italic opacity-60">Landscape procurement with one click</p>
               <a 
-                href="https://terratender.fi/en/demo" 
+                href="/en/demo" 
                 className="inline-block text-white border border-white/60 hover:border-white rounded-full px-6 py-2 text-center text-lg md:text-xl transition-all duration-200"
               >
                 Try the demo
@@ -185,7 +185,7 @@ export default function PitchDeckPage() {
                     </div>
                   </div>
                   <p className="text-base md:text-lg font-light text-white text-center mt-8">
-                    <span className="opacity-60">See more from </span><a href="https://terratender.fi/en/demo" className="underline opacity-60 hover:opacity-100 hover:text-white">demo</a>
+                    <span className="opacity-60">See more from </span><a href="/en/demo#how-it-works" className="underline opacity-60 hover:opacity-100 hover:text-white">demo</a>
                   </p>
                 </div>
               </div>
