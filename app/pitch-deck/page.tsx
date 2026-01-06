@@ -13,7 +13,7 @@ export default function PitchDeckPage() {
     'Market Size',
     'Business Model',
     'Competition',
-    'Traction and GTM',
+    'Traction',
     'GTM',
     'Projections',
     'Team',
@@ -224,7 +224,7 @@ export default function PitchDeckPage() {
                   </div>
                   <div className="text-center">
                     <p className="text-lg md:text-xl font-light text-white opacity-60">
-                      → Finland is initial target market;
+                      → Finland is the initial target market;
                     </p>
                     <p className="text-lg md:text-xl font-light text-white opacity-60">
                       $34M revenue opportunity
@@ -260,43 +260,44 @@ export default function PitchDeckPage() {
             </div>
           </div>
 
-          {/* Slide 7: Traction and GTM */}
+          {/* Slide 7: Traction */}
           <div className="w-full flex-shrink-0 h-full">
             <div className="w-full h-full p-12 flex flex-col">
-              <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Traction and GTM</h2>
+              <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Traction</h2>
               <div className="flex-1 flex items-center justify-center">
-                <div className="max-w-4xl mx-auto space-y-6 w-full">
-                <div className="space-y-8">
-                  <div className="space-y-0">
-                    <p className="text-xl md:text-2xl font-normal text-white">
-                      Early validation (pre-launch)
-                    </p>
-                    <ul className="list-disc list-inside space-y-0 text-sm md:text-lg font-light text-white ml-4 opacity-60">
-                      <li>20 buyers onboarded with a strong demand for an automated procurement</li>
-                      <li>40 suppliers onboarded via direct outreach</li>
-                    </ul>
+                <div className="max-w-6xl mx-auto w-full">
+                  <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Pre-launch onboarding</p>
+                  <div className="flex justify-center items-stretch gap-6">
+                    {/* Demand side */}
+                    <div className="flex flex-col items-center w-[235px]">
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-5 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                        <div className="relative z-10 w-full">
+                          <div className="text-center mb-4">
+                            <p className="text-lg md:text-xl font-normal text-white">Demand side</p>
+                          </div>
+                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
+                            <li>20 buyers</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* Supply side */}
+                    <div className="flex flex-col items-center w-[235px]">
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-5 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                        <div className="relative z-10 w-full">
+                          <div className="text-center mb-4">
+                            <p className="text-lg md:text-xl font-normal text-white">Supply side</p>
+                          </div>
+                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
+                            <li>40 suppliers</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="space-y-0">
-                    <p className="text-xl md:text-2xl font-normal text-white">
-                      GTM wedge: demand-led supplier onboarding
-                    </p>
-                    <ul className="list-disc list-inside space-y-0 text-sm md:text-lg font-light text-white ml-4 opacity-60">
-                      <li>Demand triggers supply: suppliers are onboarded through real buyer RFQs</li>
-                      <li>Build a database of ~700 Finnish suppliers already responding to RFQs</li>
-                      <li>Get a buyer → RFQ → query suppliers → invite the suppliers to quote</li>
-                      <li>Immediate value on first interaction → high activation</li>
-                    </ul>
-                  </div>
-                  <div className="space-y-0">
-                    <p className="text-xl md:text-2xl font-normal text-white">
-                      Scaling & Expansion
-                    </p>
-                    <ul className="list-disc list-inside space-y-0 text-sm md:text-lg font-light text-white ml-4 opacity-60">
-                      <li>Focus on fast liquidity: RFQ → competitive bids → win in days, not weeks</li>
-                      <li>Replicate the proven GTM motion in the US, a larger but structurally similar market</li>
-                    </ul>
-                  </div>
-                </div>
                 </div>
               </div>
             </div>
@@ -525,7 +526,7 @@ export default function PitchDeckPage() {
                             <li>Vector database for indexing relevant suppliers</li>
                             <li>AI-negotiation for bidding</li>
                             <li>Database for platform users (quotes, orders, etc.)</li>
-                            <li>Payment system (bank transfer → 0% fee)</li>
+                            <li>Payment system (0% fee → bank transfer)</li>
                           </ul>
                         </div>
                       </div>
