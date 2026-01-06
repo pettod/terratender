@@ -237,7 +237,7 @@ export default function PitchDeckPage() {
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
                         <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
-                          Finland (initial market)
+                          Finland
                           </p>
                           <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white mt-2 text-left opacity-60">
                             <li>700 suppliers onboarded</li>
@@ -253,11 +253,12 @@ export default function PitchDeckPage() {
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
                         <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
-                            USA (scale market)
+                            USA
                           </p>
-                          <ul className="list-disc list-inside text-xs md:text-sm font-light text-white text-left mt-2 opacity-60">
+                          <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white text-left mt-2 opacity-60">
                             <li>50,000 suppliers onboarded</li>
-                            <li>Replicating proven Finland GTM + liquidity model</li>
+                            <li>Replicating proven Finland GTM</li>
+                            <li>40M in revenue</li>
                           </ul>
                         </div>
                         <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
@@ -268,12 +269,12 @@ export default function PitchDeckPage() {
                       <div className="flex flex-col items-center max-w-[280px] relative z-10">
                         <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200">
                           <p className="text-base md:text-lg font-light text-white text-center">
-                            European expansion
+                            Europe
                           </p>
-                          <ul className="list-disc list-inside text-xs md:text-sm font-light text-white text-left mt-2 opacity-60">
+                          <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white text-left mt-2 opacity-60">
                             <li>Germany, Poland, The Netherlands</li>
                             <li>Shared supplier networks</li>
-                            <li>Easier expansion due to ecosystem overlap</li>
+                            <li>100M in revenue</li>
                           </ul>
                         </div>
                         <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
