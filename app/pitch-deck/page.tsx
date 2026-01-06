@@ -79,15 +79,15 @@ export default function PitchDeckPage() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-6xl mx-auto w-full">
                   <p className="text-2xl md:text-3xl font-light text-white text-center mb-8"><strong className="font-normal">Buying landscape goods and services sucks</strong></p>
-                  <div className="flex justify-center items-start gap-8">
+                  <div className="flex justify-center items-stretch gap-6">
                     {/* Expensive */}
-                    <div className="flex flex-col items-center max-w-[280px]">
+                    <div className="flex flex-col items-center w-[235px]">
                       <p className="text-3xl md:text-4xl mb-3">💰</p>
-                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 w-full">
-                          <p className="text-xl md:text-2xl font-light text-white text-center mb-4">Expensive</p>
-                          <ul className="list-disc list-inside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60">
+                          <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Expensive</p>
+                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
                             <li>Chained contracting</li>
                             <li>No price comparison</li>
                           </ul>
@@ -96,13 +96,13 @@ export default function PitchDeckPage() {
                     </div>
                     
                     {/* Inconvenient */}
-                    <div className="flex flex-col items-center max-w-[280px]">
+                    <div className="flex flex-col items-center w-[235px]">
                       <p className="text-3xl md:text-4xl mb-3">😡</p>
-                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 w-full">
-                          <p className="text-xl md:text-2xl font-light text-white text-center mb-4">Inconvenient</p>
-                          <ul className="list-disc list-inside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60">
+                          <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Inconvenient</p>
+                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
                             <li>Google search hunting</li>
                             <li>Multiple RFQs</li>
                             <li>Email hell</li>
@@ -113,13 +113,13 @@ export default function PitchDeckPage() {
                     </div>
                     
                     {/* Fragmented */}
-                    <div className="flex flex-col items-center max-w-[280px]">
+                    <div className="flex flex-col items-center w-[235px]">
                       <p className="text-3xl md:text-4xl mb-3">⛓️‍💥</p>
-                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 w-full">
-                          <p className="text-xl md:text-2xl font-light text-white text-center mb-4">Fragmented</p>
-                          <ul className="list-disc list-inside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60">
+                          <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Fragmented</p>
+                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
                             <li>Hidden suppliers</li>
                             <li>Word-of-mouth bias</li>
                           </ul>
@@ -139,15 +139,15 @@ export default function PitchDeckPage() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-6xl mx-auto w-full">
                   <p className="text-2xl md:text-3xl font-light text-white text-center mb-8"><strong className="font-normal">A marketplace with automated bidding</strong></p>
-                  <div className="flex justify-center items-start gap-8">
+                  <div className="flex justify-center items-stretch gap-6">
                     {/* Step 1 */}
-                    <div className="flex flex-col items-center max-w-[260px]">
+                    <div className="flex flex-col items-center w-[260px]">
                       <img src="/step_1.png" alt="Step 1" className="w-14 h-auto mb-3 rounded-lg" />
-                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 w-[260px] flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 w-full">
-                          <p className="text-xl md:text-2xl font-light text-white text-center mb-4">Request</p>
-                          <ul className="list-disc list-inside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60">
+                          <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Request</p>
+                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
                             <li>Only 1 RFQ is needed</li>
                           </ul>
                         </div>
@@ -155,13 +155,13 @@ export default function PitchDeckPage() {
                     </div>
                     
                     {/* Step 3 */}
-                    <div className="flex flex-col items-center max-w-[260px]">
+                    <div className="flex flex-col items-center w-[260px]">
                       <img src="/step_3.png" alt="Step 3" className="w-14 h-auto mb-3 rounded-lg" />
-                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 w-[260px] flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 w-full">
-                          <p className="text-xl md:text-2xl font-light text-white text-center mb-4">Review</p>
-                          <ul className="list-disc list-inside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60">
+                          <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Review</p>
+                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
                             <li>Multiple quotes</li>
                             <li>Negotiated prices</li>
                             <li>Cost-optimized bundling</li>
@@ -171,13 +171,13 @@ export default function PitchDeckPage() {
                     </div>
                     
                     {/* Step 5 */}
-                    <div className="flex flex-col items-center max-w-[260px]">
+                    <div className="flex flex-col items-center w-[260px]">
                       <img src="/step_5.png" alt="Step 5" className="w-14 h-auto mb-3 rounded-lg" />
-                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 w-[260px] flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 w-full">
-                          <p className="text-xl md:text-2xl font-light text-white text-center mb-4">Pay</p>
-                          <ul className="list-disc list-inside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60">
+                          <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Pay</p>
+                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
                             <li>Only 1 payment is needed</li>
                           </ul>
                         </div>
