@@ -318,23 +318,31 @@ export default function PitchDeckPage() {
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Use of Funds</h2>
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-3xl mx-auto space-y-4 w-full">
-                <ul className="list-disc list-inside space-y-3 text-xl md:text-2xl font-light text-white ml-4">
-                  <li>
-                    <strong className="font-normal">Marketing</strong>
-                    <br />
-                    <span className="text-lg md:text-xl pl-6 opacity-70">→ onboard buyers</span>
-                  </li>
-                  <li>
-                    <strong className="font-normal">Sales</strong>
-                    <br />
-                    <span className="text-lg md:text-xl pl-6 opacity-70">→ onboard suppliers</span>
-                  </li>
-                  <li>
-                    <strong className="font-normal">Engineering</strong>
-                    <br />
-                    <span className="text-lg md:text-xl pl-6 opacity-70">→ scraping tool, AI-negotiation, payment system, database</span>
-                  </li>
-                </ul>
+                <div className="space-y-3 text-xl md:text-2xl font-light text-white">
+                  <div>
+                    <strong className="font-normal">Buyer acquisition: 35%</strong>
+                    <ul className="list-disc list-inside text-lg md:text-lg pl-6 opacity-70 mt-1">
+                      <li>Targeted outbound and inbound campaigns toward [potential buyers]</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <strong className="font-normal">Supplier acquisition: 15%</strong>
+                    <ul className="list-disc list-inside text-lg md:text-lg pl-6 opacity-70 mt-1">
+                      <li>Supplier discovery automation (engineering)</li>
+                      <li>Supplier onboarding by inviting them to quote real buyer requests (engineering)</li>
+                      <li>Allocate resources for supplier education calls</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <strong className="font-normal">Product development: 50%</strong>
+                    <ul className="list-disc list-inside text-lg md:text-lg pl-6 opacity-70 mt-1">
+                      <li>Vector database for indexing relevant suppliers</li>
+                      <li>AI-negotiation for bidding</li>
+                      <li>Database for platform users (quotes, orders, etc.)</li>
+                      <li>Payment system (bank transfer → 0% fee)</li>
+                    </ul>
+                  </div>
+                </div>
                 </div>
               </div>
             </div>
