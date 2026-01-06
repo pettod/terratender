@@ -331,15 +331,15 @@ export default function PitchDeckPage() {
                   <div>
                     <strong className="font-normal">Buyer acquisition: 35%</strong>
                     <ul className="list-disc list-inside text-lg md:text-lg pl-6 opacity-70 mt-1">
-                      <li>Targeted outbound and inbound campaigns toward [potential buyers]</li>
+                      <li>Outbound and inbound campaigns toward [potential buyers]</li>
                     </ul>
                   </div>
                   <div>
                     <strong className="font-normal">Supplier acquisition: 15%</strong>
                     <ul className="list-disc list-inside text-lg md:text-lg pl-6 opacity-70 mt-1">
-                      <li>Supplier sourcing automation (engineering)</li>
-                      <li>Supplier onboarding by inviting them to quote real buyer requests (engineering)</li>
-                      <li>Resources for supplier education calls</li>
+                      <li>Sourcing automation (engineering)</li>
+                      <li>Onboarding invitation for RFQs (engineering)</li>
+                      <li>Education calls</li>
                     </ul>
                   </div>
                   <div>
