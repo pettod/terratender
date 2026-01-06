@@ -190,8 +190,8 @@ export default function PitchDeckPage() {
                     </p>
                     <ul className="list-disc list-inside space-y-0 text-sm md:text-lg font-light text-white ml-4 opacity-60">
                       <li>40 suppliers onboarded via direct outreach</li>
-                      <li>Validated strong demand for an automated procurement workflow</li>
-                      <li>Founder-led onboarding used to deeply understand supplier quoting patterns</li>
+                      <li>20 buyers onboarded with a strong demand for an automated procurement</li>
+                      <li>Founder-led onboarding used to deeply understand buyer/supplier quoting flow</li>
                     </ul>
                   </div>
                   <div className="space-y-0">
@@ -199,8 +199,9 @@ export default function PitchDeckPage() {
                       GTM wedge: demand-led supplier onboarding
                     </p>
                     <ul className="list-disc list-inside space-y-0 text-sm md:text-lg font-light text-white ml-4 opacity-60">
-                      <li>Demand triggers supply: suppliers are onboarded through live buyer RFQs</li>
+                      <li>Demand triggers supply: suppliers are onboarded through real buyer RFQs</li>
                       <li>Build a database of ~700 Finnish suppliers already responding to RFQs</li>
+                      <li>Get buyers → RFQ → query suppliers → invite the suppliers to quote</li>
                       <li>Immediate value on first interaction → high activation</li>
                     </ul>
                   </div>
@@ -209,7 +210,7 @@ export default function PitchDeckPage() {
                       Scaling & Expansion
                     </p>
                     <ul className="list-disc list-inside space-y-0 text-sm md:text-lg font-light text-white ml-4 opacity-60">
-                      <li>Focus on fast liquidity: RFQ → quote → win in days, not weeks</li>
+                      <li>Focus on fast liquidity: RFQ → competitive bids → win in days, not weeks</li>
                       <li>Replicate the proven GTM motion in the US, a larger but structurally similar market</li>
                     </ul>
                   </div>
