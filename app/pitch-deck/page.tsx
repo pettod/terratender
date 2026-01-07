@@ -241,13 +241,42 @@ export default function PitchDeckPage() {
             <div className="w-full h-full p-12 flex flex-col">
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Business Model</h2>
               <div className="flex-1 flex items-center justify-center">
-                <div className="max-w-3xl mx-auto w-full">
-                <p className="text-3xl md:text-4xl font-light text-white text-center">
-                  <strong className="font-normal">2.5% take rate</strong>
-                </p>
-                <p className="text-lg md:text-xl font-light text-white text-center mt-6 opacity-60">
-                  for every transaction
-                </p>
+                <div className="max-w-5xl mx-auto w-full">
+                  <div className="flex flex-col gap-6 items-center">
+                    {/* Circles */}
+                    <div className="flex gap-4 justify-center items-start mb-8">
+                      {/* Circle 1: For Every Transaction */}
+                      <div className="flex flex-col items-center w-[240px]">
+                        <p className="text-lg md:text-xl font-normal text-white text-center mb-4"><br></br>At Launch</p>
+                        <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                          <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                          <div className="relative z-10 text-center">
+                            <p className="text-2xl md:text-3xl font-light text-white">2.5%</p>
+                            <p className="text-sm md:text-base font-light text-white opacity-60 mt-1">take rate</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Circle 2: Escrow + Logistics Optimization */}
+                      <div className="flex flex-col items-center w-[240px]">
+                        <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Escrow + Logistics Optimization</p>
+                        <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                          <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                          <div className="relative z-10 text-center">
+                            <p className="text-2xl md:text-3xl font-light text-white">8%</p>
+                            <p className="text-sm md:text-base font-light text-white opacity-60 mt-1">take rate</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Text below circles */}
+                    <div className="w-full max-w-3xl">
+                      <p className="text-lg md:text-xl font-light text-white opacity-60 text-center">
+                        → As we move from bidding to optimized logistics and escrow payments, we have a clear path to expand our take rate to 8%
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
