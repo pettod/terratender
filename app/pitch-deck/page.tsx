@@ -273,7 +273,7 @@ export default function PitchDeckPage() {
                     {/* Text below circles */}
                     <div className="w-full max-w-3xl">
                       <p className="text-lg md:text-xl font-light text-white opacity-60 text-center">
-                        → As we expand from bidding to optimized logistics and escrow payments, we have a clear path to increase our take rate to 8%
+                        → As we expand from bidding to optimized logistics and escrow payments, we have a clear path to increase our take rate to 8% for every transaction
                       </p>
                     </div>
                   </div>
