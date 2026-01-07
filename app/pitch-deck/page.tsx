@@ -219,7 +219,7 @@ export default function PitchDeckPage() {
                       <p className="text-lg md:text-xl font-normal text-white text-center mb-4 whitespace-nowrap">Revenue Opportunity</p>
                       <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
-                        <p className="text-2xl md:text-3xl font-light text-white text-center relative z-10">$4B</p>
+                        <p className="text-2xl md:text-3xl font-light text-white text-center relative z-10">$12B</p>
                       </div>
                     </div>
                   </div>
@@ -228,7 +228,7 @@ export default function PitchDeckPage() {
                       → Finland is the initial target market;
                     </p>
                     <p className="text-lg md:text-xl font-light text-white opacity-60">
-                      $34M revenue opportunity
+                      $110M revenue opportunity
                     </p>
                   </div>
                 </div>
@@ -247,7 +247,7 @@ export default function PitchDeckPage() {
                     <div className="flex gap-4 justify-center items-start mb-8">
                       {/* Circle 1: For Every Transaction */}
                       <div className="flex flex-col items-center w-[240px]">
-                        <p className="text-lg md:text-xl font-normal text-white text-center mb-4"><br></br>At Launch</p>
+                        <p className="text-lg md:text-xl font-normal text-white text-center mb-4">At Launch</p>
                         <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                           <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                           <div className="relative z-10 text-center">
@@ -259,7 +259,7 @@ export default function PitchDeckPage() {
                       
                       {/* Circle 2: Escrow + Logistics Optimization */}
                       <div className="flex flex-col items-center w-[240px]">
-                        <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Escrow + Logistics Optimization</p>
+                        <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Escrow + Logistics</p>
                         <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                           <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                           <div className="relative z-10 text-center">
@@ -273,7 +273,7 @@ export default function PitchDeckPage() {
                     {/* Text below circles */}
                     <div className="w-full max-w-3xl">
                       <p className="text-lg md:text-xl font-light text-white opacity-60 text-center">
-                        → As we move from bidding to optimized logistics and escrow payments, we have a clear path to expand our take rate to 8%
+                        → As we expand from bidding to optimized logistics and escrow payments, we have a clear path to increase our take rate to 8%
                       </p>
                     </div>
                   </div>
