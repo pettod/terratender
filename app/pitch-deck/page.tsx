@@ -7,7 +7,7 @@ export default function PitchDeckPage() {
   const totalSlides = 12
 
   const slideTitles = [
-    'TerraTender',
+    'Intro',
     'Problem',
     'Solution',
     'Market Size',
@@ -187,7 +187,7 @@ export default function PitchDeckPage() {
                     </div>
                   </div>
                   <p className="text-sm md:text-sm font-light text-white text-center mt-8">
-                    <span className="opacity-60">See more from </span><a href="/en/demo#how-it-works" className="underline opacity-60 hover:opacity-100 hover:text-white">demo</a>
+                    <span className="opacity-60">See more from the </span><a href="/en/demo#how-it-works" className="underline opacity-60 hover:opacity-100 hover:text-white">demo</a>
                   </p>
                 </div>
               </div>
@@ -307,7 +307,7 @@ export default function PitchDeckPage() {
           {/* Slide 8: GTM */}
           <div className="w-full flex-shrink-0 h-full">
             <div className="w-full h-full p-12 flex flex-col">
-              <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">GTM</h2>
+              <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">The Chicken & Egg Problem</h2>
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-6xl mx-auto w-full">
                   <p className="text-xl md:text-2xl font-light text-white text-center mb-2">Demand-led supplier onboarding</p>
@@ -319,10 +319,10 @@ export default function PitchDeckPage() {
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 w-full">
                           <div className="text-center mb-4">
-                            <p className="text-lg md:text-xl font-normal text-white">Seed Supply</p>
+                            <p className="text-lg md:text-xl font-normal text-white">Seed</p>
                           </div>
                           <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
-                            <li>Build a database of ~700 Finnish suppliers already responding to RFQs</li>
+                            <li>Onboard buyers and make them submit RFQs</li>
                             <li>Pull "cold" suppliers onto the platform with real buyer RFQs</li>
                             <li>Immediate value on first interaction → high activation</li>
                           </ul>
@@ -336,11 +336,12 @@ export default function PitchDeckPage() {
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 w-full">
                           <div className="text-center mb-4">
-                            <p className="text-lg md:text-xl font-normal text-white">Drive Liquidity</p>
+                            <p className="text-lg md:text-xl font-normal text-white">Liquidity</p>
                           </div>
                           <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
-                            <li>Focus on fast liquidity: RFQ → competitive bids → win in days, not weeks</li>
-                            <li>Automate supplier invites to guarantee multiple competitive bids for every request</li>
+                            <li>Focus on fast liquidity: RFQ → competitive bids → win in days</li>
+                            <li>Automate supplier invites</li>
+                            <li>Build a database of ~700 Finnish suppliers already responding to RFQs</li>
                           </ul>
                         </div>
                       </div>
@@ -352,10 +353,10 @@ export default function PitchDeckPage() {
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 w-full">
                           <div className="text-center mb-4">
-                            <p className="text-lg md:text-xl font-normal text-white">Scale Global</p>
+                            <p className="text-lg md:text-xl font-normal text-white">Scaling</p>
                           </div>
                           <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
-                            <li>Replicate the proven Finnish "demand-first" motion in the US</li>
+                            <li>Replicate the proven Finnish "demand-first" GTM in the US</li>
                             <li>Standardize the "One-Click Bidding" to structurally similar global markets</li>
                           </ul>
                         </div>
