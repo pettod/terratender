@@ -485,6 +485,7 @@ export default function PitchDeckPage() {
                     {/* Circle 1: Peter Todorov */}
                     <div className="flex flex-col items-center w-[300px]">
                       <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 mb-6" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <img src="/peter.jpg" alt="Peter Todorov" className="w-full h-full object-cover rounded-full" />
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                       </div>
                       <div className="text-left">
@@ -492,7 +493,7 @@ export default function PitchDeckPage() {
                         <p className="text-xl md:text-3xl font-normal text-white mb-2">Peter Todorov</p>
                         <p className="text-sm md:text-base font-light text-white mb-2">Ex-Huawei | Ex-FR8</p>
                         <ul className="list-disc list-outside space-y-1 text-sm md:text-base font-light text-white  opacity-60 pl-5">
-                          <li>2<sup>nd</sup> time founder</li>
+                          <li>Founded insurance bidding startup</li>
                           <li>Tier-1 German automotive patent</li>
                           <li>Landscaping Foreman for 6 years</li>
                         </ul>
@@ -502,6 +503,7 @@ export default function PitchDeckPage() {
                     {/* Circle 2: Heikki Vesikallio */}
                     <div className="flex flex-col items-center w-[300px]">
                       <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 mb-6" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <img src="/heikki.jpg" alt="Heikki Vesikallio" className="w-full h-full object-cover rounded-full" />
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                       </div>
                       <div className="text-left">
@@ -511,7 +513,7 @@ export default function PitchDeckPage() {
                         <ul className="list-disc list-outside space-y-1 text-sm md:text-base font-light text-white opacity-60 pl-5">
                           <li>$40M cumulative revenue</li>
                           <li>2 landscaping companies</li>
-                          <li>300 projects</li>
+                          <li>300+ projects</li>
                         </ul>
                       </div>
                     </div>
