@@ -480,10 +480,42 @@ export default function PitchDeckPage() {
             <div className="w-full h-full p-12 flex flex-col">
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Team</h2>
               <div className="flex-1 flex items-center justify-center">
-                <div className="max-w-3xl mx-auto w-full">
-                <p className="text-3xl md:text-4xl font-light text-white text-center">
-                  Peter & Heikki
-                </p>
+                <div className="max-w-5xl mx-auto w-full">
+                  <div className="flex gap-8 justify-center items-start">
+                    {/* Circle 1: Peter Todorov */}
+                    <div className="flex flex-col items-center w-[300px]">
+                      <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 mb-6" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                      </div>
+                      <div className="text-left">
+                        <p className="text-sm md:text-base font-light text-white mb-4 text-center opacity-60">Founder & CEO</p>
+                        <p className="text-xl md:text-3xl font-normal text-white mb-2">Peter Todorov</p>
+                        <p className="text-sm md:text-base font-light text-white mb-2">Ex-Huawei | Ex-FR8</p>
+                        <ul className="list-disc list-outside space-y-1 text-sm md:text-base font-light text-white  opacity-60 pl-5">
+                          <li>2<sup>nd</sup> time founder</li>
+                          <li>Tier-1 German automotive patent</li>
+                          <li>Landscaping Foreman for 6 years</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Circle 2: Heikki Vesikallio */}
+                    <div className="flex flex-col items-center w-[300px]">
+                      <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 mb-6" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                      </div>
+                      <div className="text-left">
+                        <p className="text-sm md:text-base font-light text-white mb-4 text-center opacity-60">Advisor</p>
+                        <p className="text-xl md:text-3xl font-normal text-white mb-2">Heikki Vesikallio</p>
+                        <p className="text-sm md:text-base font-light text-white mb-2">Dr. of Forestry | CEO</p>
+                        <ul className="list-disc list-outside space-y-1 text-sm md:text-base font-light text-white opacity-60 pl-5">
+                          <li>$40M cumulative revenue</li>
+                          <li>2 landscaping companies</li>
+                          <li>300 projects</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
