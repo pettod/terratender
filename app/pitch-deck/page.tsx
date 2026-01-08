@@ -192,14 +192,23 @@ export default function PitchDeckPage() {
                   <p className="text-2xl md:text-3xl font-light text-white text-center mb-8"><strong className="font-normal">A marketplace with automated bidding</strong></p>
                   <div className="flex justify-center items-stretch gap-6">
                     {/* Step 1 */}
-                    <div className="relative flex flex-col items-center w-[260px]">
+                    <div className="relative flex flex-col items-center w-[260px] group/request">
                       <img src="/step_1.png" alt="Step 1" className="w-14 h-auto mb-3 rounded-lg" />
                       <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 w-full">
                           <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Request</p>
-                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
-                            <li>Only 1 RFQ is needed</li>
+                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white/60 text-left pl-4">
+                            <li className="relative">
+                              Only 1 RFQ is needed
+                              {/* Tooltip bubble */}
+                              <div className="absolute top-full -left-2 mt-2 opacity-0 group-hover/request:opacity-100 transition-opacity duration-200 z-50 pointer-events-none">
+                                <div className="absolute left-1/2 -translate-x-1/2 -top-1 w-2 h-2 bg-white rotate-45"></div>
+                                <div className="bg-white text-black text-sm font-medium px-3 py-2 rounded-lg whitespace-nowrap shadow-lg">
+                                  Request for Quote
+                                </div>
+                              </div>
+                            </li>
                           </ul>
                         </div>
                       </div>
