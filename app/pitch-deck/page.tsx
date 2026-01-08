@@ -60,7 +60,7 @@ export default function PitchDeckPage() {
           )}
           <button
             type="submit"
-            className="border border-white/60 hover:border-white text-white rounded-full px-8 py-3 transition-all duration-200"
+            className="border border-white/60 hover:border-white text-white rounded-full px-8 py-2 transition-all duration-200"
           >
             Access
           </button>
