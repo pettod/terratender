@@ -422,38 +422,46 @@ export default function PitchDeckPage() {
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Traction</h2>
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-6xl mx-auto w-full">
-                  <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Pre-launch onboarding</p>
-                  <div className="flex justify-center items-stretch gap-6">
+                  <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Onboarding via direct outreach</p>
+                  <div className="flex justify-center items-center gap-0">
                     {/* Demand side */}
-                    <div className="flex flex-col items-center w-[235px]">
-                      <div className="border border-white/30 hover:border-white rounded-2xl p-5 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                    <div className="flex flex-col items-center w-[200px]">
+                      <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Demand side</p>
+                      <div className="border border-white/30 hover:border-white rounded-full w-40 h-40 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
-                        <div className="relative z-10 w-full">
-                          <div className="text-center mb-4">
-                            <p className="text-lg md:text-xl font-normal text-white">Demand side</p>
-                          </div>
-                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
-                            <li>20 buyers</li>
-                          </ul>
+                        <div className="relative z-10 text-center">
+                          <p className="text-2xl md:text-3xl font-light text-white">20</p>
+                          <p className="text-sm md:text-base font-light text-white opacity-60 mt-1">buyers</p>
                         </div>
                       </div>
                     </div>
                     
+                    {/* Connection line with handshake */}
+                    <div className="flex items-center justify-center mx-[-20px] z-10 mt-8">
+                      <div className="w-8 h-[2px] bg-white/30"></div>
+                      <div className="border border-white/30 rounded-full w-14 h-14 flex items-center justify-center bg-black shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                        <span className="text-2xl">🤝</span>
+                      </div>
+                      <div className="w-8 h-[2px] bg-white/30"></div>
+                    </div>
+                    
                     {/* Supply side */}
-                    <div className="flex flex-col items-center w-[235px]">
-                      <div className="border border-white/30 hover:border-white rounded-2xl p-5 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                    <div className="flex flex-col items-center w-[200px]">
+                      <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Supply side</p>
+                      <div className="border border-white/30 hover:border-white rounded-full w-40 h-40 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
-                        <div className="relative z-10 w-full">
-                          <div className="text-center mb-4">
-                            <p className="text-lg md:text-xl font-normal text-white">Supply side</p>
-                          </div>
-                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
-                            <li>40 suppliers</li>
-                          </ul>
+                        <div className="relative z-10 text-center">
+                          <p className="text-2xl md:text-3xl font-light text-white">40</p>
+                          <p className="text-sm md:text-base font-light text-white opacity-60 mt-1">suppliers</p>
                         </div>
                       </div>
                     </div>
                   </div>
+                  
+                  {/* Bottom text */}
+                  <p className="text-lg md:text-xl font-light text-white opacity-60 text-center mt-8">
+                    ➔ 90% onboarding success rate ➔ Automation is needed for faster GTM
+                  </p>
                 </div>
               </div>
             </div>
