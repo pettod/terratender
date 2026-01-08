@@ -284,7 +284,7 @@ export default function PitchDeckPage() {
                 <div className="max-w-5xl mx-auto w-full">
                   <div className="flex flex-col gap-6 items-center">
                     {/* Circles */}
-                    <div className="flex gap-4 justify-center items-start mb-8">
+                    <div className="flex gap-0 justify-center items-start mb-8">
                       {/* Circle 1: For Every Transaction */}
                       <div className="flex flex-col items-center w-[240px]">
                         <p className="text-lg md:text-xl font-normal text-white text-center mb-4">At Launch</p>
@@ -295,6 +295,13 @@ export default function PitchDeckPage() {
                             <p className="text-sm md:text-base font-light text-white opacity-60 mt-1">take rate</p>
                           </div>
                         </div>
+                      </div>
+                      
+                      {/* Caret arrow between circles */}
+                      <div className="flex items-center justify-center self-center mt-8">
+                        <svg className="w-16 h-16 text-white opacity-60" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                          <path d="M9 18l6-6-6-6" />
+                        </svg>
                       </div>
                       
                       {/* Circle 2: Escrow + Logistics Optimization */}
