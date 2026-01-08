@@ -4,7 +4,20 @@ import { useState } from 'react'
 
 export default function PitchDeckPage() {
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState(false)
   const totalSlides = 12
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (password === 'garden') {
+      setIsAuthenticated(true)
+      setError(false)
+    } else {
+      setError(true)
+    }
+  }
 
   const slideTitles = [
     'Intro',
@@ -27,6 +40,33 @@ export default function PitchDeckPage() {
 
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides)
+  }
+
+  // Login screen
+  if (!isAuthenticated) {
+    return (
+      <main className="min-h-screen bg-black flex items-center justify-center p-8">
+        <form onSubmit={handleLogin} className="flex flex-col items-center gap-6">
+          <h1 className="text-2xl md:text-3xl font-light text-white mb-4">Pitch Deck</h1>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter password"
+            className="bg-transparent border border-white/60 hover:border-white focus:border-white rounded-lg px-4 py-3 text-white placeholder-white/40 outline-none transition-all duration-200 w-64 text-center"
+          />
+          {error && (
+            <p className="text-red-400 text-sm">Incorrect password</p>
+          )}
+          <button
+            type="submit"
+            className="border border-white/60 hover:border-white text-white rounded-full px-8 py-3 transition-all duration-200"
+          >
+            Access
+          </button>
+        </form>
+      </main>
+    )
   }
 
   return (
