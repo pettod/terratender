@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /demo
+Disallow: /pitch-deck
 
 Sitemap: https://terratender.fi/sitemap.xml
 
