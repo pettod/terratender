@@ -225,7 +225,7 @@ export default function PitchDeckPage() {
                   </div>
                   <div className="text-center">
                     <p className="text-lg md:text-xl font-light text-white opacity-60">
-                      → Finland is the initial target market;
+                      ➔ Finland is the initial target market;
                     </p>
                     <p className="text-lg md:text-xl font-light text-white opacity-60">
                       $110M revenue opportunity
@@ -273,7 +273,7 @@ export default function PitchDeckPage() {
                     {/* Text below circles */}
                     <div className="w-full max-w-3xl">
                       <p className="text-lg md:text-xl font-light text-white opacity-60 text-center">
-                        → As we expand from bidding to optimized logistics and escrow payments, we have a clear path to increase our take rate to 8% for every transaction
+                        ➔ As we expand from bidding to optimized logistics and escrow payments, we have a clear path to increase our take rate to 8% for every transaction
                       </p>
                     </div>
                   </div>
@@ -291,6 +291,19 @@ export default function PitchDeckPage() {
                 padding-left: 1.25rem;
               }
               .competition-bullets li::before {
+                content: "•";
+                position: absolute;
+                left: 0;
+                opacity: 0.6;
+              }
+              .competition-bullets li ul {
+                margin-top: 0.5rem;
+                margin-left: 1rem;
+              }
+              .competition-bullets li ul li {
+                padding-left: 1.25rem;
+              }
+              .competition-bullets li ul li::before {
                 content: "•";
                 position: absolute;
                 left: 0;
@@ -331,9 +344,22 @@ export default function PitchDeckPage() {
                           <p className="text-lg md:text-xl font-normal text-white text-center mb-2">Vertical platforms</p>
                           <p className="text-sm md:text-base font-light text-white text-center mb-4 opacity-60">Public-sector procurement</p>
                           <ul className="competition-bullets space-y-2 text-sm md:text-base font-light text-white text-left">
-                            <li><a href="https://tarjouspalvelu.fi" target="_blank" rel="noopener noreferrer" className="underline opacity-60 hover:opacity-100 hover:text-white">Cloudia</a></li>
-                            <li><a href="https://www.hankintailmoitukset.fi/en/" target="_blank" rel="noopener noreferrer" className="underline opacity-60 hover:opacity-100 hover:text-white">Hilma</a></li>
-                            <li><a href="https://www.haavi.ai/" target="_blank" rel="noopener noreferrer" className="underline opacity-60 hover:opacity-100 hover:text-white">Haavi</a></li>
+                            <li>
+                              <span className="opacity-60">Finland – Centralized (but not automated)</span>
+                              <ul className="competition-bullets space-y-1 mt-1 text-xs md:text-sm">
+                                <li><a href="https://tarjouspalvelu.fi" target="_blank" rel="noopener noreferrer" className="underline opacity-60 hover:opacity-100 hover:text-white">Cloudia</a> <span className="opacity-60">– Bidding</span></li>
+                                <li><a href="https://www.hankintailmoitukset.fi/en/" target="_blank" rel="noopener noreferrer" className="underline opacity-60 hover:opacity-100 hover:text-white">Hilma</a> <span className="opacity-60">– Discovery</span></li>
+                                <li><a href="https://www.haavi.ai/" target="_blank" rel="noopener noreferrer" className="underline opacity-60 hover:opacity-100 hover:text-white">Haavi</a> <span className="opacity-60">– Analytics</span></li>
+                              </ul>
+                            </li>
+                            <li>
+                              <span className="opacity-60">US – Awfully Fragmented</span>
+                              <ul className="competition-bullets space-y-1 mt-1 text-xs md:text-sm">
+                                <li><a href="https://sam.gov/" target="_blank" rel="noopener noreferrer" className="underline opacity-60 hover:opacity-100 hover:text-white">SAM.gov</a> <span className="opacity-60">– Federal "black box"</span></li>
+                                <li><span className="opacity-60">90K Local portals</span></li>
+                                <li><span className="opacity-60">Complex Federal/State compliance</span></li>
+                              </ul>
+                            </li>
                           </ul>
                         </div>
                       </div>
