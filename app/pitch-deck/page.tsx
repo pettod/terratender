@@ -137,13 +137,13 @@ export default function PitchDeckPage() {
                       </div>
                     </div>
                     
-                    {/* Inconvenient */}
+                    {/* Enraging */}
                     <div className="relative flex flex-col items-center w-[235px] group">
                       <p className="text-3xl md:text-4xl mb-3">😡</p>
                       <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none rounded-2xl"></div>
                         <div className="relative z-10 w-full">
-                          <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Inconvenient</p>
+                          <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Enraging</p>
                           <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white/60 text-left pl-4">
                             <li>Google search hunting</li>
                             <li className="relative">
