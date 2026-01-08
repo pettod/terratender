@@ -297,7 +297,7 @@ export default function PitchDeckPage() {
                 opacity: 0.6;
               }
               .competition-bullets li ul {
-                margin-top: 0.5rem;
+                margin-top: 0.125rem;
                 margin-left: 1rem;
               }
               .competition-bullets li ul li {
@@ -343,7 +343,7 @@ export default function PitchDeckPage() {
                         <div className="relative z-10 w-full">
                           <p className="text-lg md:text-xl font-normal text-white text-center mb-2">Vertical platforms</p>
                           <p className="text-sm md:text-base font-light text-white text-center mb-4 opacity-60">Public-sector procurement</p>
-                          <ul className="competition-bullets space-y-2 text-sm md:text-base font-light text-white text-left">
+                          <ul className="competition-bullets space-y-4 text-sm md:text-base font-light text-white text-left">
                             <li>
                               <span className="opacity-60">Finland – Centralized (but not automated)</span>
                               <ul className="competition-bullets space-y-1 mt-1 text-xs md:text-sm">
@@ -353,11 +353,11 @@ export default function PitchDeckPage() {
                               </ul>
                             </li>
                             <li>
-                              <span className="opacity-60">US – Awfully Fragmented</span>
+                              <span className="opacity-60">US – Awfully fragmented</span>
                               <ul className="competition-bullets space-y-1 mt-1 text-xs md:text-sm">
                                 <li><a href="https://sam.gov/" target="_blank" rel="noopener noreferrer" className="underline opacity-60 hover:opacity-100 hover:text-white">SAM.gov</a> <span className="opacity-60">– Federal "black box"</span></li>
-                                <li><span className="opacity-60">90K Local portals</span></li>
-                                <li><span className="opacity-60">Complex Federal/State compliance</span></li>
+                                <li><span className="opacity-60">90K local portals</span></li>
+                                <li><span className="opacity-60">Complex federal/state compliance</span></li>
                               </ul>
                             </li>
                           </ul>
