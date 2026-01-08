@@ -183,7 +183,7 @@ export default function PitchDeckPage() {
                   <p className="text-2xl md:text-3xl font-light text-white text-center mb-8"><strong className="font-normal">A marketplace with automated bidding</strong></p>
                   <div className="flex justify-center items-stretch gap-6">
                     {/* Step 1 */}
-                    <div className="flex flex-col items-center w-[260px]">
+                    <div className="relative flex flex-col items-center w-[260px]">
                       <img src="/step_1.png" alt="Step 1" className="w-14 h-auto mb-3 rounded-lg" />
                       <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
@@ -194,10 +194,19 @@ export default function PitchDeckPage() {
                           </ul>
                         </div>
                       </div>
+                      {/* Arrow after Step 1 */}
+                      <div className="absolute right-[-12px] top-1/2 translate-x-1/2 -translate-y-1/2 z-20">
+                        <div className="border border-white/20 rounded-full p-3 flex items-center justify-center relative overflow-hidden shadow-[0_0_15px_rgba(255,255,255,0.2)]" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%), black' }}>
+                          <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                          <svg className="w-6 h-6 text-white relative z-10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                            <path d="M9 18l6-6-6-6" />
+                          </svg>
+                        </div>
+                      </div>
                     </div>
                     
                     {/* Step 3 */}
-                    <div className="flex flex-col items-center w-[260px]">
+                    <div className="relative flex flex-col items-center w-[260px]">
                       <img src="/step_3.png" alt="Step 3" className="w-14 h-auto mb-3 rounded-lg" />
                       <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
@@ -208,6 +217,15 @@ export default function PitchDeckPage() {
                             <li>Negotiated prices</li>
                             <li>Cost-optimized bundling</li>
                           </ul>
+                        </div>
+                      </div>
+                      {/* Arrow after Step 3 */}
+                      <div className="absolute right-[-12px] top-1/2 translate-x-1/2 -translate-y-1/2 z-20">
+                        <div className="border border-white/20 rounded-full p-3 flex items-center justify-center relative overflow-hidden shadow-[0_0_15px_rgba(255,255,255,0.2)]" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%), black' }}>
+                          <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                          <svg className="w-6 h-6 text-white relative z-10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                            <path d="M9 18l6-6-6-6" />
+                          </svg>
                         </div>
                       </div>
                     </div>
