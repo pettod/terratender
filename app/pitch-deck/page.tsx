@@ -284,9 +284,69 @@ export default function PitchDeckPage() {
 
           {/* Slide 6: Competition */}
           <div className="w-full flex-shrink-0 h-full">
+            <style dangerouslySetInnerHTML={{__html: `
+              .competition-bullets li {
+                list-style: none;
+                position: relative;
+                padding-left: 1.25rem;
+              }
+              .competition-bullets li::before {
+                content: "•";
+                position: absolute;
+                left: 0;
+                opacity: 0.6;
+              }
+            `}} />
             <div className="w-full h-full p-12 flex flex-col">
-              <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Competition</h2>
-              <div className="flex-1"></div>
+              <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Current Solutions Are Inefficient</h2>
+              <div className="flex-1 flex items-center justify-center">
+                <div className="max-w-6xl mx-auto w-full">
+                  <div className="flex justify-center items-stretch gap-6">
+                    {/* Card 1: The default behavior */}
+                    <div className="flex flex-col items-center max-w-[400px] flex-1">
+                      <p className="text-sm md:text-base font-light text-white text-center mb-3 opacity-60">The default behavior</p>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                        <div className="relative z-10 w-full">
+                          <p className="text-lg md:text-xl font-normal text-white text-center mb-2">90% of the market today</p>
+                          <p className="text-sm md:text-base font-light text-white text-center mb-4 opacity-60">Manual, offline, inefficient</p>
+                          <ul className="competition-bullets space-y-2 text-sm md:text-base font-light text-white text-left opacity-60">
+                            <li>Calling 3 to 5 landscapers</li>
+                            <li>Google Search / Google Maps</li>
+                            <li>Emailing</li>
+                            <li>Filling forms</li>
+                            <li>Personal recommendations</li>
+                            <li>Facebook groups</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Card 2: Direct competitors */}
+                    <div className="flex flex-col items-center max-w-[400px] flex-1">
+                      <p className="text-sm md:text-base font-light text-white text-center mb-3 opacity-60">Direct competitors</p>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                        <div className="relative z-10 w-full">
+                          <p className="text-lg md:text-xl font-normal text-white text-center mb-2">Vertical platforms</p>
+                          <p className="text-sm md:text-base font-light text-white text-center mb-4 opacity-60">Public-sector procurement</p>
+                          <ul className="competition-bullets space-y-2 text-sm md:text-base font-light text-white text-left">
+                            <li><a href="https://tarjouspalvelu.fi" target="_blank" rel="noopener noreferrer" className="underline opacity-60 hover:opacity-100 hover:text-white">Cloudia</a></li>
+                            <li><a href="https://www.hankintailmoitukset.fi/en/" target="_blank" rel="noopener noreferrer" className="underline opacity-60 hover:opacity-100 hover:text-white">Hilma</a></li>
+                            <li><a href="https://www.haavi.ai/" target="_blank" rel="noopener noreferrer" className="underline opacity-60 hover:opacity-100 hover:text-white">Haavi</a></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Text below cards */}
+                  <div className="w-full max-w-3xl mx-auto mt-8">
+                    <p className="text-lg md:text-xl font-light text-white opacity-60 text-center">
+                      ➔ The Gap: No horizontal platform exists to automate landscape procurement
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
