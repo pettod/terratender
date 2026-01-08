@@ -138,15 +138,24 @@ export default function PitchDeckPage() {
                     </div>
                     
                     {/* Inconvenient */}
-                    <div className="flex flex-col items-center w-[235px]">
+                    <div className="relative flex flex-col items-center w-[235px] group">
                       <p className="text-3xl md:text-4xl mb-3">😡</p>
-                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
-                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                      <div className="border border-white/30 hover:border-white rounded-2xl p-6 flex flex-col justify-start relative shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 h-full w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none rounded-2xl"></div>
                         <div className="relative z-10 w-full">
                           <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Inconvenient</p>
-                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
+                          <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white/60 text-left pl-4">
                             <li>Google search hunting</li>
-                            <li>Multiple RFQs</li>
+                            <li className="relative">
+                              Multiple RFQs
+                              {/* Tooltip bubble */}
+                              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50 pointer-events-none">
+                                <div className="absolute left-1/2 -translate-x-1/2 -top-1 w-2 h-2 bg-white rotate-45"></div>
+                                <div className="bg-white text-black text-sm font-medium px-3 py-2 rounded-lg whitespace-nowrap shadow-lg">
+                                  Request for Quote
+                                </div>
+                              </div>
+                            </li>
                             <li>Email hell</li>
                             <li>Excel hell</li>
                           </ul>
@@ -389,7 +398,7 @@ export default function PitchDeckPage() {
                           <p className="text-lg md:text-xl font-normal text-white text-center mb-2">90% of the market today</p>
                           <p className="text-sm md:text-base font-light text-white text-center mb-4 opacity-60">Manual, offline, inefficient</p>
                           <ul className="competition-bullets space-y-2 text-sm md:text-base font-light text-white text-left opacity-60">
-                            <li>Calling 3 to 5 landscapers</li>
+                            <li>Calling 5 to 7 landscapers</li>
                             <li>Google Search / Google Maps</li>
                             <li>Emailing</li>
                             <li>Filling forms</li>
