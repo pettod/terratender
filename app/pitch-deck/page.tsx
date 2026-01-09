@@ -682,9 +682,9 @@ export default function PitchDeckPage() {
                         <p className="text-xl md:text-3xl font-normal text-white mb-2">Peter Todorov</p>
                         <p className="text-sm md:text-base font-light text-white mb-2">Ex-Huawei | Ex-FR8</p>
                         <ul className="list-disc list-outside space-y-1 text-sm md:text-base font-light text-white  opacity-60 pl-5">
+                          <li>Landscaping Foreman for 6 years</li>
                           <li>Founded insurance bidding startup</li>
                           <li>Tier-1 German automotive patent</li>
-                          <li>Landscaping Foreman for 6 years</li>
                         </ul>
                       </div>
                     </div>
