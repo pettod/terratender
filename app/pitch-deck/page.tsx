@@ -322,9 +322,9 @@ export default function PitchDeckPage() {
                     {/* Circles */}
                     <div className="flex gap-0 justify-center items-start mb-8">
                       {/* Circle 1: For Every Transaction */}
-                      <div className="flex flex-col items-center w-[240px]">
+                      <div className="flex flex-col items-center w-[200px]">
                         <p className="text-lg md:text-xl font-normal text-white text-center mb-4">At Launch</p>
-                        <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="border border-white/30 hover:border-white rounded-full w-40 h-40 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                           <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                           <div className="relative z-10 text-center">
                             <p className="text-2xl md:text-3xl font-light text-white">2.5%</p>
@@ -333,21 +333,40 @@ export default function PitchDeckPage() {
                         </div>
                       </div>
                       
-                      {/* Caret arrow between circles */}
+                      {/* Arrow between first and second circle */}
                       <div className="flex items-center justify-center self-center mt-8">
-                        <svg className="w-16 h-16 text-white opacity-60" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                        <svg className="w-12 h-12 text-white opacity-60" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
                           <path d="M9 18l6-6-6-6" />
                         </svg>
                       </div>
                       
                       {/* Circle 2: Escrow + Logistics Optimization */}
-                      <div className="flex flex-col items-center w-[240px]">
+                      <div className="flex flex-col items-center w-[200px]">
                         <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Escrow + Logistics</p>
-                        <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <div className="border border-white/30 hover:border-white rounded-full w-40 h-40 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                           <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                           <div className="relative z-10 text-center">
                             <p className="text-2xl md:text-3xl font-light text-white">8%</p>
                             <p className="text-sm md:text-base font-light text-white opacity-60 mt-1">take rate</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Plus icon between circles */}
+                      <div className="flex items-center justify-center self-center mt-8">
+                        <svg className="w-11 h-11 text-white opacity-60" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                          <path d="M12 5v14M5 12h14" />
+                        </svg>
+                      </div>
+                      
+                      {/* Circle 3: Enterprise */}
+                      <div className="flex flex-col items-center w-[200px]">
+                        <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Tiered SaaS</p>
+                        <div className="border border-white/30 hover:border-white rounded-full w-40 h-40 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                          <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                          <div className="relative z-10 text-center">
+                            <p className="text-2xl md:text-3xl font-light text-white">$199/m</p>
+                            <p className="text-sm md:text-base font-light text-white opacity-60 mt-1">subscription</p>
                           </div>
                         </div>
                       </div>
@@ -357,6 +376,8 @@ export default function PitchDeckPage() {
                     <div className="w-full max-w-3xl">
                       <p className="text-lg md:text-xl font-light text-white opacity-60 text-center">
                         ➔ As we expand from bidding to optimized logistics and escrow payments, we have a clear path to increase our take rate to 8% for every transaction
+                        <br/>
+                        ➔ Also, we turn compliance into infrastructure and monetize it via SaaS
                       </p>
                     </div>
                   </div>
