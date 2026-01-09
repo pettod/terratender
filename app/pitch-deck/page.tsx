@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export default function PitchDeckPage() {
   const [currentSlide, setCurrentSlide] = useState(0)
@@ -41,6 +41,22 @@ export default function PitchDeckPage() {
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides)
   }
+
+  // Keyboard navigation
+  useEffect(() => {
+    if (!isAuthenticated) return
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') {
+        nextSlide()
+      } else if (e.key === 'ArrowLeft') {
+        prevSlide()
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isAuthenticated])
 
   // Login screen
   if (!isAuthenticated) {
