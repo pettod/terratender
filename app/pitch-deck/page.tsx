@@ -722,7 +722,7 @@ export default function PitchDeckPage() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-3xl mx-auto text-center space-y-4 w-full">
                 <p className="text-3xl md:text-4xl font-light text-white">
-                  <strong className="font-normal">€2M</strong> at a <strong className="font-normal">€20M</strong> valuation
+                  <strong className="font-normal">€2,000,000</strong>
                 </p>
                 </div>
               </div>
