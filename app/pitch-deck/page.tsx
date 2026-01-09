@@ -596,6 +596,9 @@ export default function PitchDeckPage() {
                       </div>
                     </div>
                   </div>
+                  <p className="text-lg md:text-xl font-light text-white opacity-60 text-center mt-8">
+                    ➔ Onboard with immediate value. Automate it for fast growth.
+                  </p>
                 </div>
               </div>
             </div>
