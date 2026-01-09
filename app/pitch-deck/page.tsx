@@ -639,7 +639,7 @@ export default function PitchDeckPage() {
                       <tr className="group border-b border-white/10 hover:bg-white/5 transition-colors duration-75">
                         <td className="text-sm md:text-base text-white py-3 px-4">2028</td>
                         <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">Fintech</td>
-                        <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">EU Entry + Escrow</td>
+                        <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">EU Expansion + Escrow</td>
                         <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">5.0%</td>
                         <td className="text-sm md:text-base text-white py-3 px-4">$15M</td>
                       </tr>
@@ -653,7 +653,7 @@ export default function PitchDeckPage() {
                       <tr className="group hover:bg-white/5 transition-colors duration-75">
                         <td className="text-sm md:text-base text-white py-3 px-4">2030</td>
                         <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">Monopoly</td>
-                        <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">International Trade</td>
+                        <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">Cross-Border Trade</td>
                         <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">8.0% + SaaS</td>
                         <td className="text-sm md:text-base text-white py-3 px-4">$350M+</td>
                       </tr>
@@ -661,7 +661,7 @@ export default function PitchDeckPage() {
                   </table>
                 </div>
                 <p className="text-lg md:text-xl font-light text-white opacity-60 text-center mt-10 max-w-3xl">
-                  ➔ Dominate the $340B landscaping market (US/EU/UK/Canada) by integrating Fintech, Logistics, and Compliance into a single global procurement platform
+                  ➔ Dominate the $340B landscaping market (US/EU/UK/Canada) by integrating Escrow, Logistics, and Compliance into a single global procurement platform
                 </p>
               </div>
             </div>
