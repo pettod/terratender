@@ -717,7 +717,7 @@ export default function PitchDeckPage() {
                         <ul className="list-disc list-outside space-y-1 text-sm md:text-base font-light text-white opacity-60 pl-5">
                           <li>$40M cumulative revenue</li>
                           <li>2 landscaping companies</li>
-                          <li>300+ projects</li>
+                          <li>300+ landscaping projects</li>
                         </ul>
                       </div>
                     </div>
