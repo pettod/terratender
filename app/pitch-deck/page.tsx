@@ -606,73 +606,56 @@ export default function PitchDeckPage() {
             <div className="w-full h-full p-12 flex flex-col">
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Projections</h2>
               <div className="flex-1 flex items-center justify-center">
-                <div className="max-w-6xl mx-auto w-full">
-                  <div className="relative">
-                    {/* Timeline Container */}
-                    <div className="flex justify-center items-start gap-6 relative">
-                      {/* Summer 2026 */}
-                      <div className="flex flex-col items-center w-[270px] relative z-10">
-                        <p className="text-base md:text-lg font-light text-white text-center mb-2">Initial Market</p>
-                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200 relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
-                          <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
-                          <div className="relative z-10">
-                            <p className="text-base md:text-lg font-light text-white text-center">
-                            Finland
-                            </p>
-                            <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white mt-2 text-left opacity-60">
-                              <li>700 suppliers onboarded</li>
-                              <li>$100M GMV processed</li>
-                              <li>2.5% take rate → $2.5M revenue</li>
-                            </ul>
-                          </div>
-                        </div>
-                        <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
-                        <p className="text-base md:text-lg font-light text-white mt-3">2026</p>
-                      </div>
-                      
-                      {/* Summer 2027 */}
-                      <div className="flex flex-col items-center w-[270px] relative z-10">
-                        <p className="text-base md:text-lg font-light text-white text-center mb-2">Scale Market</p>
-                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200 relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
-                          <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
-                          <div className="relative z-10">
-                            <p className="text-base md:text-lg font-light text-white text-center">
-                              USA
-                            </p>
-                            <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white text-left mt-2 opacity-60">
-                              <li>50,000 suppliers onboarded</li>
-                              <li>Replicating proven Finland GTM</li>
-                              <li>$40M in revenue</li>
-                            </ul>
-                          </div>
-                        </div>
-                        <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
-                        <p className="text-base md:text-lg font-light text-white mt-3">2027</p>
-                      </div>
-                      
-                      {/* Summer 2028 */}
-                      <div className="flex flex-col items-center w-[270px] relative z-10">
-                        <p className="text-base md:text-lg font-light text-white text-center mb-2">Expansion</p>
-                        <div className="border border-white/60 hover:border-white rounded-2xl p-3 mb-4 h-[180px] flex flex-col justify-center transition-colors duration-200 relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] w-full" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
-                          <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
-                          <div className="relative z-10">
-                            <p className="text-base md:text-lg font-light text-white text-center">
-                              Europe
-                            </p>
-                            <ul className="list-disc list-inside space-y-1 text-xs md:text-sm font-light text-white text-left mt-2 opacity-60">
-                              <li>Germany, Poland, The Netherlands</li>
-                              <li>Shared supplier networks</li>
-                              <li>$100M in revenue</li>
-                            </ul>
-                          </div>
-                        </div>
-                        <div className="w-4 h-4 bg-black rounded-full border-2 border-white relative z-10"></div>
-                        <p className="text-base md:text-lg font-light text-white mt-3">2028</p>
-                      </div>
-                      
-                      {/* Timeline Line - positioned to go through circles */}
-                      <div className="absolute left-0 right-0 top-[240px] h-[1px] z-0" style={{ background: 'linear-gradient(to right, transparent 0%, rgba(255,255,255,0.2) 15%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.2) 85%, transparent 100%)' }}></div>
-                    </div>
+                <div className="mx-auto">
+                  <div className="border border-white/30 rounded-2xl overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)]" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                    <table>
+                      <thead>
+                        <tr className="border-b border-white/20">
+                          <th className="text-left text-sm md:text-base font-normal text-white py-3 px-4">Year</th>
+                          <th className="text-left text-sm md:text-base font-normal text-white py-3 px-4">Phase</th>
+                          <th className="text-left text-sm md:text-base font-normal text-white py-3 px-4">Focus</th>
+                          <th className="text-left text-sm md:text-base font-normal text-white py-3 px-4">Take Rate</th>
+                          <th className="text-left text-sm md:text-base font-normal text-white py-3 px-4">Target Net Revenue</th>
+                        </tr>
+                      </thead>
+                      <tbody className="font-light">
+                        <tr className="border-b border-white/10 hover:bg-white/5 transition-colors duration-200">
+                          <td className="text-sm md:text-base text-white py-3 px-4">2026</td>
+                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Beta/Seed</td>
+                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Finland Market Entry</td>
+                          <td className="text-sm md:text-base text-white py-3 px-4">2.5%</td>
+                          <td className="text-sm md:text-base text-white py-3 px-4">$300K</td>
+                        </tr>
+                        <tr className="border-b border-white/10 hover:bg-white/5 transition-colors duration-200">
+                          <td className="text-sm md:text-base text-white py-3 px-4">2027</td>
+                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Liquidity</td>
+                          <td className="text-sm md:text-base text-white/60 py-3 px-4">US Entry</td>
+                          <td className="text-sm md:text-base text-white py-3 px-4">2.5%</td>
+                          <td className="text-sm md:text-base text-white py-3 px-4">$2M</td>
+                        </tr>
+                        <tr className="border-b border-white/10 hover:bg-white/5 transition-colors duration-200">
+                          <td className="text-sm md:text-base text-white py-3 px-4">2028</td>
+                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Fintech</td>
+                          <td className="text-sm md:text-base text-white/60 py-3 px-4">EU Entry + Escrow</td>
+                          <td className="text-sm md:text-base text-white py-3 px-4">5.0%</td>
+                          <td className="text-sm md:text-base text-white py-3 px-4">$15M</td>
+                        </tr>
+                        <tr className="border-b border-white/10 hover:bg-white/5 transition-colors duration-200">
+                          <td className="text-sm md:text-base text-white py-3 px-4">2029</td>
+                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Integration</td>
+                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Logistics + Compliance</td>
+                          <td className="text-sm md:text-base text-white py-3 px-4">8.0%</td>
+                          <td className="text-sm md:text-base text-white py-3 px-4">$80M</td>
+                        </tr>
+                        <tr className="hover:bg-white/5 transition-colors duration-200">
+                          <td className="text-sm md:text-base text-white py-3 px-4">2030</td>
+                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Monopoly</td>
+                          <td className="text-sm md:text-base text-white/60 py-3 px-4">International Trade</td>
+                          <td className="text-sm md:text-base text-white py-3 px-4">8.0% + SaaS</td>
+                          <td className="text-sm md:text-base text-white py-3 px-4">$350M+</td>
+                        </tr>
+                      </tbody>
+                    </table>
                   </div>
                 </div>
               </div>
