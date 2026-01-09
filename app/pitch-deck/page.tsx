@@ -488,6 +488,9 @@ export default function PitchDeckPage() {
                 <div className="max-w-6xl mx-auto w-full">
                   <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Onboarding via direct outreach</p>
                   <div className="flex justify-center items-center gap-0">
+                    {/* Left quote */}
+                    <p className="text-sm md:text-base font-light text-white opacity-60 italic text-right w-[140px] mr-4 mt-8">"I want easy procurement"</p>
+                    
                     {/* Demand side */}
                     <div className="flex flex-col items-center w-[200px]">
                       <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Demand side</p>
@@ -520,6 +523,9 @@ export default function PitchDeckPage() {
                         </div>
                       </div>
                     </div>
+                    
+                    {/* Right quote */}
+                    <p className="text-sm md:text-base font-light text-white opacity-60 italic text-left w-[140px] ml-4 mt-8">"I want more sales"</p>
                   </div>
                   
                   {/* Bottom text */}
