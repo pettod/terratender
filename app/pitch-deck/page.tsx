@@ -607,51 +607,52 @@ export default function PitchDeckPage() {
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Projections</h2>
               <div className="flex-1 flex items-center justify-center">
                 <div className="mx-auto">
-                  <div className="border border-white/30 rounded-2xl overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)]" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
-                    <table>
+                  <div className="border border-white/30 rounded-2xl overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] relative" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                    <div className="absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-transparent pointer-events-none"></div>
+                    <table className="relative z-10">
                       <thead>
                         <tr className="border-b border-white/20">
-                          <th className="text-left text-sm md:text-base font-normal text-white py-3 px-4">Year</th>
-                          <th className="text-left text-sm md:text-base font-normal text-white py-3 px-4">Phase</th>
-                          <th className="text-left text-sm md:text-base font-normal text-white py-3 px-4">Focus</th>
-                          <th className="text-left text-sm md:text-base font-normal text-white py-3 px-4">Take Rate</th>
-                          <th className="text-left text-sm md:text-base font-normal text-white py-3 px-4">Target Net Revenue</th>
+                          <th className="text-left text-sm md:text-base font-medium text-white py-3 px-4">Year</th>
+                          <th className="text-left text-sm md:text-base font-medium text-white py-3 px-4">Phase</th>
+                          <th className="text-left text-sm md:text-base font-medium text-white py-3 px-4">Focus</th>
+                          <th className="text-left text-sm md:text-base font-medium text-white py-3 px-4">Take Rate</th>
+                          <th className="text-left text-sm md:text-base font-medium text-white py-3 px-4">Net Revenue</th>
                         </tr>
                       </thead>
                       <tbody className="font-light">
-                        <tr className="border-b border-white/10 hover:bg-white/5 transition-colors duration-200">
+                        <tr className="group border-b border-white/10 hover:bg-white/5 transition-colors duration-75">
                           <td className="text-sm md:text-base text-white py-3 px-4">2026</td>
-                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Beta/Seed</td>
-                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Finland Market Entry</td>
-                          <td className="text-sm md:text-base text-white py-3 px-4">2.5%</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">Beta/Seed</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">Finland Market Entry</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">2.5%</td>
                           <td className="text-sm md:text-base text-white py-3 px-4">$300K</td>
                         </tr>
-                        <tr className="border-b border-white/10 hover:bg-white/5 transition-colors duration-200">
+                        <tr className="group border-b border-white/10 hover:bg-white/5 transition-colors duration-75">
                           <td className="text-sm md:text-base text-white py-3 px-4">2027</td>
-                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Liquidity</td>
-                          <td className="text-sm md:text-base text-white/60 py-3 px-4">US Entry</td>
-                          <td className="text-sm md:text-base text-white py-3 px-4">2.5%</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">Liquidity</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">US Entry</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">2.5%</td>
                           <td className="text-sm md:text-base text-white py-3 px-4">$2M</td>
                         </tr>
-                        <tr className="border-b border-white/10 hover:bg-white/5 transition-colors duration-200">
+                        <tr className="group border-b border-white/10 hover:bg-white/5 transition-colors duration-75">
                           <td className="text-sm md:text-base text-white py-3 px-4">2028</td>
-                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Fintech</td>
-                          <td className="text-sm md:text-base text-white/60 py-3 px-4">EU Entry + Escrow</td>
-                          <td className="text-sm md:text-base text-white py-3 px-4">5.0%</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">Fintech</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">EU Entry + Escrow</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">5.0%</td>
                           <td className="text-sm md:text-base text-white py-3 px-4">$15M</td>
                         </tr>
-                        <tr className="border-b border-white/10 hover:bg-white/5 transition-colors duration-200">
+                        <tr className="group border-b border-white/10 hover:bg-white/5 transition-colors duration-75">
                           <td className="text-sm md:text-base text-white py-3 px-4">2029</td>
-                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Integration</td>
-                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Logistics + Compliance</td>
-                          <td className="text-sm md:text-base text-white py-3 px-4">8.0%</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">Integration</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">Logistics + Compliance</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">8.0% + SaaS</td>
                           <td className="text-sm md:text-base text-white py-3 px-4">$80M</td>
                         </tr>
-                        <tr className="hover:bg-white/5 transition-colors duration-200">
+                        <tr className="group hover:bg-white/5 transition-colors duration-75">
                           <td className="text-sm md:text-base text-white py-3 px-4">2030</td>
-                          <td className="text-sm md:text-base text-white/60 py-3 px-4">Monopoly</td>
-                          <td className="text-sm md:text-base text-white/60 py-3 px-4">International Trade</td>
-                          <td className="text-sm md:text-base text-white py-3 px-4">8.0% + SaaS</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">Monopoly</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">International Trade</td>
+                          <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">8.0% + SaaS</td>
                           <td className="text-sm md:text-base text-white py-3 px-4">$350M+</td>
                         </tr>
                       </tbody>
