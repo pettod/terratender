@@ -639,7 +639,7 @@ export default function PitchDeckPage() {
                       <tr className="group border-b border-white/10 hover:bg-white/5 transition-colors duration-75">
                         <td className="text-sm md:text-base text-white py-3 px-4">2028</td>
                         <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">Fintech</td>
-                        <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">EU Expansion + Escrow</td>
+                        <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">Escrow + EU Expansion</td>
                         <td className="text-sm md:text-base text-white/60 group-hover:text-white transition-colors duration-75 py-3 px-4">5.0%</td>
                         <td className="text-sm md:text-base text-white py-3 px-4">$15M</td>
                       </tr>
