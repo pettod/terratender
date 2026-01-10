@@ -90,7 +90,7 @@ export default function PitchDeckPage() {
       {/* Main Content Container - wraps slide and mini cards */}
       <div className="w-full max-w-7xl relative flex flex-col items-center">
         {/* Slide Container */}
-        <div className="w-full h-[75vh] relative overflow-hidden bg-black">
+        <div className="w-full h-[80vh] relative overflow-hidden bg-black">
           {/* Left Arrow */}
           <button
             onClick={prevSlide}
