@@ -753,7 +753,7 @@ export default function PitchDeckPage() {
                     </tbody>
                   </table>
                 </div>
-                <p className="text-base md:text-lg font-light text-white opacity-60 text-center mt-6 max-w-3xl">
+                <p className="text-lg md:text-xl font-light text-white opacity-60 text-center mt-6 max-w-3xl">
                   ➔ Dominate the $340B landscaping market (US/EU/UK/Canada) by integrating Escrow, Logistics, and Compliance into a single global procurement platform
                 </p>
               </div>
