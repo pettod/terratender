@@ -94,11 +94,11 @@ export default function PitchDeckPage() {
           {/* Left Arrow */}
           <button
             onClick={prevSlide}
-            className="group absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 backdrop-blur-md bg-white/5 border border-white/20 hover:border-white rounded-full p-3 transition-all duration-200 hover:scale-110 shadow-[inset_0_3px_6px_rgba(0,0,0,0.4),0_3px_6px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.2),0_6px_12px_rgba(0,0,0,0.5)]"
+            className="group absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 backdrop-blur-md bg-white/5 border border-white/20 hover:border-white rounded-full p-3 transition-all duration-200 shadow-[inset_0_3px_6px_rgba(0,0,0,0.4),0_3px_6px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.2),0_6px_12px_rgba(0,0,0,0.5)]"
             aria-label="Previous slide"
           >
             <svg
-              className="w-6 h-6 text-white/60 group-hover:text-white transition-colors duration-200"
+              className="w-6 h-6 text-white/60 group-hover:text-white transition-colors duration-200 overflow-visible group-hover:-translate-x-1.5 transition-transform duration-200 ease-out"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -108,6 +108,15 @@ export default function PitchDeckPage() {
                 strokeLinejoin="round"
                 strokeWidth={2}
                 d="M15 19l-7-7 7-7"
+              />
+              <line
+                x1="8"
+                y1="12"
+                x2="28"
+                y2="12"
+                strokeLinecap="round"
+                strokeWidth={2}
+                className="[stroke-dasharray:20] [stroke-dashoffset:20] group-hover:[stroke-dashoffset:0] transition-all duration-300 ease-out"
               />
             </svg>
           </button>
@@ -890,11 +899,11 @@ export default function PitchDeckPage() {
           {/* Right Arrow */}
           <button
             onClick={nextSlide}
-            className="group absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 backdrop-blur-md bg-white/5 border border-white/20 hover:border-white rounded-full p-3 transition-all duration-200 hover:scale-110 shadow-[inset_0_3px_6px_rgba(0,0,0,0.4),0_3px_6px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.2),0_6px_12px_rgba(0,0,0,0.5)]"
+            className="group absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 backdrop-blur-md bg-white/5 border border-white/20 hover:border-white rounded-full p-3 transition-all duration-200 shadow-[inset_0_3px_6px_rgba(0,0,0,0.4),0_3px_6px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.2),0_6px_12px_rgba(0,0,0,0.5)]"
             aria-label="Next slide"
           >
             <svg
-              className="w-6 h-6 text-white/60 group-hover:text-white transition-colors duration-200"
+              className="w-6 h-6 text-white/60 group-hover:text-white transition-colors duration-200 overflow-visible group-hover:translate-x-1.5 transition-transform duration-200 ease-out"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -904,6 +913,15 @@ export default function PitchDeckPage() {
                 strokeLinejoin="round"
                 strokeWidth={2}
                 d="M9 5l7 7-7 7"
+              />
+              <line
+                x1="16"
+                y1="12"
+                x2="-4"
+                y2="12"
+                strokeLinecap="round"
+                strokeWidth={2}
+                className="[stroke-dasharray:20] [stroke-dashoffset:20] group-hover:[stroke-dashoffset:0] transition-all duration-300 ease-out"
               />
             </svg>
           </button>
