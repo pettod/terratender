@@ -923,7 +923,7 @@ export default function PitchDeckPage() {
             aria-label={`Go to slide ${index + 1}`}
           >
             <div
-              className={`w-20 h-14 md:w-24 md:h-16 rounded-lg overflow-hidden cursor-pointer transition-all duration-100 backdrop-blur-md bg-white/5 ${
+              className={`w-20 h-14 md:w-24 md:h-16 rounded-lg overflow-hidden cursor-pointer transition-all duration-100 bg-black ${
                 currentSlide === index
                   ? 'border border-white shadow-[inset_0_3px_6px_rgba(255,255,255,0.2),0_6px_12px_rgba(0,0,0,0.5)]'
                   : 'border border-white/20 group-hover:border-white shadow-[inset_0_3px_6px_rgba(0,0,0,0.4),0_3px_6px_rgba(0,0,0,0.4)] group-hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.2),0_6px_12px_rgba(0,0,0,0.5)]'
