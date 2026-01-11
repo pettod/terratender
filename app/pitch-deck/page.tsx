@@ -25,11 +25,11 @@ export default function PitchDeckPage() {
     'Solution',
     'Market Size',
     'Business Model',
+    'Team',
     'Competition',
     'Traction',
     'GTM',
     'Projections',
-    'Team',
     'Our Ask',
     'Use of Funds'
   ]
@@ -115,7 +115,7 @@ export default function PitchDeckPage() {
           className="flex transition-transform duration-500 ease-in-out h-full"
           style={{ transform: `translateX(-${currentSlide * 100}%)` }}
         >
-          {/* Slide 1: Title */}
+          {/* Slide 1: Intro */}
           <div className="w-full flex-shrink-0 h-full">
             <div className="w-full h-full p-12 flex flex-col items-center justify-center">
               <img src="/favicon.ico" alt="TerraTender" className="w-12 h-12 mb-4" />
@@ -402,7 +402,55 @@ export default function PitchDeckPage() {
             </div>
           </div>
 
-          {/* Slide 6: Competition */}
+          {/* Slide 6: Team */}
+          <div className="w-full flex-shrink-0 h-full">
+            <div className="w-full h-full p-12 flex flex-col">
+              <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Team</h2>
+              <div className="flex-1 flex items-center justify-center">
+                <div className="max-w-5xl mx-auto w-full">
+                  <div className="flex gap-8 justify-center items-start">
+                    {/* Circle 1: Peter Todorov */}
+                    <div className="flex flex-col items-center w-[300px]">
+                      <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 mb-6" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <img src="/peter.jpg" alt="Peter Todorov" className="w-full h-full object-cover rounded-full" />
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                      </div>
+                      <div className="text-left">
+                        <p className="text-sm md:text-base font-light text-white mb-4 text-center opacity-60">Founder & CEO</p>
+                        <p className="text-xl md:text-3xl font-normal text-white mb-2">Peter Todorov</p>
+                        <p className="text-sm md:text-base font-light text-white mb-2">Ex-Huawei | Ex-FR8</p>
+                        <ul className="list-disc list-outside space-y-1 text-sm md:text-base font-light text-white  opacity-60 pl-5">
+                          <li>Landscaping Foreman for 6 years</li>
+                          <li>Founded insurance bidding startup</li>
+                          <li>Tier-1 German automotive patent</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    {/* Circle 2: Heikki Vesikallio */}
+                    <div className="flex flex-col items-center w-[300px]">
+                      <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 mb-6" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
+                        <img src="/heikki.jpg" alt="Heikki Vesikallio" className="w-full h-full object-cover rounded-full" />
+                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
+                      </div>
+                      <div className="text-left">
+                        <p className="text-sm md:text-base font-light text-white mb-4 text-center opacity-60">Advisor</p>
+                        <p className="text-xl md:text-3xl font-normal text-white mb-2">Heikki Vesikallio</p>
+                        <p className="text-sm md:text-base font-light text-white mb-2">Dr. of Forestry | CEO</p>
+                        <ul className="list-disc list-outside space-y-1 text-sm md:text-base font-light text-white opacity-60 pl-5">
+                          <li>$40M cumulative revenue</li>
+                          <li>2 landscaping companies</li>
+                          <li>300+ landscaping projects</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Slide 7: Competition */}
           <div className="w-full flex-shrink-0 h-full">
             <style dangerouslySetInnerHTML={{__html: `
               .competition-bullets li {
@@ -496,7 +544,7 @@ export default function PitchDeckPage() {
             </div>
           </div>
 
-          {/* Slide 7: Traction */}
+          {/* Slide 8: Traction */}
           <div className="w-full flex-shrink-0 h-full">
             <div className="w-full h-full p-12 flex flex-col">
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Traction</h2>
@@ -553,7 +601,7 @@ export default function PitchDeckPage() {
             </div>
           </div>
 
-          {/* Slide 8: GTM */}
+          {/* Slide 9: GTM */}
           <div className="w-full flex-shrink-0 h-full">
             <div className="w-full h-full p-12 flex flex-col">
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">The Chicken & Egg Problem</h2>
@@ -620,7 +668,7 @@ export default function PitchDeckPage() {
             </div>
           </div>
 
-          {/* Slide 9: Projections */}
+          {/* Slide 10: Projections */}
           <div className="w-full flex-shrink-0 h-full">
             <div className="w-full h-full p-12 flex flex-col">
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-4 mt-4 text-center">Projections</h2>
@@ -756,54 +804,6 @@ export default function PitchDeckPage() {
                 <p className="text-lg md:text-xl font-light text-white opacity-60 text-center mt-6 max-w-3xl">
                   ➔ Dominate the $340B landscaping market (US/EU/UK/Canada) by integrating Escrow, Logistics, and Compliance into a single global procurement platform
                 </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Slide 10: Team */}
-          <div className="w-full flex-shrink-0 h-full">
-            <div className="w-full h-full p-12 flex flex-col">
-              <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Team</h2>
-              <div className="flex-1 flex items-center justify-center">
-                <div className="max-w-5xl mx-auto w-full">
-                  <div className="flex gap-8 justify-center items-start">
-                    {/* Circle 1: Peter Todorov */}
-                    <div className="flex flex-col items-center w-[300px]">
-                      <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 mb-6" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
-                        <img src="/peter.jpg" alt="Peter Todorov" className="w-full h-full object-cover rounded-full" />
-                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
-                      </div>
-                      <div className="text-left">
-                        <p className="text-sm md:text-base font-light text-white mb-4 text-center opacity-60">Founder & CEO</p>
-                        <p className="text-xl md:text-3xl font-normal text-white mb-2">Peter Todorov</p>
-                        <p className="text-sm md:text-base font-light text-white mb-2">Ex-Huawei | Ex-FR8</p>
-                        <ul className="list-disc list-outside space-y-1 text-sm md:text-base font-light text-white  opacity-60 pl-5">
-                          <li>Landscaping Foreman for 6 years</li>
-                          <li>Founded insurance bidding startup</li>
-                          <li>Tier-1 German automotive patent</li>
-                        </ul>
-                      </div>
-                    </div>
-
-                    {/* Circle 2: Heikki Vesikallio */}
-                    <div className="flex flex-col items-center w-[300px]">
-                      <div className="border border-white/30 hover:border-white rounded-full w-48 h-48 flex items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200 mb-6" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
-                        <img src="/heikki.jpg" alt="Heikki Vesikallio" className="w-full h-full object-cover rounded-full" />
-                        <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
-                      </div>
-                      <div className="text-left">
-                        <p className="text-sm md:text-base font-light text-white mb-4 text-center opacity-60">Advisor</p>
-                        <p className="text-xl md:text-3xl font-normal text-white mb-2">Heikki Vesikallio</p>
-                        <p className="text-sm md:text-base font-light text-white mb-2">Dr. of Forestry | CEO</p>
-                        <ul className="list-disc list-outside space-y-1 text-sm md:text-base font-light text-white opacity-60 pl-5">
-                          <li>$40M cumulative revenue</li>
-                          <li>2 landscaping companies</li>
-                          <li>300+ landscaping projects</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
