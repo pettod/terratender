@@ -562,7 +562,7 @@ export default function PitchDeckPage() {
                   <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Onboarding via direct outreach</p>
                   <div className="flex justify-center items-center gap-0">
                     {/* Left quote */}
-                    <p className="text-sm md:text-base font-light text-white opacity-60 italic text-right w-[140px] mr-4 mt-8">"I want easy procurement"</p>
+                    <p className="text-sm md:text-base font-light text-white opacity-60 italic text-right w-[140px] mr-4 mt-8">"Who can build my garden?"</p>
                     
                     {/* Demand side */}
                     <div className="flex flex-col items-center w-[200px]">
@@ -598,12 +598,16 @@ export default function PitchDeckPage() {
                     </div>
                     
                     {/* Right quote */}
-                    <p className="text-sm md:text-base font-light text-white opacity-60 italic text-left w-[140px] ml-4 mt-8">"I want more sales"</p>
+                    <p className="text-sm md:text-base font-light text-white opacity-60 italic text-left w-[140px] ml-4 mt-8">"Where to find customers who need a garden?"</p>
                   </div>
                   
                   {/* Bottom text */}
                   <p className="text-lg md:text-xl font-light text-white opacity-60 text-center mt-8">
-                    ➔ 90% onboarding success rate ➔ Automation is needed for faster GTM
+                    ➔ Both want to find each other
+                    <br />
+                    ➔ 90% onboarding success rate
+                    <br />
+                    ➔ Automation is needed for faster GTM
                   </p>
                 </div>
               </div>
