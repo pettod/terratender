@@ -447,9 +447,9 @@ export default function PitchDeckPage() {
                         <p className="text-xl md:text-3xl font-normal text-white mb-2">Heikki Vesikallio</p>
                         <p className="text-sm md:text-base font-light text-white mb-2">Dr. of Forestry | CEO</p>
                         <ul className="list-disc list-outside space-y-1 text-sm md:text-base font-light text-white opacity-60 pl-5">
-                          <li>$40M cumulative revenue</li>
-                          <li>2 landscaping companies</li>
-                          <li>300+ landscaping projects</li>
+                          <li>$25M in cumulative revenue</li>
+                          <li>300+ contracting projects</li>
+                          <li>International Forestry Lead for market-economy reform. Funded by World Bank.</li>
                         </ul>
                       </div>
                     </div>
