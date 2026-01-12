@@ -145,7 +145,7 @@ export default function PitchDeckPage() {
               <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Problem</h2>
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-6xl mx-auto w-full">
-                  <p className="text-2xl md:text-3xl font-light text-white text-center mb-8"><strong className="font-normal">Buying landscape goods and services sucks</strong></p>
+                  <p className="text-2xl md:text-3xl font-light text-white text-center mb-8"><strong className="font-normal">Buying and selling landscape services sucks</strong></p>
                   <div className="flex justify-center items-stretch gap-6">
                     {/* Expensive */}
                     <div className="flex flex-col items-center w-[235px]">
@@ -197,6 +197,7 @@ export default function PitchDeckPage() {
                           <p className="text-lg md:text-xl font-normal text-white text-center mb-4">Fragmented</p>
                           <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
                             <li>Hidden suppliers</li>
+                            <li>Hidden buyers</li>
                             <li>Word-of-mouth bias</li>
                           </ul>
                         </div>
