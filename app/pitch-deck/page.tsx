@@ -853,7 +853,12 @@ export default function PitchDeckPage() {
                             <p className="text-lg md:text-xl font-normal text-white">35%</p>
                           </div>
                           <ul className="list-disc list-outside space-y-2 text-sm md:text-base font-light text-white text-left opacity-60 pl-4">
-                            <li>Outbound and inbound campaigns toward [potential buyers]</li>
+                            <li>Outbound and inbound campaigns toward</li>
+                            <ul className="list-[circle] list-outside space-y-2 text-sm md:text-sm font-light text-white text-left pl-4">
+                              <li>Consumers with a building permit</li>
+                              <li>Property managers</li>
+                              <li>Property caretakers</li>
+                            </ul>
                           </ul>
                         </div>
                       </div>
