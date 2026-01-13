@@ -444,7 +444,7 @@ export default function PitchDeckPage() {
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                       </div>
                       <div className="text-left">
-                        <p className="text-sm md:text-base font-light text-white mb-4 text-center opacity-60">Advisor</p>
+                        <p className="text-sm md:text-base font-light text-white mb-4 text-center opacity-60">Senior Advisor</p>
                         <p className="text-xl md:text-3xl font-normal text-white mb-2">Heikki Vesikallio</p>
                         <p className="text-sm md:text-base font-light text-white mb-2">Dr. of Forestry | CEO</p>
                         <ul className="list-disc list-outside space-y-1 text-sm md:text-base font-light text-white opacity-60 pl-5">
@@ -546,7 +546,7 @@ export default function PitchDeckPage() {
                   {/* Text below cards */}
                   <div className="w-full max-w-3xl mx-auto mt-8">
                     <p className="text-lg md:text-xl font-light text-white opacity-60 text-center">
-                      ➔ The Gap: No horizontal platform exists to automate landscape procurement
+                      ➔ The Gap: No end-to-end platform exists to automate landscape procurement
                     </p>
                   </div>
                 </div>
