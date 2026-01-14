@@ -22,7 +22,7 @@ export const privacyPolicyTranslations = {
           'Otaranta 4',
           '02150 Espoo',
           'Finland',
-          'Y-tunnus: [Y-tunnus]',
+          'Y-tunnus: 3593149-7',
           'Sähköposti: info@terratender.fi'
         ]
       },
@@ -169,7 +169,7 @@ export const privacyPolicyTranslations = {
           'Otaranta 4',
           '02150 Espoo',
           'Finland',
-          'Business ID: [Business ID]',
+          'Business ID: 3593149-7',
           'Email: info@terratender.fi'
         ]
       },
