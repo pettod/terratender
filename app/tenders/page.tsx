@@ -20,8 +20,8 @@ export default function Tenders() {
             Seuraa kilpailutustesi tilaa ja tarjouksia täältä
           </p>
 
-          {tendersData.length === 0 ? (
-            <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
+            {tendersData.length === 0 ? (
               <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12">
                 <div className="text-center py-12">
                   <svg
@@ -51,9 +51,8 @@ export default function Tenders() {
                   </Link>
                 </div>
               </div>
-            </div>
-          ) : (
-            <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+            ) : (
+              <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
               {tendersData.map((tender) => {
                 const cheapestQuotes = getCheapestQuotes(tender, 1)
                 const cheapestPrice = cheapestQuotes.length > 0 ? cheapestQuotes[0].totalPrice : null
@@ -102,8 +101,9 @@ export default function Tenders() {
                   </Link>
                 )
               })}
-            </div>
-          )}
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
