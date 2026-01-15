@@ -433,7 +433,7 @@ export default function TenderDetail() {
                                                   type="checkbox"
                                                   checked={isSelected}
                                                   onChange={() => selectOffer(item.itemType, offer.id)}
-                                                  className="w-5 h-5 text-green-600 border-gray-300 rounded cursor-pointer"
+                                                  className="w-5 h-5 accent-green-600 border-gray-300 rounded cursor-pointer"
                                                   onClick={(e) => e.stopPropagation()}
                                                 />
                                               </div>
@@ -507,7 +507,7 @@ export default function TenderDetail() {
                               type="checkbox"
                               checked={isSelected}
                               onChange={() => toggleDelivery(group.companyName)}
-                              className="w-5 h-5 text-green-600 border-gray-300 rounded cursor-pointer"
+                              className="w-5 h-5 accent-green-600 border-gray-300 rounded cursor-pointer"
                             />
                           </div>
                           <div className="flex-1 flex justify-between items-start">
