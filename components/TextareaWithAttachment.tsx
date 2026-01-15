@@ -5,9 +5,24 @@ import { useRef, forwardRef, useState, useEffect } from 'react'
 interface TextareaWithAttachmentProps {
   onChange?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void
   error?: boolean
+  language?: 'fi' | 'en'
 }
 
-const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttachmentProps>(({ onChange, error }, ref) => {
+const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttachmentProps>(({ onChange, error, language = 'fi' }, ref) => {
+  const translations = {
+    fi: {
+      placeholder: 'Kirjoita viestisi tähän',
+      dropFiles: 'Pudota tiedostot tähän',
+      attachFiles: 'Liitä tiedostoja'
+    },
+    en: {
+      placeholder: 'Write your message here',
+      dropFiles: 'Drop files here',
+      attachFiles: 'Attach files'
+    }
+  }
+  
+  const t = translations[language]
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [attachedFiles, setAttachedFiles] = useState<File[]>([])
   const [isDragging, setIsDragging] = useState(false)
@@ -181,7 +196,7 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
               />
             </svg>
             <p className="text-3xl font-semibold text-gray-900 mb-2">
-              Pudota tiedostot tähän
+              {t.dropFiles}
             </p>
             {draggedFiles.length > 0 && (
               <div className="mt-6 space-y-2 max-h-40 overflow-y-auto">
@@ -248,7 +263,7 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
         <textarea
           ref={ref}
           onChange={onChange}
-          placeholder="Kirjoita viestisi tähän"
+          placeholder={t.placeholder}
           className="w-full rounded-xl focus:outline-none focus:ring-0 focus:shadow-none resize-none text-gray-900 placeholder-gray-400"
           style={{ height: '90px' }}
           rows={6}
@@ -287,7 +302,7 @@ const TextareaWithAttachment = forwardRef<HTMLTextAreaElement, TextareaWithAttac
           </button>
           <div className="absolute top-full left-0 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-100 pointer-events-none whitespace-nowrap">
             <div className="bg-gray-900 text-white text-sm px-3 py-2 rounded-lg">
-              Liitä tiedostoja
+              {t.attachFiles}
             </div>
           </div>
         </div>

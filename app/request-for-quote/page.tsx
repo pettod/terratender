@@ -301,6 +301,7 @@ export default function NewTender() {
                     ref={messageRef}
                     onChange={() => clearError('message')}
                     error={!!errors.message}
+                    language={language}
                   />
                   {errors.message && (
                     <p className="mt-1 text-sm text-red-600">{errors.message}</p>
