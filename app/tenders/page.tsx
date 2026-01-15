@@ -52,7 +52,7 @@ export default function Tenders() {
                 </div>
               </div>
             ) : (
-              <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+              <div className="bg-white rounded-2xl border border-green-600/70 overflow-hidden">
               {tendersData.map((tender) => {
                 const cheapestQuotes = getCheapestQuotes(tender, 1)
                 const cheapestPrice = cheapestQuotes.length > 0 ? cheapestQuotes[0].totalPrice : null
@@ -60,7 +60,7 @@ export default function Tenders() {
                   <Link
                     key={tender.id}
                     href={`/tenders/${tender.id}`}
-                    className="block px-6 md:px-8 py-6 md:py-8 hover:bg-gray-50 transition-colors duration-100 cursor-pointer border-b border-gray-100 last:border-b-0"
+                    className="block px-6 md:px-8 py-6 md:py-8 hover:bg-gray-50 transition-colors duration-100 cursor-pointer border-b border-gray-200 last:border-b-0"
                   >
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                       <div className="flex-1">

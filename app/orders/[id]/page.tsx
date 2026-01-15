@@ -55,7 +55,7 @@ export default function OrderDetail() {
       
       <section className="pt-32 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
+          <div className="bg-white rounded-2xl border border-green-600/70 p-6 md:p-8 mb-6">
             <div className="flex items-start justify-between mb-4">
               <div className="flex-1">
                 <div className="text-sm text-black font-light mb-2">
@@ -82,7 +82,7 @@ export default function OrderDetail() {
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-gray-200 p-6 md:p-8 mb-6">
+          <div className="bg-white rounded-2xl border border-green-600/70 p-6 md:p-8 mb-6">
             <div className="mb-6">
               <h2 className="text-2xl font-bold text-black">
                 Tilauksen tiedot

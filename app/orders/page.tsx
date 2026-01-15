@@ -43,7 +43,7 @@ export default function Orders() {
 
           <div className="max-w-5xl mx-auto">
             {ordersData.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-gray-200 p-8 md:p-12">
+              <div className="bg-white rounded-2xl border border-green-600/70 p-8 md:p-12">
                 <div className="text-center py-12">
                   <svg
                     className="mx-auto h-16 w-16 text-gray-400 mb-4"
@@ -73,7 +73,7 @@ export default function Orders() {
                 </div>
               </div>
             ) : (
-              <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden">
+              <div className="bg-white rounded-2xl border border-green-600/70 overflow-hidden">
                 {ordersData.map((order, index) => (
                   <Link
                     key={order.id}
