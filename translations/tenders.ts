@@ -15,49 +15,26 @@ export const tenderTranslations = {
     },
     itemNames: {
       'Noppakivet': 'Noppakivet',
-      'noppakivet': 'Noppakivet',
       'Multa': 'Multa',
-      'multa': 'Multa',
       'Nurmikko (siirtonurmi)': 'Nurmikko (siirtonurmi)',
-      'nurmikko': 'Nurmikko (siirtonurmi)',
       'Lannoite': 'Lannoite',
-      'lannoite': 'Lannoite',
       'Pensaat': 'Pensaat',
-      'pensaat': 'Pensaat',
       'Kukat': 'Kukat',
-      'kukat': 'Kukat',
       'Kivet': 'Kivet',
-      'kivet': 'Kivet',
       'Hiekka': 'Hiekka',
-      'hiekka': 'Hiekka',
       'Terassilauta': 'Terassilauta',
-      'terassilauta': 'Terassilauta',
       'Istutus': 'Istutus',
-      'istutus': 'Istutus',
       'Kaivuu': 'Kaivuu',
-      'kaivuu': 'Kaivuu',
       'Kastelu': 'Kastelu',
-      'kastelu': 'Kastelu',
       'Valaistus': 'Valaistus',
-      'valaistus': 'Valaistus',
       'Kaide': 'Kaide',
-      'kaide': 'Kaide',
       'Sorat': 'Sorat',
-      'sorat': 'Sorat',
       'Pensaat (versopensas)': 'Pensaat (versopensas)',
-      'pensaat (versopensas)': 'Pensaat (versopensas)',
       'Multa (irtokuutio)': 'Multa (irtokuutio)',
-      'multa (irtokuutio)': 'Multa (irtokuutio)',
-      'Nurmikko (siirtonurmi)': 'Nurmikko (siirtonurmi)',
-      'nurmikko (siirtonurmi)': 'Nurmikko (siirtonurmi)',
       'Lannoite (orgaaninen)': 'Lannoite (orgaaninen)',
-      'lannoite (orgaaninen)': 'Lannoite (orgaaninen)',
       'Kivet (perustus)': 'Kivet (perustus)',
-      'kivet (perustus)': 'Kivet (perustus)',
       'Hiekka (täyte)': 'Hiekka (täyte)',
-      'hiekka (täyte)': 'Hiekka (täyte)',
       'Terassilauta (painekyllästetty)': 'Terassilauta (painekyllästetty)',
-      'terassilauta (painekyllästetty)': 'Terassilauta (painekyllästetty)',
     },
     itemTypeNames: {
       'noppakivet': 'Noppakivet',
@@ -101,49 +78,26 @@ export const tenderTranslations = {
     },
     itemNames: {
       'Noppakivet': 'Cobblestones',
-      'noppakivet': 'Cobblestones',
       'Multa': 'Soil',
-      'multa': 'Soil',
       'Nurmikko (siirtonurmi)': 'Lawn (rolled turf)',
-      'nurmikko': 'Lawn (rolled turf)',
       'Lannoite': 'Fertilizer',
-      'lannoite': 'Fertilizer',
       'Pensaat': 'Shrubs',
-      'pensaat': 'Shrubs',
       'Kukat': 'Flowers',
-      'kukat': 'Flowers',
       'Kivet': 'Stones',
-      'kivet': 'Stones',
       'Hiekka': 'Sand',
-      'hiekka': 'Sand',
       'Terassilauta': 'Decking boards',
-      'terassilauta': 'Decking boards',
       'Istutus': 'Planting service',
-      'istutus': 'Planting service',
       'Kaivuu': 'Excavation',
-      'kaivuu': 'Excavation',
       'Kastelu': 'Irrigation',
-      'kastelu': 'Irrigation',
       'Valaistus': 'Lighting',
-      'valaistus': 'Lighting',
       'Kaide': 'Fence/railing',
-      'kaide': 'Fence/railing',
       'Sorat': 'Gravel',
-      'sorat': 'Gravel',
       'Pensaat (versopensas)': 'Shrubs (deciduous)',
-      'pensaat (versopensas)': 'Shrubs (deciduous)',
       'Multa (irtokuutio)': 'Soil (loose cubic meter)',
-      'multa (irtokuutio)': 'Soil (loose cubic meter)',
-      'Nurmikko (siirtonurmi)': 'Lawn (rolled turf)',
-      'nurmikko (siirtonurmi)': 'Lawn (rolled turf)',
       'Lannoite (orgaaninen)': 'Fertilizer (organic)',
-      'lannoite (orgaaninen)': 'Fertilizer (organic)',
       'Kivet (perustus)': 'Stones (foundation)',
-      'kivet (perustus)': 'Stones (foundation)',
       'Hiekka (täyte)': 'Sand (fill)',
-      'hiekka (täyte)': 'Sand (fill)',
       'Terassilauta (painekyllästetty)': 'Decking boards (pressure-treated)',
-      'terassilauta (painekyllästetty)': 'Decking boards (pressure-treated)',
     },
     itemTypeNames: {
       'noppakivet': 'Cobblestones',
@@ -174,21 +128,26 @@ export const tenderTranslations = {
 }
 
 export function translateItemName(itemName: string, language: 'fi' | 'en'): string {
-  return tenderTranslations[language].itemNames[itemName] || itemName
+  const translations = tenderTranslations[language].itemNames as Record<string, string>
+  return translations[itemName] || itemName
 }
 
 export function translateItemTypeName(itemType: string, language: 'fi' | 'en'): string {
-  return tenderTranslations[language].itemTypeNames[itemType] || itemType
+  const translations = tenderTranslations[language].itemTypeNames as Record<string, string>
+  return translations[itemType] || itemType
 }
 
 export function translateTenderTitle(title: string, language: 'fi' | 'en'): string {
-  return tenderTranslations[language].tenderTitles[title] || title
+  const translations = tenderTranslations[language].tenderTitles as Record<string, string>
+  return translations[title] || title
 }
 
 export function translateTenderDescription(description: string, language: 'fi' | 'en'): string {
-  return tenderTranslations[language].tenderDescriptions[description] || description
+  const translations = tenderTranslations[language].tenderDescriptions as Record<string, string>
+  return translations[description] || description
 }
 
 export function translateCompanyName(companyName: string, language: 'fi' | 'en'): string {
-  return tenderTranslations[language].companyNames[companyName] || companyName
+  const translations = tenderTranslations[language].companyNames as Record<string, string>
+  return translations[companyName] || companyName
 }
