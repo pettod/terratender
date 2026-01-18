@@ -557,13 +557,18 @@ export default function PitchDeckPage() {
           {/* Slide 8: Traction */}
           <div className="w-full flex-shrink-0 h-full">
             <div className="w-full h-full p-12 flex flex-col">
-              <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Traction</h2>
+              <h2 className="text-4xl md:text-5xl font-normal text-white mb-8 mt-8 text-center">Early Traction & Insights</h2>
               <div className="flex-1 flex items-center justify-center">
                 <div className="max-w-6xl mx-auto w-full">
                   <p className="text-xl md:text-2xl font-light text-white text-center mb-6">Onboarding via direct outreach</p>
                   <div className="flex justify-center items-center gap-0">
-                    {/* Left quote */}
-                    <p className="text-sm md:text-base font-light text-white opacity-60 italic text-right w-[140px] mr-4 mt-8">"Who can build my garden?"</p>
+                    {/* Left quotes */}
+                    <div className="w-[240px] mr-4 mt-8">
+                      <ol className="list-decimal list-outside space-y-2 text-left text-sm md:text-base font-light text-white opacity-60 italic pl-5">
+                        <li>"Who can build my garden?"</li>
+                        <li>"I can't be sure if they deliver quality work."</li>
+                      </ol>
+                    </div>
                     
                     {/* Demand side */}
                     <div className="flex flex-col items-center w-[200px]">
@@ -571,7 +576,7 @@ export default function PitchDeckPage() {
                       <div className="border border-white/30 hover:border-white rounded-full w-40 h-40 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 text-center">
-                          <p className="text-2xl md:text-3xl font-light text-white">20</p>
+                          <p className="text-2xl md:text-3xl font-light text-white">5</p>
                           <p className="text-sm md:text-base font-light text-white opacity-60 mt-1">buyers</p>
                         </div>
                       </div>
@@ -592,23 +597,32 @@ export default function PitchDeckPage() {
                       <div className="border border-white/30 hover:border-white rounded-full w-40 h-40 flex flex-col items-center justify-center relative overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all duration-200" style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.1) 100%)' }}>
                         <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-transparent pointer-events-none"></div>
                         <div className="relative z-10 text-center">
-                          <p className="text-2xl md:text-3xl font-light text-white">40</p>
+                          <p className="text-2xl md:text-3xl font-light text-white">15</p>
                           <p className="text-sm md:text-base font-light text-white opacity-60 mt-1">suppliers</p>
                         </div>
                       </div>
                     </div>
                     
-                    {/* Right quote */}
-                    <p className="text-sm md:text-base font-light text-white opacity-60 italic text-left w-[140px] ml-4 mt-8">"Where to find customers who need a garden?"</p>
+                    {/* Right quotes */}
+                    <div className="w-[240px] ml-4 mt-8">
+                      <ol className="list-decimal list-outside space-y-2 text-left text-sm md:text-base font-light text-white opacity-60 italic pl-5">
+                        <li>"Where to find customers who need a garden?"</li>
+                        <li>"We hate devilish customers who complain about the delivered work."</li>
+                      </ol>
+                    </div>
                   </div>
                   
                   {/* Bottom text */}
                   <p className="text-lg md:text-xl font-light text-white opacity-60 text-center mt-8">
-                    ➔ Both want to find each other
+                    ➔ Both struggle to find and trust each other
                     <br />
-                    ➔ 90% onboarding success rate
+                    ➔ 90% onboarding success rate*
                     <br />
                     ➔ Automation is needed for faster GTM
+                  </p>
+                  {/* Note */}
+                  <p className="text-xs md:text-xs font-light text-white opacity-30 text-center mt-4">
+                    *No orders can be processed before the start of the season in April
                   </p>
                 </div>
               </div>
