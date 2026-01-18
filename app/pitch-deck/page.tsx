@@ -607,7 +607,7 @@ export default function PitchDeckPage() {
                     <div className="w-[240px] ml-4 mt-8">
                       <ol className="list-decimal list-outside space-y-2 text-left text-sm md:text-base font-light text-white opacity-60 italic pl-5">
                         <li>"Where to find customers who need a garden?"</li>
-                        <li>"We hate devilish customers who complain about the delivered work."</li>
+                        <li>"We hate devilish customers who complain about everything."</li>
                       </ol>
                     </div>
                   </div>
