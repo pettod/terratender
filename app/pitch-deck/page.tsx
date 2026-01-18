@@ -94,7 +94,7 @@ export default function PitchDeckPage() {
           {/* Left Arrow */}
           <button
             onClick={prevSlide}
-            className="group absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 backdrop-blur-md bg-white/5 border border-white/20 hover:border-white rounded-full p-3 transition-all duration-200 shadow-[inset_0_3px_6px_rgba(0,0,0,0.4),0_3px_6px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.2),0_6px_12px_rgba(0,0,0,0.5)]"
+            className="group absolute left-0 top-1/2 -translate-y-1/2 z-10 backdrop-blur-md bg-white/5 border border-white/20 hover:border-white rounded-full p-3 transition-all duration-200 shadow-[inset_0_3px_6px_rgba(0,0,0,0.4),0_3px_6px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.2),0_6px_12px_rgba(0,0,0,0.5)]"
             aria-label="Previous slide"
           >
             <svg
@@ -923,7 +923,7 @@ export default function PitchDeckPage() {
           {/* Right Arrow */}
           <button
             onClick={nextSlide}
-            className="group absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 backdrop-blur-md bg-white/5 border border-white/20 hover:border-white rounded-full p-3 transition-all duration-200 shadow-[inset_0_3px_6px_rgba(0,0,0,0.4),0_3px_6px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.2),0_6px_12px_rgba(0,0,0,0.5)]"
+            className="group absolute right-0 top-1/2 -translate-y-1/2 z-10 backdrop-blur-md bg-white/5 border border-white/20 hover:border-white rounded-full p-3 transition-all duration-200 shadow-[inset_0_3px_6px_rgba(0,0,0,0.4),0_3px_6px_rgba(0,0,0,0.4)] hover:shadow-[inset_0_3px_6px_rgba(255,255,255,0.2),0_6px_12px_rgba(0,0,0,0.5)]"
             aria-label="Next slide"
           >
             <svg
