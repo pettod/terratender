@@ -622,7 +622,7 @@ export default function PitchDeckPage() {
                   </p>
                   {/* Note */}
                   <p className="text-xs md:text-xs font-light text-white opacity-30 text-center mt-4">
-                    *No orders can be processed before the start of the season in April
+                    *Processing orders begins in April at the start of the season
                   </p>
                 </div>
               </div>
