@@ -52,7 +52,7 @@ export default function NewTender() {
     }
   }
 
-  const typeText = (element: HTMLInputElement | HTMLTextAreaElement, text: string, speed: number = 30): Promise<void> => {
+  const typeText = (element: HTMLInputElement | HTMLTextAreaElement, text: string, speed: number = 18): Promise<void> => {
     return new Promise((resolve) => {
       let index = 0
       element.value = ''
@@ -108,43 +108,43 @@ export default function NewTender() {
 
     // Type message in textarea
     if (messageRef.current) {
-      await typeText(messageRef.current, sampleData.message, 70)
+      await typeText(messageRef.current, sampleData.message, 35)
       clearError('message')
     }
 
     // Type name
     if (nimiRef.current) {
-      await typeText(nimiRef.current, sampleData.name, 100)
+      await typeText(nimiRef.current, sampleData.name, 50)
       clearError('nimi')
     }
 
     // Type email
     if (emailRef.current) {
-      await typeText(emailRef.current, sampleData.email, 100)
+      await typeText(emailRef.current, sampleData.email, 50)
       clearError('email')
     }
 
     // Type phone
     if (phoneRef.current) {
-      await typeText(phoneRef.current, sampleData.phone, 100)
+      await typeText(phoneRef.current, sampleData.phone, 50)
       clearError('phone')
     }
 
     // Type address
     if (addressRef.current) {
-      await typeText(addressRef.current, sampleData.address, 100)
+      await typeText(addressRef.current, sampleData.address, 50)
       clearError('address')
     }
 
     // Type postal code
     if (postalCodeRef.current) {
-      await typeText(postalCodeRef.current, sampleData.postalCode, 100)
+      await typeText(postalCodeRef.current, sampleData.postalCode, 50)
       clearError('postalCode')
     }
 
     // Type city
     if (cityRef.current) {
-      await typeText(cityRef.current, sampleData.city, 100)
+      await typeText(cityRef.current, sampleData.city, 50)
       clearError('city')
     }
 
